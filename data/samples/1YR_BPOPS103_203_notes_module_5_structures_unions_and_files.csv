@@ -1,0 +1,47 @@
+"module","topic","instruction","input","output"
+"Module 5","Structures in C","What is a structure in C, and how is it declared, initialized, and accessed?","","A structure is a user-defined heterogeneous data type that groups related variables of different types under one name.
+- Declaration: struct Student { int roll_no; char name[20]; float marks; };
+- Initialization: struct Student s1 = {101, ""Rahul"", 92.5};
+- Member Access: Accessed using dot (.) operator: s1.roll_no = 101;"
+"Module 5","typedef Keyword","Explain the typedef keyword in C with an example.","","typedef creates an alias name for existing data types to make code cleaner and avoid repeating 'struct'.
+Syntax: typedef existing_type new_type;
+Example:
+typedef struct { int x; int y; } POINT;
+POINT p1 = {2, 3};"
+"Module 5","Passing Structures to Functions & Arrow Operator","Explain passing structures to functions and the arrow (->) operator.","","Structures can be passed to functions by:
+1. Passing individual members (p1.x, p1.y).
+2. Passing entire structure by value: func(struct Student s).
+3. Passing structure pointer by reference: func(struct Student *ptr).
+Arrow Operator (->): Used to access members via a structure pointer (shorthand for (*ptr).member): ptr->roll_no = 101;"
+"Module 5","Unions in C","Define a union in C and describe how its memory differs from structures.","","A union is a user-defined data type similar to a structure, but all union members share the exact same memory location. The total size of a union is equal to the size of its largest member. Assigning a value to one member overwrites other members, meaning only one member can be used at a time."
+"Module 5","Structures vs Unions Comparison","Differentiate between Structures and Unions in C.","","- Keyword: 'struct' vs 'union'.
+- Memory Allocation: In structures, each member has its own distinct memory location; total size is the sum of members (plus padding). In unions, all members share a single memory block; total size is equal to the largest member.
+- Initialization/Access: Structure allows initializing and accessing all members concurrently. Union allows accessing only one member at any given moment; initializing one overwrites others.
+- Flexibility: Structures support flexible arrays; unions do not."
+"Module 5","Enumerated Data Type (enum)","Explain enumerated data types (enum) in C with syntax and values.","","An enumeration (enum) is a user-defined integer type consisting of named integer constants.
+Syntax: enum COLOUR { RED, BLUE, BLACK, GREEN };
+By default, first identifier = 0, and each subsequent identifier increases by 1 (RED=0, BLUE=1, ...). Custom values can be assigned: enum COLOUR { RED=2, BLUE, BLACK=5 }; (here BLUE=3)."
+"Module 5","Standard I/O Streams in C","Explain the 3 standard I/O streams in C.","","1. stdin (Standard Input): Stream from which programs receive data (default: keyboard).
+2. stdout (Standard Output): Stream where programs write output (default: monitor).
+3. stderr (Standard Error): Unbuffered output stream used for diagnostics and error messages, independent of stdout."
+"Module 5","Text Files vs Binary Files","Compare Text files and Binary files in C.","","- Text Files (ASCII): Sequential character streams organized into lines terminated by newline ('\n'). Undergoes translation between characters and binary memory representations.
+- Binary Files: Stores raw bytes directly as they reside in memory without translation, providing compact storage and faster I/O."
+"Module 5","File Opening Modes in fopen()","List common file opening modes in C fopen().","","- 'r': Open text file for reading; file must exist.
+- 'w': Open text file for writing; creates file or overwrites/truncates existing file.
+- 'a': Open text file for appending; appends at end of file.
+- 'r+': Open text file for reading and writing; file must exist.
+- 'w+': Open text file for reading and writing; truncates if exists or creates new.
+- 'a+': Open text file for reading and appending.
+- 'rb', 'wb', 'ab', 'r+b', 'w+b', 'a+b': Corresponding modes for binary files."
+"Module 5","File I/O Functions","Explain file reading and writing functions in C.","","Reading Functions:
+- fgetc(fp): Reads single character.
+- fgets(str, size, fp): Reads string line from file.
+- fscanf(fp, ""format"", args): Reads formatted data from file.
+- fread(ptr, size, count, fp): Reads binary block of records.
+Writing Functions:
+- fputc(c, fp): Writes single character.
+- fputs(str, fp): Writes string line to file.
+- fprintf(fp, ""format"", args): Writes formatted data to file.
+- fwrite(ptr, size, count, fp): Writes binary block of records."
+"Module 5","Detecting End of File (EOF)","How is End-Of-File (EOF) detected in C?","","1. Checking against EOF constant: Functions like fgetc() return the constant EOF (-1) when the end of file is reached in text mode.
+2. feof(FILE *fp): Standard library function returning non-zero (true) when end-of-file condition is encountered on stream."

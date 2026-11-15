@@ -1,0 +1,57 @@
+"module","topic","instruction","input","output"
+"Module 1","DC Power Supply Block Diagram","Explain the block diagram and essential stages of a regulated DC power supply.","","A regulated DC power supply converts unregulated high-voltage AC mains into a stable, constant DC output voltage. Its sequential stages are:
+1. Step-down Transformer: Steps down high-voltage AC mains (e.g., 240 V rms) to a lower AC rms voltage via turn ratio N1/N2.
+2. Rectifier: Uses silicon diodes (half-wave, bi-phase, or bridge) to convert alternating current into pulsating, unsmoothed DC.
+3. Reservoir / Smoothing Filter: A large parallel capacitor that stores charge at peak voltage, discharging slowly between peaks to smooth out voltage pulses and reduce ripple.
+4. Voltage Regulator: Solid-state circuit (Zener diode or series pass transistor) that stabilizes the output voltage against line voltage fluctuations and load current variations."
+"Module 1","Half-Wave Rectifier Circuit & Calculations","Describe the operation of a half-wave rectifier and derive its peak load voltage accounting for diode drop.","","Operation: Uses a single diode in series with load RL.
+- Positive Half-Cycle: Diode anode is positive relative to cathode; diode conducts as a closed switch, producing a half-cycle pulse across RL.
+- Negative Half-Cycle: Diode is reverse-biased (open switch); no current flows, output voltage is zero.
+Formulas:
+Secondary rms voltage: Vs(rms) = Vp(rms) * (N2 / N1).
+Peak secondary voltage: Vpk = 1.414 * Vs(rms).
+Peak load voltage: VL = Vpk - V_gamma (where V_gamma = 0.6 V for silicon diodes)."
+"Module 1","Full-Wave Rectifiers: Bi-Phase vs Bridge","Compare full-wave bi-phase and bridge rectifier circuits.","","- Bi-Phase Rectifier: Uses a center-tapped transformer with two secondary windings and two diodes. D1 conducts during positive half-cycles; D2 conducts during negative half-cycles. Requires an expensive, bulky center-tapped transformer.
+- Bridge Rectifier: Uses a standard secondary winding and four diodes arranged in a bridge (D1-D4). During positive half-cycles, D1 and D2 conduct in series; during negative half-cycles, D3 and D4 conduct. Delivers full-wave rectification without requiring a center-tapped transformer, doubling the efficiency of half-wave circuits and producing half the ripple voltage."
+"Module 1","Zener Diode Shunt Voltage Regulator","Explain the design and operation of a shunt Zener voltage regulator.","","A Zener diode operated in reverse breakdown maintains a constant voltage VZ across load RL across varying input voltages (VIN) and load currents (IL).
+- Series Resistor RS limits Zener current below its maximum rated power limit:
+  PZ_max = IZ_max * VZ.
+- Maximum RS (to maintain regulation at minimum current):
+  RS_max = RL * (VIN / VZ - 1).
+- Minimum RS (to prevent diode burn-out at off-load/no-load):
+  RS_min = (VIN - VZ) * VZ / PZ_max."
+"Module 1","Output Resistance and Voltage Regulation","Define output resistance and percentage voltage regulation of a power supply with formulas.","","- Output Resistance (Rout): The internal resistance determining load-dependent voltage drop:
+  Rout = Delta Vout / Delta Iout = (V_no-load - V_full-load) / (I_full-load - I_no-load).
+- Voltage Regulation: The percentage change in DC output voltage relative to line input voltage change:
+  Regulation (%) = (Delta Vout / Delta Vin) * 100%.
+An ideal power supply has Rout = 0 and Regulation = 0%."
+"Module 1","Voltage Multipliers: Doublers and Triplers","Explain the working principle and applications of voltage doublers and triplers.","","Voltage multipliers are diode-capacitor networks that produce a DC output voltage several times the peak input AC voltage without requiring high-voltage transformers:
+- Voltage Doubler: Two diodes and two capacitors. C1 charges to +Vpk, C2 charges to -Vpk; series combination provides 2 * Vpk across RL.
+- Voltage Tripler: Cascade ladder network where C1 charges to Vpk, C2 and C3 charge to 2 * Vpk; output across C1 and C3 gives 3 * Vpk.
+Applications: Cathode ray tubes (CRTs), TV picture tubes, photocopiers, bug zappers, and electrostatic spray-painting nozzles (100 kV)."
+"Module 1","Amplifier Classifications and Gain","Define amplifier gain (voltage, current, power) and classify amplifiers by signal size and frequency.","","Gain Definitions:
+- Voltage Gain: Av = Vout / Vin.
+- Current Gain: Ai = Iout / Iin.
+- Power Gain: Ap = Pout / Pin = Av * Ai.
+Classifications:
+- By Coupling: AC-coupled (DC isolated via capacitors/transformers) vs DC-coupled (passes both AC and DC levels).
+- By Signal Level: Small-signal (< 1 V, optimized for low noise) vs Large-signal (1 V to > 100 V, optimized for power delivery).
+- By Frequency: Audio frequency (AF: 20 Hz - 20 kHz), Wideband (tens of Hz to MHz), Radio frequency (RF: 100 kHz - > 1 GHz)."
+"Module 1","Frequency Response, Cut-off Frequencies, and Bandwidth","Explain frequency response, -3 dB cut-off frequencies, and bandwidth of an amplifier.","","An amplifier's frequency response plots voltage gain or power output versus signal frequency.
+- Mid-band Gain (Av_max): Constant maximum gain across working frequencies.
+- Cut-off Frequencies (f1 and f2): Frequencies where output power drops to 50% (Pmax / 2, or -3 dB point), corresponding to voltage gain falling to 70.7% (0.707 * Av_max).
+- Bandwidth (BW): The operational frequency range:
+  BW = f2 - f1."
+"Module 1","Negative Feedback in Amplifiers","Derive the closed-loop voltage gain formula for an amplifier with negative feedback and state its advantages.","","Negative feedback returns a fraction Beta (β) of the output out-of-phase (180° shift) to subtract from the input:
+Vin' = Vin - Beta * Vout, and Vout = Av * Vin'.
+Overall Closed-Loop Gain: G = Vout / Vin = Av / (1 + Beta * Av).
+When open-loop gain Av is very large (Av >> 1):
+  G ≈ 1 / Beta.
+Advantages: Stabilizes gain against component drift, reduces non-linear distortion, expands operational bandwidth, and lowers circuit noise."
+"Module 1","Multistage Amplifiers and Inter-stage Coupling","Explain the overall gain, bandwidth trade-off, and coupling methods in multistage amplifiers.","","Multistage amplifiers cascade multiple single-stage amplifiers to achieve higher amplification:
+- Overall Gain: Product of individual stage gains: Av = Av1 * Av2 * Av3 * ...
+- Gain-Bandwidth Trade-off: Higher overall gain results in reduced overall bandwidth compared to an individual stage.
+- Coupling Methods:
+  1. RC Coupling: Uses resistor-capacitor networks; inexpensive, excellent audio fidelity.
+  2. Transformer Coupling: Uses inter-stage transformers; provides impedance matching and high efficiency at RF.
+  3. Direct Coupling: Directly connects stages without reactive components; amplifies DC and very low-frequency signals."

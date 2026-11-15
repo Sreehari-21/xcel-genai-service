@@ -1,0 +1,44 @@
+"module","topic","instruction","input","output"
+"Module 4","Centroid vs Center of Gravity","Differentiate between Centroid and Center of Gravity and explain their structural significance.","","- Center of Gravity (CG): The point through which the entire weight of a physical 3D body acts in any orientation.
+- Centroid: The geometric center of a 1D line, 2D area, or 3D volume, representing the point where the first moment of area equals zero.
+Structural Significance: Essential for locating the neutral axis in beam bending, determining shear centers, computing axial column buckling loads, and ensuring overturning stability of dams and retaining walls."
+"Module 4","Method of Moments for Centroid","Derive the mathematical formulas for locating the centroid of composite planar areas using the Principle of Moments.","","The moment of the total area A about any reference axis equals the algebraic sum of the moments of individual component areas (a_i) about that same axis:
+A * x_bar = sum(a_i * x_i) -> x_bar = sum(a_i * x_i) / sum(a_i) = integral(x dA) / A.
+A * y_bar = sum(a_i * y_i) -> y_bar = sum(a_i * y_i) / sum(a_i) = integral(y dA) / A.
+For cutouts or hollow cavities, the subtracted area is treated as negative: sum(a_i * x_i - a_hole * x_hole) / sum(a_i - a_hole)."
+"Module 4","Centroid of a Rectangle from First Principles","Derive the centroid coordinates of a rectangular lamina (b x d) using integration.","Base b, depth d.","Consider a horizontal elemental strip of thickness dy at distance y from base AB:
+Area of strip dA = b * dy.
+Moment about base AB: dM = y * dA = b * y * dy.
+Total moment: M = integral from 0 to d of (b * y dy) = b * [y^2 / 2] from 0 to d = (b * d^2) / 2.
+Total area A = b * d.
+Centroid distance: y_bar = M / A = (b * d^2 / 2) / (b * d) = d / 2.
+Similarly, taking vertical strips dx gives x_bar = b / 2."
+"Module 4","Centroid of a Triangle from First Principles","Derive the centroid of a triangular lamina of base b and height d from first principles.","Base b, altitude d.","Consider an elemental strip of length b1 and thickness dy at distance y from base AB.
+By similar triangles: b1 / b = (d - y) / d -> b1 = b * (d - y) / d.
+Strip area: dA = b1 * dy = (b / d) * (d - y) * dy.
+Moment of strip about base AB: dM = y * dA = (b / d) * (d * y - y^2) * dy.
+Integrate from 0 to d:
+M = (b / d) * integral_0^d (d*y - y^2) dy = (b / d) * [d*(d^2/2) - (d^3/3)] = (b / d) * (d^3 / 6) = (b * d^2) / 6.
+Total area of triangle: A = (1/2) * b * d.
+y_bar = M / A = ((b * d^2) / 6) / ((b * d) / 2) = d / 3.
+Thus, the centroid of a triangle lies at height d/3 from the base (or 2d/3 from the apex)."
+"Module 4","Centroid of a Semicircle and Quarter Circle","Derive the distance of the centroid of a semicircular lamina from its diametral base.","Radius R.","Consider a semicircular area symmetrical about the vertical Y-axis (hence x_bar = 0).
+Divide into elemental triangular sectors of angle d_theta at angle theta: sector area dA = (1/2) * R * (R * d_theta) = (1/2) * R^2 * d_theta.
+Centroid of elemental sector is at distance (2/3)*R from origin; its vertical coordinate y = (2/3) * R * sin(theta).
+dM_x = y * dA = [(2/3)*R*sin(theta)] * [(1/2)*R^2*d_theta] = (R^3 / 3) * sin(theta) d_theta.
+Integrate theta from 0 to pi:
+M_x = (R^3 / 3) * integral_0^pi sin(theta) d_theta = (R^3 / 3) * [-cos(theta)]_0^pi = (R^3 / 3) * (1 - (-1)) = (2 * R^3) / 3.
+Total area of semicircle A = (pi * R^2) / 2.
+y_bar = M_x / A = [(2 * R^3) / 3] / [(pi * R^2) / 2] = 4*R / (3*pi).
+For a quarter circle, both x_bar and y_bar equal 4*R / (3*pi)."
+"Module 4","Centroid Summary for Geometric Standard Shapes","Summarize the centroid coordinates and areas for standard plane figures.","","- Rectangle (b x d): Area = b*d; x_bar = b/2, y_bar = d/2.
+- Triangle (base b, height d): Area = 0.5*b*d; y_bar = d/3 from base.
+- Circle (radius R): Area = pi*R^2; x_bar = R, y_bar = R.
+- Semicircle (radius R, base on x-axis): Area = 0.5*pi*R^2; x_bar = 0 (on axis of symmetry), y_bar = 4*R / (3*pi).
+- Quarter Circle: Area = 0.25*pi*R^2; x_bar = 4*R / (3*pi), y_bar = 4*R / (3*pi)."
+"Module 4","Centroid of Composite T-Sections and I-Sections","Explain the step-by-step procedure to locate the centroid of an asymmetrical T-section or I-section.","","1. Choose a reference origin (bottom-left corner) with horizontal X-axis and vertical Y-axis.
+2. Divide the section into standard rectangular components (flanges and web).
+3. Check for symmetry: If symmetrical about Y-axis, x_bar equals total width / 2.
+4. Tabulate for each component: Area a_i, individual centroid coordinates (x_i, y_i), and moment products (a_i * x_i, a_i * y_i).
+5. Compute sums: Sigma a_i, Sigma (a_i * x_i), Sigma (a_i * y_i).
+6. Calculate composite centroid: x_bar = Sigma (a_i * x_i) / Sigma a_i, y_bar = Sigma (a_i * y_i) / Sigma a_i."

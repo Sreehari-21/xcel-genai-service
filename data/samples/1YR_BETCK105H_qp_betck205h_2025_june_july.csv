@@ -1,0 +1,29 @@
+﻿Module,Q No,Part,Question,Marks,Bloom's Level,CO
+1,1,a,What is IoT? Write the characteristics of IoT system.,6,L1,CO1
+1,1,b,Explain four broad categories of network based on reachability.,6,L2,CO1
+1,1,c,Explain OSI model with the help of neat diagram.,8,L2,CO1
+1,2,a,With a neat diagram explain the evolution of IoT.,8,L2,CO1
+1,2,b,Differentiate between IoT and WoT.,4,L2,CO1
+1,2,c,Explain various networking components of IoT with a neat diagram.,8,L2,CO1
+2,3,a,Define sensor and explain the characteristics of sensor.,6,L1,CO2
+2,3,b,Explain the factors affecting sensorial deviations.,6,L2,CO2
+2,3,c,"With a block diagram, explain the functional blocks of a typical sensor node in IoT.",8,L2,CO2
+2,4,a,Differentiate between sensors and actuators.,4,L1,CO2
+2,4,b,Explain the desired characteristics of actuators used in IoT.,6,L2,CO2
+2,4,c,Explain any five classes of actuators.,10,L2,CO2
+3,5,a,What are the different data formats found in IoT network? Explain briefly.,6,L2,CO3
+3,5,b,Explain the importance of processing in IoT.,4,L2,CO3
+3,5,c,"With a neat diagram, explain on-site processing topology. Mention its merits and demerits.",10,L2,CO3
+3,6,a,Explain IoT device design and selection considerations.,10,L2,CO3
+3,6,b,With a neat diagram explain collaborative processing technology.,6,L2,CO3
+3,6,c,Explain four offload location types.,4,L2,CO3
+4,7,a,What is virtualization? Explain its advantages from end-user and service provider point of view.,10,L2,CO4
+4,7,b,Explain different types of virtualization in detail.,5,L2,CO4
+4,7,c,Explain service level agreement and its metrics in cloud computing.,5,L2,CO4
+4,8,a,Explain the features of (i) Cloud Analyst (ii) Green cloud,5,L2,CO4
+4,8,b,"With a neat diagram, explain the components of an agricultural IoT.",10,L2,CO4
+4,8,c,Explain the advantages of IoT in agriculture.,5,L2,CO4
+5,9,a,Explain the components of vehicular IoT with a neat diagram.,10,L2,CO5
+5,9,b,Explain the advantages and risks in healthcare IoT.,10,L2,CO5
+5,10,a,"With a neat diagram, explain the layered architecture of AmbuSens system of healthcare IoT.",10,L2,CO5
+5,10,b,Illustrate the types of machine learning and explain in detail.,10,L3,CO5

@@ -1,0 +1,36 @@
+"module","topic","instruction","input","output"
+"Module 4","Molecular Weight of Polymers and Polydispersity Index","Define number average molecular weight (Mn), weight average molecular weight (Mw), and PDI.","","- Number Average (Mn): Mn = sum(Ni * Mi) / sum(Ni)
+- Weight Average (Mw): Mw = sum(Ni * Mi^2) / sum(Ni * Mi)
+- Polydispersity Index (PDI): PDI = Mw / Mn.
+If PDI = 1, polymer is monodisperse (homogeneous). If PDI > 1, polymer is polydisperse (heterogeneous chain lengths)."
+"Module 4","Kevlar: Synthesis, Properties, and Applications","Describe the synthesis, properties, and applications of Kevlar.","","Synthesis: Polycondensation of 1,4-phenylenediamine (p-phenylenediamine) and terephthaloyl chloride in N-methylpyrrolidone/CaCl2, liberating HCl.
+Properties: Extremely high tensile strength-to-weight ratio, high stiffness, thermal stability, and corrosion resistance.
+Applications: Bulletproof vests, armor vests, aerospace fuselage panels, lightweight boat hulls, puncture-resistant tires."
+"Module 4","Conducting Polymers and Polyacetylene Synthesis","Define conducting polymers and describe the synthesis of polyacetylene.","","Conducting polymers are organic polymers with extended conjugated pi-electron systems exhibiting electrical conductivity.
+Synthesis of Polyacetylene: Polymerization of acetylene gas using Ziegler-Natta catalyst [Ti(O-iPr)4 / Al(C2H5)3], involving metal insertion into the alkyne triple bond to form alternating single and double carbon bonds (-CH=CH-)n."
+"Module 4","Conduction Mechanism in Polyacetylene (p-doping)","Explain the mechanism of oxidative p-doping in polyacetylene.","","p-doping uses oxidizing agents (e.g., I2 in CCl4):
+1. Initial oxidation removes a pi-electron forming a radical cation (polaron) compensated by I3-.
+2. Second oxidation forms a bipolaron (dication).
+3. Recombination of radicals yields mobile positive charge carriers delocalized across the conjugated chain.
+Conductivity increases by up to 10 orders of magnitude (from 10^-5 S/cm to 10^3 - 10^5 S/cm)."
+"Module 4","Graphene Oxide (GO): Synthesis, Properties, and Uses","Describe the synthesis (Hummers method), properties, and applications of Graphene Oxide.","","Synthesis: 2g graphite + 2g NaNO3 in 50 mL H2SO4 at 0-5°C; slowly add 6g KMnO4 (<15°C); warm to 35°C for 48h; quench with 10 mL H2O2, filter, and vacuum dry.
+Properties: 2D sheet functionalized with -OH, -COOH, epoxy groups; high mechanical strength, thermal conductivity, water dispersibility.
+Applications: Supercapacitors, water purification membranes, biosensors, nanocomposites."
+"Module 4","Solar Photovoltaic (PV) Cells","Explain the construction, working, advantages, and limitations of Silicon PV cells.","","Construction: p-n junction silicon wafer with top anti-reflective TiO2 coating, top metallic contact grid, and bottom silver electrode.
+Working: Incident solar photons knock electrons free in depletion/p-region, forming electron-hole pairs; built-in electric field sweeps electrons to n-side, driving DC electric current through external load.
+Advantages: Non-polluting, zero greenhouse gas emissions, low operational maintenance.
+Disadvantages: High initial cost, intermittent generation (daylight only), DC-only requiring inverters."
+"Module 4","Green Hydrogen via Water Electrolysis","Explain water electrolysis for green hydrogen production.","","Electrochemical splitting of water using renewable electricity: 2H2O(l) -> 2H2(g) + O2(g).
+Anode (Oxidation): 2H2O -> O2 + 4H+ + 4e-.
+Cathode (Reduction): 4H+ + 4e- -> 2H2.
+Produces zero-carbon hydrogen fuel with high gravimetric energy density."
+"Module 4","Alkaline Water Electrolysis","Describe the construction and reactions of an alkaline water electrolyzer.","","Construction: Ni-based electrodes immersed in 25-35% KOH aqueous electrolyte, separated by a porous gas-separating diaphragm. Operating voltage: 1.3 - 2.0V.
+- Anode: 2OH- -> 1/2 O2 + H2O + 2e-
+- Cathode: 2H2O + 2e- -> H2 + 2OH-
+- Overall: H2O -> H2 + 1/2 O2.
+Advantages: Inexpensive non-noble metal catalysts, long stack durability, well-established technology."
+"Module 4","Proton Exchange Membrane (PEM) Electrolysis","Explain the principle and advantages of PEM water electrolysis.","","Construction: Solid polymer electrolyte membrane (Nafion) coated with electrocatalysts.
+Working: Water pumped to anode splits into O2, 4H+, and 4e-. Protons migrate across solid PEM to cathode to form H2 gas.
+- Anode: 2H2O -> O2 + 4H+ + 4e-
+- Cathode: 4H+ + 4e- -> 2H2
+Advantages: No corrosive liquid electrolyte leaks, high gas purity, compact high-current-density operation."

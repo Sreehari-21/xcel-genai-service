@@ -1,0 +1,47 @@
+"module","topic","instruction","input","output"
+"Module 2","Operators in C","List all categories of operators supported in C.","","1. Arithmetic Operators (+, -, *, /, %)
+2. Relational Operators (<, <=, >, >=)
+3. Equality Operators (==, !=)
+4. Logical Operators (&&, ||, !)
+5. Unary Operators (+, -, ++, --, sizeof)
+6. Conditional Operator (?:)
+7. Bitwise Operators (&, |, ^, ~, <<, >>)
+8. Assignment Operators (=, +=, -=, *=, /=, %=, etc.)
+9. Comma Operator (,)
+10. Sizeof Operator"
+"Module 2","Arithmetic Operators & Modulus Rule","Explain binary arithmetic operators and the modulus operator rule.","","Arithmetic operators include addition (+), subtraction (-), multiplication (*), division (/), and modulus (%).
+Rule for Modulus (%): Returns the integer remainder of division. It can ONLY be applied to integer operands; it cannot be used with floating-point or double numbers."
+"Module 2","Relational and Equality Operators","Differentiate between relational and equality operators in C.","","Relational operators (<, <=, >, >=) compare two values to establish relative ordering and return 1 (true) or 0 (false).
+Equality operators (==, !=) test for strict equality or inequality and have lower precedence than relational operators. Note: '=' is assignment, whereas '==' is equality comparison."
+"Module 2","Logical Operators & Truth Tables","Explain logical AND, OR, and NOT operators in C.","","- Logical AND (&&): Returns 1 only if both operands evaluate to non-zero (true); returns 0 otherwise.
+- Logical OR (||): Returns 1 if at least one operand evaluates to non-zero (true); returns 0 otherwise.
+- Logical NOT (!): Unary operator that inverts truth value (returns 1 if operand is 0, and 0 if operand is non-zero)."
+"Module 2","Prefix vs Postfix Increment/Decrement","Compare prefix and postfix increment and decrement operators.","","- Prefix (++a, --a): Modifies the operand's value first, then evaluates the updated value in the expression.
+- Postfix (a++, a--): Evaluates the current value of operand in expression first, then modifies the variable in memory."
+"Module 2","Conditional (Ternary) Operator","Explain the syntax and usage of the conditional operator (?:) with an example.","","Syntax: exp1 ? exp2 : exp3;
+Evaluates exp1. If true, exp2 is evaluated and returned; if false, exp3 is evaluated and returned.
+Example (finding max of two numbers):
+int max = (a > b) ? a : b;"
+"Module 2","Bitwise Operators","Explain bitwise operations in C: AND, OR, XOR, NOT, and shift operators.","","- Bitwise AND (&): 1 if both bits are 1.
+- Bitwise OR (|): 1 if either bit is 1.
+- Bitwise XOR (^): 1 if bits are different (0^1=1, 1^0=1, 1^1=0, 0^0=0).
+- Bitwise NOT (~): Inverts each bit (one's complement).
+- Bitwise Left Shift (<<): Shifts bits left, filling right with zeros (multiplies by 2^n).
+- Bitwise Right Shift (>>): Shifts bits right (integer divides by 2^n)."
+"Module 2","Comma and Sizeof Operators","Explain the function of comma and sizeof operators.","","- Comma Operator (,): Evaluates expressions from left to right, discarding previous results and returning the rightmost expression's value. Lowest operator precedence.
+- Sizeof Operator: Unary compile-time operator returning the memory size in bytes of a data type or variable (e.g., sizeof(int) gives 2 or 4)."
+"Module 2","Type Conversion vs Type Casting","Distinguish between implicit type conversion and explicit type casting.","","- Type Conversion (Implicit): Performed automatically by compiler in mixed expressions to promote lower types to higher types (char -> int -> float -> double) to avoid data loss.
+- Type Casting (Explicit): Programmed forced conversion of data types using syntax: (target_type) expression (e.g., sal = (int)salary;)."
+"Module 2","Decision Making Statements","Explain if, if-else, and if-else-if ladder constructs in C.","","- if statement: Executes statement block only if test condition is true.
+- if-else statement: Executes block 1 if true; executes block 2 if false.
+- if-else-if ladder: Sequentially tests conditions; executes block for first true condition, skipping remaining checks; optional trailing else handles fallback."
+"Module 2","Common If Statement Pitfall","What is the common assignment vs equality pitfall in C if statements?","","Writing 'if(a = 10)' instead of 'if(a == 10)'. The single '=' performs assignment, setting a to 10 and evaluating to 10 (true), rather than testing whether a equals 10."
+"Module 2","Switch-Case Statement","Explain the switch statement, role of break, and default case.","","The switch statement evaluates an integral/char expression against case constants. When a match is found, corresponding statements execute.
+- break statement: Terminates the switch block; without break, execution falls through into subsequent cases.
+- default: Executes when no case matches the expression."
+"Module 2","Looping Constructs","Compare while, do-while, and for loops in C.","","- while loop: Entry-controlled loop; checks condition before executing body; body executes 0 or more times.
+- do-while loop: Exit-controlled loop; executes body first, then checks condition; guaranteed to execute at least once.
+- for loop: Compact entry-controlled loop combining initialization, test condition, and increment/update in header: for(init; cond; update)."
+"Module 2","Jump Statements: break, continue, goto","Explain break, continue, and goto statements in C.","","- break: Immediately exits nearest enclosing loop or switch construct.
+- continue: Skips remainder of current loop iteration and proceeds immediately to next iteration.
+- goto: Unconditional jump to a labeled statement (label:) within same function; discourages structured programming."

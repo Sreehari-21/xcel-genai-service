@@ -1,0 +1,26 @@
+"module","topic","instruction","input","output"
+"Module 3","Isometric Projection vs Isometric View","Differentiate between Isometric Projection and Isometric View (Drawing).","","- Isometric Scale / Projection: Dimensions are foreshortened by the isometric factor: Isometric Length = True Length * sqrt(2/3) ≈ 0.8164 * True Length. Used when the problem explicitly specifies 'Isometric Projection'.
+- Isometric View (Isometric Drawing): Drawn using true scales (scale 1:1) without isometric foreshortening.
+- Axes: Isometric axes are inclined at 120° to each other (or two receding axes at 30° to horizontal line and one vertical axis)."
+"Module 3","Four-Center Method for Circles & Cylinders","Explain the Four-Center Method used to construct circles in isometric projections.","","1. Enclose the circle of diameter D in an isometric rhombus with sides equal to ISO D at 30°.
+2. From the obtuse angle vertices (two opposite corners), draw perpendicular lines to the midpoints of the opposite sides.
+3. The intersections of these perpendicular lines inside the rhombus give two small arc centers (C3, C4).
+4. The obtuse vertices themselves act as two large arc centers (C1, C2).
+5. Strike arcs from C1 and C2 with radius to opposite midpoints, and from C3 and C4 to complete the isometric ellipse."
+"Module 3","Sphere and Hemisphere in Isometric Projections","Explain the critical rule for representing a sphere and hemisphere in isometric projection.","","CRITICAL RULE FOR SPHERES:
+1. The isometric projection of a sphere is ALWAYS a true circle with TRUE RADIUS, not isometric radius. The center of the sphere is raised vertically from the base support by ISOMETRIC RADIUS (ISO R).
+2. For a hemisphere: The circular flat base is drawn as an isometric ellipse using ISO diameter, while the bottom spherical contour is drawn as a semicircle with TRUE RADIUS centered at the isometric center."
+"Module 3","Combination of Solids - Sphere on Cube / Frustum","Explain the step-by-step construction of a sphere resting centrally on top of a frustum or cube.","Problem: Sphere of diameter 50mm resting centrally on top of a cube of 50mm sides.","1. Draw isometric box of cube of sides ISO 50mm inclined at 30° to horizontal.
+2. Locate center O1 of top square face of cube by intersecting diagonals.
+3. From O1, draw a vertical axis line upward by ISO RADIUS = ISO 25mm to locate sphere center O2.
+4. From center O2, draw a circle with TRUE RADIUS of 25mm (dia 50mm).
+5. Darken visible outlines: the top spherical outline and non-overlapping front edges of the cube."
+"Module 3","Frustums of Pyramids and Cones in Isometric","Explain how to construct the isometric projection of a frustum of a square/pentagonal pyramid.","","1. Construct bottom base box using isometric scale for bottom dimensions at 30° to horizontal.
+2. Locate center of base, project axis vertically up by ISO Height to locate top center.
+3. Construct top base box centered on top axis point using isometric scale of top dimensions.
+4. Connect corresponding corner points of bottom and top base figures with straight lines (lateral edges).
+5. Identify visible and hidden lines based on viewing orientation."
+"Module 3","Inverted Solids & Co-axial Combinations","Describe the construction when a cone rests centrally in an inverted hemisphere.","Problem: Hemisphere diameter 70mm placed on ground on curved surface with a cone of base diameter 70mm and height 70mm resting centrally on it.","1. The lowest point of hemisphere touches ground. Its center O is located at height ISO R (ISO 35mm).
+2. The flat circular face is at top: draw isometric ellipse of diameter ISO 70mm.
+3. From center of top circular face, raise cone axis by ISO 70mm to apex O'.
+4. Draw tangents from apex O' to the base ellipse to form the cone outline."

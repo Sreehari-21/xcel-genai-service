@@ -1,0 +1,53 @@
+"module","topic","instruction","input","output"
+"Module 2","Operational Amplifier Definition and Pin Configuration","Define an operational amplifier (Op-Amp) and describe the standard 8-pin DIP package.","","An Op-Amp is a high-gain, direct-coupled differential amplifier with two high-impedance inputs (Inverting '-' and Non-Inverting '+') and one low-impedance output.
+8-Pin DIP Configuration:
+- Pin 1: Offset Null
+- Pin 2: Inverting Input (-)
+- Pin 3: Non-Inverting Input (+)
+- Pin 4: Negative Power Supply (-VEE)
+- Pin 5: Offset Null
+- Pin 6: Output (Vo)
+- Pin 7: Positive Power Supply (+VCC)
+- Pin 8: No Connection (NC)"
+"Module 2","Key Op-Amp Parameters","Define Open-Loop Gain, Closed-Loop Gain, Input/Output Resistance, Input-Offset Voltage, Full-Power Bandwidth, and Slew Rate.","","1. Open-Loop Voltage Gain (Av_OL): Ratio of output to differential input voltage without feedback: Av_OL = Vout / Vin (typically 90 dB to 106 dB / 200,000).
+2. Closed-Loop Voltage Gain (Av_CL): Gain with negative feedback applied.
+3. Input Resistance (Rin): Ratio of input voltage to input current (typically > 2 MΩ to infinity).
+4. Output Resistance (Rout): Ratio of open-circuit output voltage to short-circuit output current (< 100 Ω, ideally 0 Ω).
+5. Input Offset Voltage: Differential voltage required at the input terminals to make output voltage exactly zero.
+6. Slew Rate (SR): Maximum rate of change of output voltage over time in response to a step input: SR = Delta Vout / Delta t (measured in V/μs, typically 0.5 to 20 V/μs)."
+"Module 2","Ideal Op-Amp Characteristics","List the ideal electrical characteristics of an operational amplifier.","","1. Open-loop voltage gain: Infinite (Av_OL = infinity).
+2. Input resistance: Infinite (Rin = infinity, zero input current).
+3. Output resistance: Zero (Rout = 0).
+4. Bandwidth: Infinite (BW = infinity, flat response from DC to infinity).
+5. Slew rate: Infinite (SR = infinity, instantaneous response).
+6. Input offset voltage: Zero (Vio = 0 when Vin = 0)."
+"Module 2","Basic Op-Amp Configurations (Inverting, Non-Inverting, Differential)","Explain the closed-loop voltage gain formulas for Inverting, Non-Inverting, and Voltage Follower Op-Amp configurations.","","1. Inverting Amplifier: Input applied to inverting terminal via Rin, feedback via Rf: Vout = - (Rf / Rin) * Vin; produces 180° phase inversion.
+2. Non-Inverting Amplifier: Input applied to non-inverting terminal, feedback divider to inverting: Vout = (1 + Rf / Rin) * Vin; zero phase shift.
+3. Voltage Follower (Buffer): 100% negative feedback with output tied directly to inverting input (Rf = 0): Vout = Vin; Voltage Gain Av = 1, extremely high input impedance, very low output impedance."
+"Module 2","Op-Amp Linear Circuits: Differentiator, Integrator, Summing Amplifier","Explain the circuit operations and output formulas of Op-Amp Differentiator, Integrator, and Summing Amplifier.","","- Differentiator: Input capacitor C in series, feedback resistor R: Vout = - R * C * (dVin / dt); produces output proportional to rate of change of input (converts square waves to narrow pulse spikes).
+- Integrator: Input resistor R in series, feedback capacitor C: Vout = - (1 / (R * C)) * integral(Vin dt); produces output ramping linearly with constant input (converts square wave to triangle wave).
+- Summing Amplifier: Multiple input resistors connected to inverting virtual ground: Vout = - ((Rf/R1)*V1 + (Rf/R2)*V2); when R1=R2=Rf, Vout = - (V1 + V2)."
+"Module 2","Op-Amp Comparator","Describe the operation of an Op-Amp Comparator circuit.","","An Op-Amp comparator operates in open-loop mode (no negative feedback) to compare two input voltages V1 and V2:
+- If V(+) > V(-), output saturates to positive power rail (+VCC).
+- If V(+) < V(-), output saturates to negative power rail (-VEE).
+Converts analog input waveforms into bi-level digital logic levels."
+"Module 2","Oscillator Principles & Barkhausen Criterion","Explain the principles of sinusoidal oscillators and state the Barkhausen criterion.","","An oscillator is an electronic signal generator converting DC power into periodic AC waveforms using regenerative (positive) feedback.
+Barkhausen Criterion for Sustained Oscillations:
+1. The total loop phase shift around the feedback loop must be 0° or 360° at the oscillation frequency.
+2. The loop gain must be equal to or greater than unity: |Beta * Av| >= 1."
+"Module 2","RC Phase Shift (Ladder) Oscillator","Describe the construction and oscillation frequency of a 3-stage CR ladder oscillator.","","Uses a single BJT amplifier in common-emitter configuration (providing 180° phase shift) coupled to a 3-stage CR ladder feedback network (each stage contributing 60°, totaling 180°).
+Total loop phase shift = 180° + 180° = 360°.
+Frequency of oscillation: f = 1 / (2 * pi * sqrt(6) * C * R).
+Network attenuation is 1/29; therefore, transistor amplifier must provide a voltage gain Av >= 29 to sustain oscillations."
+"Module 2","Wien Bridge Oscillator","Explain the working, feedback network, and frequency formula of a Wien Bridge Oscillator.","","Uses an Op-Amp non-inverting amplifier (0° phase shift) paired with a lead-lag Wien bridge network (series RC branch and parallel RC branch).
+- At resonant frequency, bridge phase shift is exactly 0° and attenuation is 1/3 (Beta = 1/3).
+- Op-Amp gain must be set to Av >= 1 + Rf/Rin = 3 (so Rf = 2 * Rin).
+Frequency of oscillation: f = 1 / (2 * pi * R * C) (when R1 = R2 = R and C1 = C2 = C)."
+"Module 2","Multivibrators: Astable, Monostable, and Bistable","Classify multivibrators and describe the operation of a single-stage Op-Amp astable oscillator.","","Multivibrators produce non-sinusoidal rectangular/pulse waveforms:
+1. Astable: Free-running with no stable states; continuously toggles between two quasi-stable states.
+2. Monostable: Has one stable state; produces a single timed output pulse upon receiving an external trigger ('one-shot').
+3. Bistable: Has two stable states; requires triggers to switch states (flip-flop).
+Op-Amp Astable Oscillator: Uses positive feedback via R1-R2 voltage divider and negative feedback through charging RC network. Generates square wave with period:
+T = 2 * R * C * ln(1 + 2*(R2 / R1))."
+"Module 2","Crystal Controlled Oscillators","Explain the principle and advantages of quartz crystal oscillators.","","Uses a piezoelectric quartz crystal as the frequency-determining resonant element. When mechanical stress or AC voltage is applied across crystal faces, it vibrates at a precise mechanical resonance frequency defined by its physical cut and thickness.
+Advantages: Extremely high quality factor (Q-factor), frequency stability to within a few parts per million (ppm), and high temperature stability across MHz ranges."

@@ -1,0 +1,45 @@
+"module","topic","instruction","input","output"
+"Module 3","The Eight Parts of Speech","List and define the eight parts of speech with examples.","","1. Noun: Names a person, place, thing, or concept (table, Bengaluru, wisdom).
+2. Pronoun: Replaces a noun (he, she, they, someone).
+3. Verb: Expresses action, occurrence, or state of being (run, write, become, is).
+4. Adjective: Modifies or describes a noun or pronoun (large, blue, efficient).
+5. Adverb: Modifies a verb, adjective, or another adverb (slowly, very, gracefully).
+6. Preposition: Establishes a spatial, temporal, or logical relationship between a noun and another word (in, at, under, through).
+7. Conjunction: Links words, phrases, or clauses (and, but, because, although).
+8. Interjection: Expresses sudden emotion or exclamation (Wow!, Ouch!, Alas!)."
+"Module 3","Classification of Nouns","Explain common, proper, collective, material, and abstract nouns with examples.","","- Common Noun: Generic name for people, places, or items (city, mountain, student).
+- Proper Noun: Specific named entity capitalized in writing (Himalayas, Ganges, India, Shakespeare).
+- Collective Noun: Group treated as a unified whole (flock of birds, herd of cattle, jury, committee).
+- Material Noun: Physical matter, substance, or ingredient (gold, silver, iron, wood, cotton).
+- Abstract Noun: Intangible quality, idea, concept, or emotional state (honesty, freedom, courage, justice)."
+"Module 3","Cases of Nouns","Describe the four grammatical cases of nouns in English.","","1. Nominative Case: Noun acting as the grammatical subject of a finite verb ('The engine runs smoothly').
+2. Objective / Accusative Case: Noun functioning as the direct or indirect object of a verb or preposition ('She operated the machine').
+3. Possessive / Genitive Case: Denotes ownership, authorship, or origin with an apostrophe ('Alice's report').
+4. Vocative Case: Noun utilized for direct address ('Students, submit your assignments')."
+"Module 3","Types of Pronouns","Differentiate between Demonstrative, Relative, Reflexive, and Emphatic pronouns.","","- Demonstrative Pronouns: Point to specific entities (this, that, these, those).
+- Relative Pronouns: Introduce subordinate clauses relating back to an antecedent (who, whom, which, that).
+- Reflexive Pronouns: Used when the subject and object refer to the identical entity ('He cut himself').
+- Emphatic / Intensive Pronouns: Reiterate the subject for added rhetorical emphasis ('I will verify the code myself')."
+"Module 3","Rules for Articles (A, An, The, and Zero Article)","Explain the rules governing definite and indefinite articles and when the zero article is applied.","","1. Indefinite Articles ('a' / 'an'): Used before singular countable nouns mentioned non-specifically. Use 'a' before consonant sounds ('a university', 'a European') and 'an' before vowel sounds ('an hour', 'an honest man').
+2. Definite Article ('the'): Used when referring to specific, unique, or previously introduced entities (the sun, the Pacific Ocean, the principal).
+3. Zero Article (No article): Applied before non-count or plural nouns in a general sense, names of sports, academic subjects, proper nouns, and languages (e.g., 'We love science', 'She speaks German')."
+"Module 3","Question Tags Rules and Syntax","Explain the rules for constructing grammatical question tags with examples.","","Question tags turn statements into questions to solicit confirmation:
+- Rule 1 (Polarity): Positive main clause requires a negative tag ('You are ready, aren't you?'); negative main clause requires a positive tag ('He hasn't arrived, has he?').
+- Rule 2 (Auxiliary Verb): The tag repeats the auxiliary verb of the main clause, or uses do/does/did for simple tenses ('She plays well, doesn't she?').
+- Rule 3 (Subject): Must be an appropriate subject pronoun.
+- Special cases: 'I am right, aren't I?'; 'Let's begin, shall we?'; 'Close the door, will you?'."
+"Module 3","Vocabulary, Synonyms, and Antonyms","Provide meanings, synonyms, and antonyms for high-frequency English vocabulary words.","","- Sterile: Barren, infertile (Antonym: Fertile, productive)
+- Annihilate: Destroy, obliterate (Antonym: Create, preserve)
+- Prohibit: Forbid, ban (Antonym: Allow, permit)
+- Intrepid: Fearless, courageous (Antonym: Timid, cowardly)
+- Authentic: Genuine, real (Antonym: Fake, counterfeit)
+- Hostile: Unfriendly, antagonistic (Antonym: Friendly, cordial)
+- Behemoth: Enormous entity, giant (Antonym: Miniature, tiny)
+- Precarious: Uncertain, unstable, perilous (Antonym: Secure, stable)"
+"Module 3","One-Word Substitutions","List common one-word substitutions for definitions in English.","","- Philanthropist: A person who seeks to promote the welfare of others, especially by donating money.
+- Lexicographer: A person who compiles dictionaries.
+- Spinster: An unmarried woman beyond the usual age of marriage.
+- Fable: A short animal tale conveying a moral lesson.
+- Illegible: Writing that is impossible or difficult to read.
+- Fatalist: One who believes all events are predetermined by fate.
+- Linguist: A person skilled in foreign languages."

@@ -19,7 +19,7 @@ This report provides the verification and benchmark results for the stabilized a
 ```
 ============================= test session starts ==============================
 platform darwin -- Python 3.11.10, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/sreehariharshan/Desktop/xcel
+rootdir: /workspace/xcel
 configfile: pytest.ini
 collected 32 items
 

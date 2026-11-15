@@ -1,0 +1,35 @@
+"module","topic","instruction","input","output"
+"Module 1","Definition and Concept of Communication","Define communication and explain how language functions as a tool for communication.","","Communication is the imparting or exchanging of information, ideas, thoughts, or feelings through speaking, writing, gestures, or other media, typically involving two or more parties. Language serves as a primary tool by providing a structured system, vocabulary, grammatical rules, and symbols/gestures to convey precise meaning between individuals."
+"Module 1","Process of Communication","Describe the components and stages involved in the communication cycle.","","The communication process comprises:
+1. Sender: The source who conceives and initiates the message.
+2. Encoding: Translating thoughts/ideas into symbolic form (words, symbols, gestures).
+3. Message & Channel: The physical or electronic transmission medium (oral, written, digital).
+4. Receiver: The intended recipient of the message.
+5. Decoding: The interpretation and translation of the received symbols by the receiver.
+6. Feedback: The receiver's observed response returned to the sender, ensuring common understanding and completing the loop.
+* Noise/Bias/Error: Unwanted interference at any stage that distorts the message."
+"Module 1","Verbal vs Non-Verbal Communication","Differentiate between verbal and non-verbal communication with examples.","","- Verbal Communication: The use of spoken or written words to convey messages. Examples: Oral communication (speeches, phone calls, meetings) and Written communication (letters, emails, text messages, reports).
+- Non-Verbal Communication (NVC): Transmission of messages or signals without words. Examples: Facial expressions, eye contact, body language, gestures, postures, and dress code."
+"Module 1","Barriers to Communication","Explain the major categories of communication barriers and give examples of each.","","1. Semantic Barriers (Language): Ambiguity, poor vocabulary, jargon, overly technical words, or lack of clarity.
+2. Psychological Barriers: Prejudices, premature evaluation, lack of attention, or emotional resistance.
+3. Organizational Barriers: Rigid hierarchy, complex administrative structures, or restrictive rules.
+4. Cultural Barriers: Differences in cultural norms, values, and traditions between communicators.
+5. Physical Barriers: Environmental noise, faulty equipment, distance, closed cabins, or physical partitions.
+6. Physiological Barriers: Hearing or speech impairments, dyslexia, or physical illness."
+"Module 1","Overcoming Communication Barriers","List effective strategies to overcome barriers to communication.","","- Know your subject thoroughly and focus on the core communication objective.
+- Tailor language, tone, and complexity to the target audience.
+- Organize thoughts coherently before speaking or writing.
+- Choose appropriate timing and a distraction-free environment.
+- Communicate one idea at a time and solicit feedback to verify understanding.
+- Practice active listening without making premature judgments or assumptions."
+"Module 1","Directions / Flow of Communication in Organizations","Explain the four directions of formal communication in an organizational hierarchy.","","1. Downward Communication: Flows from superiors to subordinates (directives, company policies, procedures, goals, work assignments).
+2. Upward Communication: Flows from subordinates to superiors (reports, suggestions, grievances, clarification, project updates).
+3. Horizontal / Lateral Communication: Exchanges between individuals or departments at the same hierarchical level (inter-departmental coordination, peer discussions).
+4. Diagonal / Cross-Functional Communication: Information flow between employees at different levels in different departments (e.g., Marketing Manager communicating directly with a Production Foreman)."
+"Module 1","Interpersonal vs Intrapersonal Communication","Compare interpersonal and intrapersonal communication.","","- Interpersonal Communication: Occurs between two or more people. Uses external media (speech, letters, digital platforms) to exchange ideas, build relationships, and coordinate work.
+- Intrapersonal Communication: Occurs entirely within oneself. Involves internal thought processes, personal reflection, diary writing, self-evaluation, and emotional regulation."
+"Module 1","Communication Styles","Explain the four communication styles: Passive, Aggressive, Passive-Aggressive, and Assertive.","","1. Passive: Yields to others, fails to express personal needs or feelings, avoids conflict ('I just want to keep the peace').
+2. Aggressive: Dominating, dismissive, rudely demanding, blames others ('I'm right and you're wrong').
+3. Passive-Aggressive: Appears agreeable on the surface but harbors resentment, expressing hostility indirectly or sarcastically.
+4. Assertive: Clear, direct, respectful; voices personal needs, ideas, and boundaries firmly while validating and considering the perspectives of others."
+"Module 1","Active Listening Skills","Why is listening considered a primary communication skill and how can it be demonstrated?","","Listening accounts for the largest proportion of total communication time and is essential for feedback and rapport. Active listening is demonstrated by maintaining steady eye contact, nodding appropriately, asking clarifying questions, leaning slightly forward, and eliminating internal/external distractions rather than thinking about one's rebuttal."

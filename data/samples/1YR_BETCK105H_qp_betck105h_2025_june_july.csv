@@ -1,0 +1,21 @@
+﻿Module,Q No,Part,Question,Marks,Bloom's Level,CO
+1,1,a,"With necessary sketches, explain the classification of computer networks with respect to the following parameters. i) Type of connections ii) Physical Topology",10,L2,CO1
+1,1,b,Illustrate networked communication between two hosts with a neat diagram. Also explain seven layers of OSI model.,10,L3,CO1
+1,2,a,Explain six broad categories of IOT networking components along with a neat diagram.,10,L2,CO1
+1,2,b,Differentiate between following: i) M2M versus IoT ii) IoT versus CPS iii) IoT versus WoT,10,L3,CO1
+2,3,a,Explain the classification of sensor based on the i) Power requirements ii) Sensor output iii) Property to be measured,10,L2,CO2
+2,3,b,Describe the different sensing types divided in to four different categories.,10,L2,CO2
+2,4,a,Define Actuator and its mechanism. Explain different types of actuators.,10,L2,CO2
+2,4,b,Discuss the major factors that influence the choice of sensors in IOT based sensing solution.,10,L3,CO2
+3,5,a,Explain the types of data involved in IoT systems based on the following parameters. i) Based on data Format ii) Based on processing urgency,10,L2,CO3
+3,5,b,In detail explain the two types processing topologies mentioned below: i) Onsite processing ii) Off site processing,10,L2,CO3
+3,6,a,"With a typical outline diagram of an IoT deployment, briefly explain the classification of offload location types.",10,L2,CO3
+3,6,b,Explain the important factors considered for IOT device design and selection considerations.,10,L2,CO3
+4,7,a,Define virtualization. Discuss the advantages of virtualization from the perspective of end-user and CSP with suitable examples.,10,L3,CO4
+4,7,b,Explain service model and deployment model with respect to cloud model.,10,L2,CO4
+4,8,a,What is service level agreement? Explain the importance of SLA with its different metrics.,10,L2,CO4
+4,8,b,Write a short note on: i) Cloud Sim ii) Cloud Analyst,10,L2,CO4
+5,9,a,Explain the architecture of vehicular IOT and its sublayers and components.,10,L2,CO5
+5,9,b,Briefly explain the architectural layers and components of healthcare IoT.,10,L2,CO5
+5,10,a,Discuss the advantages and challenge of machine learning.,10,L2,CO5
+5,10,b,"With a neat sketch, explain the architecture of Ambusens system and its hardware.",10,L2,CO5

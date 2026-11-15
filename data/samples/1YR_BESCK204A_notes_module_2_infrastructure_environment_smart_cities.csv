@@ -1,0 +1,53 @@
+"module","topic","instruction","input","output"
+"Module 2","UN Sustainable Development Goals (SDGs)","Explain the origin, timeline, and 17 Sustainable Development Goals of the UN 2030 Agenda.","","Born at the UN Rio+20 conference in 2012 and adopted in September 2015, the 17 SDGs officially took effect on 1 January 2016 under the banner 'Leave no one behind', focusing on 5 Ps: People, Planet, Prosperity, Peace, and Partnerships.
+17 Goals:
+1. No Poverty, 2. Zero Hunger, 3. Good Health & Well-being, 4. Quality Education, 5. Gender Equality, 6. Clean Water & Sanitation, 7. Affordable & Clean Energy, 8. Decent Work & Economic Growth, 9. Industry, Innovation & Infrastructure, 10. Reduced Inequalities, 11. Sustainable Cities & Communities, 12. Responsible Consumption & Production, 13. Climate Action, 14. Life Below Water, 15. Life on Land, 16. Peace, Justice & Strong Institutions, 17. Partnerships for the Goals."
+"Module 2","Smart, Clean, and Safe City Concepts","Differentiate between Smart City, Clean City, and Safe City urban models.","","- Smart City: Urban area deploying IoT sensors, digital communication, and automated data processing to optimize traffic, water, energy, and waste management.
+- Clean City: Focuses on environmental hygiene, aggressive waste segregation, tree coverage, zero littering, and pollution mitigation (e.g., Indore ranked as India's cleanest city).
+- Safe City: Deploys integrated municipal security, surveillance, emergency inter-operability, and gender-inclusive public safety infrastructure (e.g., Nirbhaya Fund initiatives)."
+"Module 2","Municipal Water Supply and Treatment","Outline the essential stages in a municipal water treatment plant.","","Stages:
+1. Intake Screening: Coarse and fine screens block debris and floating matter.
+2. Aeration: Removes dissolved gases and oxidizes iron/manganese.
+3. Coagulation & Rapid Mixing: Chemical coagulants (alum) neutralize colloidal charges.
+4. Flocculation: Gentle mechanical paddling aggregates destabilized particles into flocs.
+5. Sedimentation: Gravitational settling of flocs in clarifier basins, producing clear water.
+6. Filtration: Rapid sand/dual-media filters remove fine residual turbidity and pathogens.
+7. Disinfection: Chlorination kills pathogenic bacteria and provides residual protection."
+"Module 2","Sanitation and Sewage Treatment Plant (STP)","Explain the operational flow of a municipal Sewage Treatment Plant (STP).","","1. Preliminary Treatment: Screen chambers remove large floating solids; grit chambers settle heavy inorganic sand and grit.
+2. Primary Treatment: Primary clarifiers settle settleable organic sludge.
+3. Secondary / Biological Treatment: Aeration tanks provide dissolved oxygen for aerobic bacteria to decompose dissolved organic matter, followed by secondary clarifiers.
+4. Sludge Treatment: Sludge digestion tanks generate methane biogas, followed by drying beds.
+5. Tertiary Treatment & Disinfection: Chlorination/UV disinfection renders water suitable for irrigation or secondary industrial reuse."
+"Module 2","Urban Air Pollution Management","List strategies for managing and reducing air pollution in urban environments.","","- Stringent industrial emission caps and continuous air quality monitoring stations.
+- Transition to electrified mass rapid transit (metro rail, electric buses).
+- Urban green infrastructure: Creating green belts, roadside arboriculture, and urban forests.
+- Clean energy adoption: Solar rooftop installations and phase-out of fossil fuels.
+- Dust suppression: Mechanical street sweeping, water mist cannons on construction sites."
+"Module 2","Solid Waste Management and Waste Hierarchy","Describe the 5-tier waste hierarchy and components of municipal solid waste management.","","Waste Hierarchy (in order of priority):
+1. Prevention (Avoid creating waste)
+2. Minimization (Reduce waste generation)
+3. Reuse (Use products repeatedly)
+4. Recycling & Composting (Material recovery and organic digestion)
+5. Disposal (Energy recovery incineration and engineered landfilling)
+Operational Components: Door-to-door source segregation (wet, dry, sanitary), GPS-tracked transport, material recovery facilities (MRFs), centralized composting, and sanitary landfilling."
+"Module 2","Criteria for Landfill Site Selection","What engineering and environmental criteria dictate the selection of a sanitary landfill site?","","1. Hydrological Distance: Located well away from rivers, lakes, wetlands, and high water tables to avoid leachate contamination.
+2. Low Soil Permeability: Clayey substrata to impede downward percolation of leachate.
+3. Safe Buffer Zone: Set away from residential communities, schools, and hospitals to avoid odor and air pollution.
+4. Prevailing Wind: Situated downwind of urban population centers.
+5. Topography: Flat to gently sloping terrain avoiding flood plains and unstable geology.
+6. Accessibility: Adequate road connectivity for heavy hauling trucks without disrupting city traffic."
+"Module 2","Urban Flooding Causes and Mitigation Measures","Analyze the causes of urban floods and explain sustainable mitigation measures.","","Causes:
+- High percentage of impermeable concrete/asphalt paving reducing rainwater infiltration.
+- Encroachment, siltation, and clogging of natural stormwater drains and lake networks.
+- Climate-induced high-intensity localized cloudburst rainfalls.
+Mitigation Measures:
+- Sustainable Drainage Systems (SuDS): Swales, retention ponds, and rainwater harvesting.
+- Permeable Pavements: Porous concrete allowing groundwater recharge.
+- Detention & Retention Basins: Temporary reservoirs buffering peak stormwater runoff.
+- Regular de-silting of underground storm sewers and real-time early warning radar systems."
+"Module 2","Energy Efficient and Smart Buildings","Detail the engineering characteristics of Energy Efficient and Smart Buildings.","","- High-Performance Thermal Insulation: Insulated roof slabs and cavity walls minimizing heat conduction.
+- Low-E Glazing: Double/triple-glazed windows blocking UV and infrared heat while admitting daylight.
+- Passive Architectural Design: Optimizing solar orientation, cross-ventilation, and day-lighting.
+- Automated Building Management Systems (BMS): Smart sensors controlling variable-refrigerant HVAC and LED lighting.
+- Acoustical Sound Control: Sound-absorbing panels, decoupled floor slabs, and acoustic glazing.
+- Integrated Safety Systems: Automated smoke dampers, smart access control, and IoT monitoring."

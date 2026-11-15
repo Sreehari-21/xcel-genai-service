@@ -1,0 +1,51 @@
+"module","topic","instruction","input","output"
+"Module 5","Modern Communication System Model","Explain the general block schematic and constituent stages of an electronic communication system.","","A communication system transmits information from source to destination via electrical signals:
+1. Information Source: Originates the message (speech, text, image, data).
+2. Input Transducer: Converts non-electrical message energy into an electrical baseband signal s(t) (e.g., microphone).
+3. Transmitter: Modulates the low-frequency baseband signal onto a high-frequency carrier wave c(t) and amplifies power for transmission.
+4. Channel: Physical propagation medium (cables, optical fibers, free space radio waves); introduces attenuation and noise.
+5. Noise: Unwanted, random electrical disturbance corrupting signal transmission.
+6. Receiver: Demodulates, separates noise, and recovers original baseband signal s'(t).
+7. Output Transducer & Destination: Converts electrical signal back into human-perceptible form (e.g., loudspeaker, display screen)."
+"Module 5","Analog vs Digital Signals","Differentiate between analog and digital signals and explain the ADC process.","","- Analog Signal: A continuous function of time taking a continuous range of amplitude values (e.g., audio sine wave, natural speech).
+- Digital Signal: A discrete-time signal having values only at discrete intervals, with amplitudes quantized into binary representations ('0' and '1').
+- Analog-to-Digital Conversion (ADC):
+  1. Sampling: Discretizes continuous time into periodic discrete intervals.
+  2. Quantization: Discretizes continuous amplitude into nearest finite predefined voltage levels.
+  3. Encoding: Represents quantized levels as binary code words."
+"Module 5","Transmission Channels: Hardwired vs Softwired","Compare Hardwired (guided) and Softwired (unguided) communication channels.","","- Hardwired Channels: Physical guided metallic or dielectric structures:
+  1. Twisted Pair: Inexpensive, used in local landline telephony; susceptible to crosstalk at high frequencies.
+  2. Coaxial Cable: Shielded conductor for cable TV and broadband; higher bandwidth than twisted pair.
+  3. Waveguides: Hollow metallic ducts guiding microwave/UHF signals via internal reflections.
+  4. Optical Fiber Cables (OFC): High-purity glass core transmitting light signals via total internal reflection; immune to EMI, offers terahertz bandwidth.
+- Softwired Channels: Natural unguided media (air, free space, seawater) transmitting electromagnetic radio waves (e.g., terrestrial radio broadcast, satellite links, cellular networks)."
+"Module 5","Signal-to-Noise Ratio (SNR) and Noise Figure (F)","Define Signal-to-Noise Ratio (SNR) and Noise Figure (F) with formulas.","","- Signal-to-Noise Ratio (SNR): Ratio of signal power (Ps) to noise power (Pn):
+  SNR = Ps / Pn = Vs^2 / Vn^2.
+  In decibels: SNR(dB) = 10 * log10(Ps / Pn) = 20 * log10(Vs / Vn).
+- Noise Figure (F): Parameter measuring the degradation in signal quality caused by components in an RF circuit:
+  F = (Signal-to-Noise Power at Input) / (Signal-to-Noise Power at Output) = (SNR_in) / (SNR_out).
+An ideal noiseless amplifier has F = 1 (or 0 dB)."
+"Module 5","Multiplexing in Communications","Define multiplexing and explain why it is essential in communication engineering.","","Multiplexing is the technique of transmitting multiple independent information signals simultaneously over a single shared transmission channel or medium without mutual interference.
+Necessity: Eliminates the requirement for separate physical lines for each user, dramatically cutting infrastructure costs and maximizing channel bandwidth utilization.
+Enabled by modulating different signals onto distinct carrier frequencies (FDM) or allocating distinct periodic time slots (TDM)."
+"Module 5","Analog Modulation Schemes: AM, FM, and PM","Compare Amplitude Modulation (AM), Frequency Modulation (FM), and Phase Modulation (PM).","","Modulation varies carrier wave parameters in accordance with instantaneous modulating message values:
+1. Amplitude Modulation (AM): Carrier amplitude varies linearly with message signal; carrier frequency and phase remain constant. Simple detection (envelope), but vulnerable to noise.
+2. Frequency Modulation (FM): Carrier frequency shifts by deviation Delta f proportional to message amplitude; carrier amplitude remains constant. Highly immune to noise; modulation index Beta = Delta f / fm.
+3. Phase Modulation (PM): Carrier instantaneous phase varies in proportion to message amplitude; carrier amplitude remains constant."
+"Module 5","Radio Wave Propagation Modes","Explain Ground Wave, Space Wave, and Sky Wave radio propagation.","","1. Ground (Surface) Wave: Radio waves follow the curvature of the earth guided by surface conductivity. Usable below 500 kHz (MF/LF bands) for local AM broadcasting up to ~1500 km; severely attenuated at higher frequencies.
+2. Space Wave (Tropospheric / Line-of-Sight): Waves travel directly through troposphere (<15 km altitude) from transmitting to receiving antenna, plus a ground-reflected path. Operates at VHF/UHF (>30 MHz to GHz) for TV broadcast, radar, and cellular links; limited by earth curvature.
+3. Sky Wave: Waves directed upwards refract and reflect back to earth from ionized layers of the ionosphere. Used for long-distance international shortwave radio across high frequencies (3 to 30 MHz)."
+"Module 5","Digital Modulation Schemes: ASK, FSK, PSK, and QPSK","Compare digital modulation techniques: ASK, FSK, PSK, and QPSK.","","- Amplitude Shift Keying (ASK): Binary data represented by switching carrier amplitude between two discrete levels (e.g., carrier ON for '1', OFF for '0'); sensitive to noise.
+- Frequency Shift Keying (FSK): Switches between two discrete frequencies (f1 for mark '1', f2 for space '0'); constant amplitude provides noise immunity.
+- Phase Shift Keying (PSK): Switches carrier phase by 180° for binary states (BPSK: 0° for '0', 180° for '1').
+- Quadrature Phase Shift Keying (QPSK): Transmits 2 bits per symbol using 4 distinct phase states (45°, 135°, 225°, 315°), doubling spectral efficiency over BPSK."
+"Module 5","Constellation Diagrams and Higher-Order QAM","Explain constellation diagrams and compare QPSK, 16-QAM, and 64-QAM in modern cellular standards (LTE).","","A constellation diagram plots digital modulation symbols on a two-dimensional complex plane with In-Phase (I = a*cos(phi)) on the x-axis and Quadrature (Q = a*sin(phi)) on the y-axis:
+- QPSK: 4 points, 2 bits/symbol.
+- 16-QAM (Quadrature Amplitude Modulation): 16 constellation points with varied amplitudes and phases, transmitting 4 bits/symbol.
+- 64-QAM: 64 constellation points, transmitting 6 bits/symbol (6x data rate of BPSK).
+Higher-order QAM achieves much higher data throughput but requires higher SNR to accurately distinguish constellation points."
+"Module 5","Multiple Access Techniques: FDMA, TDMA, CDMA, OFDMA","Compare multiple access techniques: FDMA, TDMA, CDMA, and OFDMA.","","Multiple access allows multiple users to share a common transmission resource:
+1. FDMA (1G): Allocates a unique dedicated frequency band to each user for the duration of the call.
+2. TDMA (2G / GSM): Allocates the entire frequency channel to users sequentially in dedicated periodic time slots.
+3. CDMA (3G): All users share the same frequency band simultaneously; each user's transmission is encoded with a unique orthogonal pseudo-random code.
+4. OFDMA (4G LTE): Subdivides bandwidth into hundreds of orthogonal narrowband subcarriers allocated dynamically across time and frequency grids to multiple users."

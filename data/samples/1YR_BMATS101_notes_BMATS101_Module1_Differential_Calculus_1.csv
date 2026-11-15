@@ -1,0 +1,38 @@
+"source_file","course_code","course_title","module_number","module_title","section_topic","record_type","problem_or_theorem_title","cleaned_statement_or_problem","step_by_step_working_or_notes","final_result_or_formula"
+"BMATS101-module-1-written.pdf","BMATS101","Mathematics-1 for Engineering","Module-1","Differential Calculus - 1","Polar Coordinates & Angle Between Radius Vector and Tangent","Derivations & Theory","Angle phi Between Radius Vector and Tangent & Pedal Equation Derivation","1. Prove with standard notations that tan(phi) = r * (dtheta / dr) or cot(phi) = (1/r) * (dr / dtheta).
+2. Derive the pedal equation expression 1/p^2 = 1/r^2 + (1/r^4) * (dr/dtheta)^2.","1. In polar coordinates x = r cos theta, y = r sin theta. Slope of tangent m = tan psi = dy/dx = (dy/dtheta)/(dx/dtheta) = (sin theta dr/dtheta + r cos theta)/(cos theta dr/dtheta - r sin theta). Dividing numerator and denominator by cos theta dr/dtheta gives tan psi = (tan theta + r dtheta/dr)/(1 - tan theta * r dtheta/dr). Since psi = theta + phi, tan psi = tan(theta + phi) = (tan theta + tan phi)/(1 - tan theta tan phi) -> tan phi = r (dtheta / dr) or cot phi = (1/r) (dr / dtheta).
+2. In right triangle OPM, sin phi = p/r -> p = r sin phi -> 1/p^2 = (1/r^2)*csc^2 phi = (1/r^2)*(1 + cot^2 phi). Substituting cot phi = (1/r)(dr/dtheta) yields 1/p^2 = 1/r^2 + (1/r^4)*(dr/dtheta)^2.","tan(phi) = r*(dtheta/dr); cot(phi) = (1/r)*(dr/dtheta); 1/p^2 = 1/r^2 + (1/r^4)*(dr/dtheta)^2"
+"BMATS101-module-1-written.pdf","BMATS101","Mathematics-1 for Engineering","Module-1","Differential Calculus - 1","Angle Between Polar Curves","Solved Problems","Angle of Intersection and Orthogonality of Polar Curves","1. Find angle phi between radius vector and tangent for r = a(1 - cos theta) and evaluate at theta = pi/3.
+2. Show that the following pairs of polar curves intersect orthogonally (|phi1 - phi2| = pi/2):
+(i) r = a(1 - cos theta) and r = b(1 + cos theta);
+(ii) r = a(1 + sin theta) and r = b(1 - sin theta);
+(iii) r = a/(1 + cos theta) and r = b/(1 - cos theta);
+(iv) r^n = a^n cos(n theta) and r^n = b^n sin(n theta);
+(v) r = 4 sec^2(theta/2) and r = 9 csc^2(theta/2).
+3. Find angle of intersection for: (i) r = 2 sin theta and r = 2 cos theta; (ii) r = a ln theta and r = a / ln theta; (iii) r^2 sin(2 theta) = 4 and r^2 = 16 sin(2 theta).","1. dr/dtheta = a sin theta -> cot phi = a sin theta / (a(1 - cos theta)) = cot(theta/2) -> phi = theta/2. At theta = pi/3, phi = pi/6.
+2. (i) Curve 1: cot phi1 = cot(theta/2) -> phi1 = theta/2. Curve 2: cot phi2 = -tan(theta/2) = cot(pi/2 + theta/2) -> phi2 = pi/2 + theta/2 -> |phi2 - phi1| = pi/2 (orthogonal).
+(ii) Curve 1: phi1 = pi/4 + theta/2; Curve 2: phi2 = 3pi/4 + theta/2 -> |phi2 - phi1| = pi/2.
+(iii) Curve 1: phi1 = pi/2 - theta/2; Curve 2: phi2 = -theta/2 -> |phi2 - phi1| = pi/2.
+(iv) Curve 1: phi1 = pi/2 + n theta; Curve 2: phi2 = n theta -> |phi2 - phi1| = pi/2.
+3. (i) phi1 = theta, phi2 = pi/2 + theta -> |phi2 - phi1| = pi/2.
+(ii) Equating curves gives ln theta = 1 -> theta = e. tan(phi1 - phi2) = 2e/(1 - e^2) -> angle = 2 arctan(e).
+(iii) Intersection gives sin(2 theta) = 1/2 -> 2 theta = pi/6. |phi1 - phi2| = 4 theta = pi/3.","Cardioids: phi = theta/2; Orthogonal pairs: |phi1 - phi2| = pi/2; r=a ln theta: angle = 2*arctan(e)"
+"BMATS101-module-1-written.pdf","BMATS101","Mathematics-1 for Engineering","Module-1","Differential Calculus - 1","Pedal Equations (p - r Equations)","Solved Problems","Finding Pedal Equations by Eliminating theta","Find the pedal equation (relation between p and r) for: (1) r = a(1 + cos theta), (2) r = a(1 - cos theta), (3) r^m = a^m (cos m theta + sin m theta), (4) r = a e^(theta cot alpha), (5) l/r = 1 + e cos theta.","Formula: 1/p^2 = (1/r^2)(1 + cot^2 phi).
+1. cot phi = -tan(theta/2) -> 1 + cot^2 phi = sec^2(theta/2) = 2/(1 + cos theta) = 2a/r -> 1/p^2 = (1/r^2)*(2a/r) = 2a/r^3 -> 2a*p^2 = r^3.
+2. cot phi = cot(theta/2) -> 1 + cot^2 phi = csc^2(theta/2) = 2/(1 - cos theta) = 2a/r -> 2a*p^2 = r^3.
+3. cot phi = (cos m theta - sin m theta)/(cos m theta + sin m theta) -> 1 + cot^2 phi = 2(cos^2 m theta + sin^2 m theta)/(r^m/a^m)^2 = 2a^(2m)/r^(2m) -> 1/p^2 = 2a^(2m)/r^(2m+2) -> 2a^(2m)*p^2 = r^(2m+2).
+4. cot phi = cot alpha -> phi = alpha -> p = r sin phi = r sin alpha.
+5. cot phi = e sin theta / (1 + e cos theta) -> 1 + cot^2 phi = (r^2/l^2)*(e^2 + 2l/r - 1) -> 1/p^2 = (1/l^2)*(e^2 + 2l/r - 1).","(1) 2a*p^2 = r^3; (2) 2a*p^2 = r^3; (3) 2a^(2m)*p^2 = r^(2(m+1)); (4) p = r sin alpha; (5) l^2/p^2 = e^2 + 2l/r - 1"
+"BMATS101-module-1-written.pdf","BMATS101","Mathematics-1 for Engineering","Module-1","Differential Calculus - 1","Curvature & Radius of Curvature","Derivations & Theory","Derivation of Radius of Curvature in Cartesian, Polar, Parametric and Pedal Forms","Define curvature kappa = dpsi/ds and radius of curvature rho = 1/kappa = |ds/dpsi|. Derive expressions for rho in: (1) Cartesian form, (2) Polar form, (3) State Parametric and Pedal forms.","1. Cartesian: tan psi = dy/dx = y1 -> dpsi/dx = y2 / (1 + y1^2). Also ds/dx = sqrt(1 + y1^2). rho = (ds/dx)/(dpsi/dx) = (1 + y1^2)^(3/2) / y2.
+2. Polar: psi = theta + phi -> dpsi/ds = (dphi/dtheta + 1)*(dtheta/ds). tan phi = r/r1 -> dphi/dtheta = (r1^2 - r*r2)/(r^2 + r1^2). ds/dtheta = sqrt(r^2 + r1^2). Inverting gives rho = (r^2 + r1^2)^(3/2) / (r^2 + 2*r1^2 - r*r2).
+3. Parametric: rho = (x'^2 + y'^2)^(3/2) / (x'*y'' - y'*x'').
+4. Pedal: rho = r * (dr / dp).","Cartesian: rho = (1+y1^2)^(3/2)/y2; Polar: rho = (r^2+r1^2)^(3/2)/(r^2+2r1^2-r*r2); Pedal: rho = r*(dr/dp)"
+"BMATS101-module-1-written.pdf","BMATS101","Mathematics-1 for Engineering","Module-1","Differential Calculus - 1","Radius of Curvature","Solved Problems","Radius of Curvature for Cartesian, Parametric, Polar & Pedal Curves","Find radius of curvature rho for: (1) Catenary of equal resistance y = a ln(sec(x/a)), (2) Parabola y^2 = 4ax, (3) Catenary y = c cosh(x/c), (4) Folium of Descartes x^3 + y^3 = 3axy at (3a/2, 3a/2), (5) Astroid/Parabola sqrt(x) + sqrt(y) = sqrt(a) at (a/4, a/4), (6) Cycloid x = a(theta + sin theta), y = a(1 - cos theta), (7) Polar cardioid 2a/r = 1 + cos theta (show rho^2 propto r^3), (8) r^n = a^n cos(n theta), (9) Involute theta = sqrt(r^2 - a^2)/a - arccos(a/r).","1. y1 = tan(x/a), y2 = (1/a) sec^2(x/a) -> rho = (1 + tan^2(x/a))^(3/2) / [(1/a) sec^2(x/a)] = a sec(x/a).
+2. y1 = 2a/y, y2 = -4a^2/y^3 -> rho = (y^2 + 4a^2)^(3/2) / (4a^2) = 2*(x + a)^(3/2) / sqrt(a).
+3. y1 = sinh(x/c), y2 = (1/c) cosh(x/c) -> rho = c cosh^2(x/c) = y^2 / c.
+4. At (3a/2, 3a/2): y1 = -1, y2 = 32/(3a) -> rho = (1 + 1)^(3/2) / (32/(3a)) = 3a / (8*sqrt(2)).
+5. At (a/4, a/4): y1 = -1, y2 = 4/a -> rho = (1 + 1)^(3/2) / (4/a) = a / sqrt(2).
+6. Cycloid: y1 = tan(theta/2), y2 = 1 / [4a cos^4(theta/2)] -> rho = 4a cos(theta/2).
+7. 2a/r = 1 + cos theta -> pedal equation p^2 = ar -> differentiate: 2p dp = a dr -> dr/dp = 2p/a -> rho = r*(dr/dp) = 2pr/a = 2*sqrt(a*r)*r/a = 2*r^(3/2)/sqrt(a) -> rho^2 = (4/a)*r^3 (rho^2 propto r^3).
+8. Pedal equation: a^n * p = r^(n+1) -> rho = r (dr/dp) = [a^n / (n+1)] * r^(1-n) -> rho propto 1/r^(n-1).
+9. cot phi = a/sqrt(r^2 - a^2) -> 1/p^2 = 1/(r^2 - a^2) -> p = sqrt(r^2 - a^2) -> dp/dr = r/sqrt(r^2 - a^2) -> rho = r(dr/dp) = sqrt(r^2 - a^2).","(1) a sec(x/a); (2) 2(x+a)^(3/2)/sqrt(a); (3) y^2/c; (4) 3a/(8*sqrt(2)); (5) a/sqrt(2); (6) 4a cos(theta/2); (7) rho^2 = (4/a)*r^3; (9) sqrt(r^2 - a^2)"

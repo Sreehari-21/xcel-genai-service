@@ -1,0 +1,6 @@
+Income Per Day (Rs),Upper Limit (x),No of Persons,Cumulative Persons (y),dy,d2y,d3y,d4y
+Under 10,10,20,20,45,70,25,-215
+10-20,20,45,65,115,95,-190,
+20-30,30,115,180,210,-95,,
+30-40,40,210,390,115,,,
+40-50,50,115,505,,,,

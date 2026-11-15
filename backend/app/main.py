@@ -100,12 +100,22 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     log_event("WARN", f"Validation error on {request.method} {request.url.path}: {exc.errors()}")
     if request.url.path.startswith("/api/v1/generate"):
         req_id = getattr(request.state, "request_id", None)
+        if not req_id:
+            req_id = request.headers.get("x-request-id")
+        if not req_id:
+            try:
+                body = await request.json()
+                if isinstance(body, dict):
+                    req_id = body.get("request_id")
+            except Exception:
+                pass
+
         err_msgs = []
         for err in exc.errors():
             loc = " -> ".join(str(l) for l in err.get("loc", []))
             err_msgs.append(f"{loc}: {err.get('msg', 'Invalid value')}")
         return JSONResponse(
-            status_code=400,
+            status_code=422,
             content={
                 "status": "error",
                 "error": {
@@ -156,4 +166,4 @@ app.include_router(legacy_documents_router)
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("app.main:app", host=settings.host, port=settings.port, reload=True)

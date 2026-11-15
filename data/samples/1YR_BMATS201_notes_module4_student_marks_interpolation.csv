@@ -1,0 +1,6 @@
+Marks Range,Upper Limit (x),No of Students (Frequency),Cumulative Students (y),dy,d2y,d3y,d4y
+30-40,40,31,31,42,9,-25,37
+40-50,50,42,73,51,-16,12,
+50-60,60,51,124,35,-4,,
+60-70,70,35,159,31,,,
+70-80,80,31,190,,,,

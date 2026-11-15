@@ -1,0 +1,43 @@
+﻿Row_Type,Module,Q_No,Part,Content,Marks_M,Bloom_Level_L,Course_Outcome_C
+Header,,,,CBCS SCHEME,,,
+Header,,,,USN: (blank boxes),,,
+Header,,,,Course Code: BPOPS103/203,,,
+Header,,,,"Exam: First/Second Semester B.E./B.Tech. Degree Examination, Dec.2024/Jan.2025",,,
+Header,,,,Subject: Principles of Programming using C,,,
+Header,,,,Time: 3 hrs.,,,
+Header,,,,Max. Marks: 100,,,
+Note,,,,"Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.",,,
+Note,,,,"2. M : Marks , L: Bloom's level , C: Course outcomes.",,,
+Module_Header,Module – 1,,,Module – 1,,,
+Question,Module – 1,Q.1,a,List and explain any 5 characteristics of a computer.,10,L2,CO1
+Question,Module – 1,Q.1,b,"Draw the block diagram of a computer, explain all of its blocks such as input, output storage and CPU.",10,L2,CO1
+OR,,,,OR,,,
+Question,Module – 1,Q.2,a,Explain the following programming paradigms. i) Procedural programming ii) Object-oriented programming,10,L2,CO1
+Question,Module – 1,Q.2,b,Explain the structure of a C program with an example.,10,L2,CO1
+Module_Header,Module – 2,,,Module – 2,,,
+Question,Module – 2,Q.3,a,Explain Arithmetic and Relational operators of C with an example.,10,L2,CO2
+Question,Module – 2,Q.3,b,Develop a complete C program to find the real roots of a quadratic equation by accepting the coefficients.,10,L3,CO2
+OR,,,,OR,,,
+Question,Module – 2,Q.4,a,Explain logical and assignment operators of C with an example.,10,L2,CO2
+Question,Module – 2,Q.4,b,Write a C program to find the factorial of a given integer n. Explain the computation process.,10,L3,CO2
+Module_Header,Module – 3,,,Module – 3,,,
+Question,Module – 3,Q.5,a,Write a C program to find the sum and average of n integers.,10,L3,CO3
+Question,Module – 3,Q.5,b,Explain the concept of function declaration and function definition with an example.,10,L2,CO5
+OR,,,,OR,,,
+Question,Module – 3,Q.6,a,Write a C program to add two m×n matrices.,10,L3,CO3
+Question,Module – 3,Q.6,b,Explain the following with an example. i) Passing the entire array ii) Passing the individual elements of an ID array.,10,L2,CO5
+Module_Header,Module – 4,,,Module – 4,,,
+Question,Module – 4,Q.7,a,Write a C program to find the length of a given string without using inbuilt function.,10,L2,CO3
+Question,Module – 4,Q.7,b,What is a pointer? Show the use of two pointer operators & and *.,10,L2,CO3
+Page_Footer,,,,1 of 2,,,
+OR,,,,OR,,,
+Question,Module – 4,Q.8,a,Write a C program to compare two given string S1 and S2 without using inbuilt function.,10,L3,CO3
+Question,Module – 4,Q.8,b,How do you declare and initialize a pointer in C? Show with an example.,10,L2,CO3
+Module_Header,Module – 5,,,Module – 5,,,
+Question,Module – 5,Q.9,a,What is recursion? Give one example.,10,L2,CO5
+Question,Module – 5,Q.9,b,Differentiate between arrays and structures in C.,10,L3,CO4
+OR,,,,OR,,,
+Question,Module – 5,Q.10,a,Explain the process of opening and closing a file in C.,10,L2,CO5
+Question,Module – 5,Q.10,b,Differentiate between structure and unions in C with example programs.,10,L3,CO4
+End_Marker,,,,*****,,,
+Page_Footer,,,,2 of 2,,,

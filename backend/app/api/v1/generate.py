@@ -1,7 +1,7 @@
 import time
 import uuid
-from typing import Dict, Any, List
-from fastapi import APIRouter, HTTPException, Depends, Request
+from typing import Dict, Any, List, Optional
+from fastapi import APIRouter, HTTPException, Depends, Request, Header
 from fastapi.responses import JSONResponse
 import httpx
 
@@ -25,36 +25,60 @@ router = APIRouter(prefix="/api/v1/generate", tags=["Inference (v1)"])
     "",
     response_model=GenerateResponse,
     responses={
-        400: {"model": GenerateErrorResponse, "description": "Invalid Request Payload"},
-        401: {"model": GenerateErrorResponse, "description": "Unauthorized / Missing API Key"},
+        400: {"model": GenerateErrorResponse, "description": "Invalid Request Payload / ID Mismatch"},
+        401: {"model": GenerateErrorResponse, "description": "Unauthorized / Missing Service Key"},
+        422: {"model": GenerateErrorResponse, "description": "Request Validation Error"},
         500: {"model": GenerateErrorResponse, "description": "Internal or Knowledge Retrieval Error"},
         502: {"model": GenerateErrorResponse, "description": "Local Model Unavailable"},
         504: {"model": GenerateErrorResponse, "description": "Model Generation Timeout"}
     },
     dependencies=[Depends(verify_api_key)]
 )
-async def generate(req: GenerateRequest, request: Request):
+async def generate(
+    req: GenerateRequest,
+    request: Request,
+    x_request_id: Optional[str] = Header(None, alias="X-Request-ID")
+):
     """
-    Independent GenAI Inference API for MIRA Conversation AI Backend.
-    Accepts latest user message and optional conversation history, retrieves
-    grounded multi-modal context (PDF + CSV), and generates answers via local Ollama.
+    Independent GenAI Inference API for MAIRA Phase 1 Backend Integration.
+    Accepts user prompt and optional conversation history, retrieves grounded
+    multi-modal context (PDF + CSV), and generates answers via local Ollama (qwen2.5:7b).
+    Enforces strict service correlation ID and architectural boundaries.
     """
     start_time = time.time()
-    req_id = req.request_id or f"req_{uuid.uuid4().hex[:12]}"
+
+    # Request ID and Correlation Enforcement
+    req_id = req.request_id
+    if x_request_id:
+        x_req_clean = x_request_id.strip()
+        if req_id and req_id.strip() != x_req_clean:
+            raise HTTPException(
+                status_code=400,
+                detail={
+                    "code": "INVALID_REQUEST",
+                    "message": f"Conflicting request IDs: Header 'X-Request-ID' ({x_req_clean}) does not match payload 'request_id' ({req_id}).",
+                    "request_id": req_id
+                }
+            )
+        req_id = x_req_clean
+    elif not req_id or not req_id.strip():
+        req_id = f"req_{uuid.uuid4().hex[:12]}"
+
     request.state.request_id = req_id
 
-    # Validation: Message cannot be empty or whitespace only
-    if not req.message or not req.message.strip():
+    # Resolve prompt / message
+    prompt_text = (req.prompt or req.message or "").strip()
+    if not prompt_text:
         raise HTTPException(
             status_code=400,
             detail={
                 "code": "INVALID_REQUEST",
-                "message": "The 'message' field cannot be empty or whitespace.",
+                "message": "The 'prompt' field cannot be empty or whitespace.",
                 "request_id": req_id
             }
         )
 
-    log_event("QUERY", f"[{req_id}] Inference generate request: '{req.message}' (conversation_id={req.conversation_id})")
+    log_event("QUERY", f"[{req_id}] MAIRA inference generate request: '{prompt_text}' (conversation_id={req.conversation_id})")
 
     # Scope and filter resolution
     filters = dict(req.filters or {})
@@ -67,7 +91,7 @@ async def generate(req: GenerateRequest, request: Request):
     # Step 1: Grounded multi-stage retrieval
     try:
         retrieved_chunks, formatted_context, citations, pipeline_trace = retrieval_service.retrieve(
-            query=req.message,
+            query=prompt_text,
             top_k=req.top_k,
             filters=filters
         )
@@ -88,14 +112,16 @@ async def generate(req: GenerateRequest, request: Request):
         for turn in req.conversation_history:
             history_dicts.append({"role": turn.role, "content": turn.content})
 
-    # Step 2: Local Ollama generation
+    # Step 2: Local Ollama generation with parameter mapping
+    params_dict = req.parameters.model_dump(exclude_unset=True) if req.parameters else None
     active_llm = get_llm_service()
     try:
         llm_result = active_llm.generate_answer(
-            query=req.message,
+            query=prompt_text,
             context=formatted_context,
             conversation_id=req.conversation_id,
-            conversation_history=history_dicts if history_dicts else None
+            conversation_history=history_dicts if history_dicts else None,
+            parameters=params_dict
         )
     except HTTPException as he:
         # Translate Ollama 502/504 errors to standardized MIRA contract
@@ -153,7 +179,7 @@ async def generate(req: GenerateRequest, request: Request):
 
     trace_service.save_trace(
         request_id=req_id,
-        query=req.message,
+        query=prompt_text,
         scope=scope,
         trace_dict=pipeline_trace,
         latency_ms=elapsed_ms,
@@ -175,6 +201,10 @@ async def generate(req: GenerateRequest, request: Request):
 
     answer_text = llm_result.get("answer", "")
     return GenerateResponse(
+        content=answer_text,
+        model_version=llm_model,
+        token_count=output_tokens,
+        correlation_id=req_id,
         request_id=req_id,
         status="success",
         response=answer_text,

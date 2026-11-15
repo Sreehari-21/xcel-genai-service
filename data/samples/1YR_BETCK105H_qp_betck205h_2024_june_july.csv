@@ -1,0 +1,23 @@
+﻿Module,Q No,Part,Question,Marks,Bloom's Level,CO
+1,1,a,Classify the network types based on physical topologies and connection types with schematic diagram.,10,L2,CO1
+1,1,b,"With a neat diagram, explain the interdependency technology for IOT planes.",10,L2,CO1
+1,2,a,"With neat diagram, explain the network communication between two hosts following OSI model.",10,L2,CO1
+1,2,b,Explain the interdependencies and reach of IoT over various application domains and networking paradigms.,10,L2,CO1
+2,3,a,"Outline the basic differences between transducers, sensors and actuators.",6,L2,CO2
+2,3,b,Explain the major factors influence the choice of sensors in IoT based sensing applications.,8,L2,CO2
+2,3,c,Define Sensor and explain the characteristics of sensor.,6,L1,CO1
+2,4,a,Classify the sensor based on: i) Power requirements ii) Sensor output iii) Power to be measured.,10,L2,CO2
+2,4,b,Classify Sensing types on the nature of the environment and the physical sensors.,10,L2,CO2
+3,5,a,Explain IoT device design and selection considerations.,10,L2,CO2
+3,5,b,What are the parameters considered for off loading the data and identify typical data offload locations available in context of IoT.,10,L2,CO2
+3,6,a,"Explain event detection using onsite, offsite remote processing topology and collaborative processing technology.",10,L2,CO2
+3,6,b,Classify the data based on how they can be accessed and stored and the importance of processing of IoT.,10,L2,CO2
+4,7,a,Explain the classification of virtualization based on the requirements of the user.,6,L2,CO2
+4,7,b,Explain different types of cloud model.,10,L2,CO1
+4,7,c,What is SLA and mention its metrics.,4,L2,CO2
+4,8,a,What are the advantages of virtualization?,10,L2,CO1
+4,8,b,Explain different types of cloud simulators with its features.,10,L2,CO1
+5,9,a,Explain the different components of health care IoT.,10,L2,CO1
+5,9,b,Explain the architecture and advantages of vehicular IoT.,10,L2,CO2
+5,10,a,What is Machine Learning? What are the advantages and challenges of Machine Learning?,10,L2,CO2
+5,10,b,What are the advantages and risk of health care IoT?,10,L2,CO2

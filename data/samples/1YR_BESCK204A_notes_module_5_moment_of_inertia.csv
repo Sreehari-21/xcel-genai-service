@@ -1,0 +1,54 @@
+"module","topic","instruction","input","output"
+"Module 5","Moment of Inertia and Physical Importance","Define Moment of Inertia (Second Moment of Area) and explain its structural engineering significance.","","Moment of Inertia (Second Moment of Area, I) is the integral of the product of elemental area and the square of its distance from a reference axis:
+I_xx = integral(y^2 dA), I_yy = integral(x^2 dA). Unit: mm^4 or m^4.
+Significance in Structural Engineering:
+- Measures a cross-section's resistance to flexural bending and deflection under load.
+- Appears directly in the flexure formula: sigma / y = M / I = E / R.
+- A beam oriented with higher I about its bending axis experiences significantly lower bending stress and smaller deflections."
+"Module 5","Radius of Gyration and Section Modulus","Define Radius of Gyration (k) and Section Modulus (Z) with formulas.","","- Radius of Gyration (k): The radial distance from the reference axis at which the entire area could be concentrated without altering its moment of inertia:
+  I = A * k^2 -> k = sqrt(I / A).
+  Critical in column design to calculate the slenderness ratio (lambda = L / k_min).
+- Section Modulus (Z): Ratio of moment of inertia to the distance of extreme fiber from neutral axis:
+  Z = I / y_max.
+  Represents flexural strength capacity (Bending Moment M = sigma_allowable * Z)."
+"Module 5","Parallel Axis Theorem","State and prove the Parallel Axis Theorem.","","Statement: The moment of inertia of a plane area about any axis parallel to its centroidal axis equals the moment of inertia about its centroidal axis (I_G) plus the product of the area (A) and the square of the distance (d) between the two axes: I_AB = I_G + A * d^2.
+Proof:
+Let centroidal axis be X-X and parallel axis AB at distance d. Consider strip dA at distance y from X-X.
+Moment of inertia about AB:
+I_AB = integral (y + d)^2 dA = integral (y^2 + 2*y*d + d^2) dA
+I_AB = integral(y^2 dA) + 2*d * integral(y dA) + d^2 * integral(dA).
+Since X-X passes through the centroid, integral(y dA) = A * y_bar = 0.
+Therefore, I_AB = I_xx + A * d^2."
+"Module 5","Perpendicular Axis Theorem","State and prove the Perpendicular Axis Theorem for plane laminas.","","Statement: The moment of inertia of a plane lamina about an axis perpendicular to its plane (polar axis Z-Z) equals the sum of its moments of inertia about two mutually perpendicular axes (X-X and Y-Y) intersecting in its plane at the same origin: I_zz (J) = I_xx + I_yy.
+Proof:
+Consider an elemental area dA at coordinates (x, y). Distance from origin to dA is r, where r^2 = x^2 + y^2.
+Polar moment of inertia: I_zz = integral(r^2 dA) = integral(x^2 + y^2) dA = integral(x^2 dA) + integral(y^2 dA).
+Since integral(x^2 dA) = I_yy and integral(y^2 dA) = I_xx:
+I_zz = I_xx + I_yy."
+"Module 5","Moment of Inertia of a Rectangle from First Principles","Derive the moment of inertia of a rectangular cross-section (b x d) about its centroidal axes.","Base b, depth d.","Consider a horizontal elemental strip of area dA = b * dy at distance y from centroidal X-X axis:
+I_xx = integral from -d/2 to +d/2 of (y^2 * dA) = integral from -d/2 to +d/2 of (b * y^2 dy)
+I_xx = b * [y^3 / 3] from -d/2 to +d/2 = b * [(d^3 / 24) - (-d^3 / 24)] = (b * d^3) / 12.
+Similarly, taking vertical strips gives I_yy = (d * b^3) / 12.
+About base AB (using parallel axis theorem):
+I_base = I_xx + A * (d/2)^2 = (b * d^3 / 12) + (b * d) * (d^2 / 4) = (b * d^3) / 3."
+"Module 5","Moment of Inertia of a Triangle","Derive the moment of inertia of a triangle about its base and centroidal axis.","Base b, height d.","Consider strip of width b1 = b * (d - y)/d at distance y from base AB:
+dA = [b * (d - y)/d] dy.
+Moment of inertia about base AB:
+I_base = integral_0^d y^2 dA = (b/d) * integral_0^d (d*y^2 - y^3) dy = (b/d) * [d*(d^3/3) - (d^4/4)] = (b * d^3) / 12.
+About horizontal centroidal axis X-X (distance from base = d/3):
+Using Parallel Axis Theorem: I_base = I_G + A * (d/3)^2.
+I_G = I_base - A * (d^2 / 9) = (b * d^3 / 12) - [(1/2)*b*d * (d^2 / 9)] = (b * d^3 / 12) - (b * d^3 / 18) = (b * d^3) / 36."
+"Module 5","Moment of Inertia of a Circle and Semicircle","Derive the moment of inertia of a circular lamina and state formulas for semicircle and quarter circle.","Radius R, diameter D.","For a circle, consider a thin ring of radius r and thickness dr: dA = 2 * pi * r * dr.
+Polar moment of inertia: I_zz = integral_0^R r^2 * (2 * pi * r dr) = 2 * pi * [r^4 / 4]_0^R = (pi * R^4) / 2 = (pi * D^4) / 32.
+By symmetry: I_xx = I_yy. By perpendicular axis theorem: I_zz = I_xx + I_yy = 2 * I_xx.
+I_xx = I_yy = I_zz / 2 = (pi * R^4) / 4 = (pi * D^4) / 64.
+- Semicircle about base diameter: I_base = (pi * R^4) / 8.
+- Semicircle about centroidal axis (y_bar = 4R / (3*pi)):
+  I_G = I_base - A * y_bar^2 = (pi * R^4 / 8) - [(pi * R^2 / 2) * (4R / 3*pi)^2] ≈ 0.11 * R^4."
+"Module 5","Moment of Inertia of Composite Built-Up Sections","Explain the step-by-step procedure to compute I_xx and I_yy for composite built-up beams (I-sections, channels).","","1. Divide cross-section into simple standard geometries (rectangles, triangles, circles).
+2. Calculate overall centroid (x_bar, y_bar) using principle of moments.
+3. For each individual component (i):
+   - Determine self-centroidal moment of inertia: I_gxi, I_gyi.
+   - Determine perpendicular distance to composite centroidal axes: dy_i = |y_i - y_bar|, dx_i = |x_i - x_bar|.
+   - Apply Parallel Axis Theorem: I_xxi = I_gxi + a_i * (dy_i)^2; I_yyi = I_gyi + a_i * (dx_i)^2.
+4. Sum across all components: I_xx = sum(I_xxi), I_yy = sum(I_yyi) (subtracting values for cutouts/voids)."

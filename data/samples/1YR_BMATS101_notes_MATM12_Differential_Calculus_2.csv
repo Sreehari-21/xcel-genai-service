@@ -1,0 +1,51 @@
+"source_file","course_code","course_title","module_number","module_title","section_topic","record_type","problem_or_theorem_title","cleaned_statement_or_problem","step_by_step_working_or_notes","final_result_or_formula"
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Taylor's & Maclaurin's Series","Theory & Formulation","Taylor's and Maclaurin's Series Expansions","Define Taylor's series expansion of y = f(x) about x = a (or in powers of x - a) and deduce Maclaurin's series expansion as a special case when a = 0.","1. Taylor series about x = a: f(x) = f(a) + (x-a)/1! * f'(a) + (x-a)^2/2! * f''(a) + (x-a)^3/3! * f'''(a) + ...
+2. Put a = 0 to obtain Maclaurin series: f(x) = f(0) + x/1! * f'(0) + x^2/2! * f''(0) + x^3/3! * f'''(0) + ...","f(x) = sum_{n=0}^inf [(x-a)^n / n!] * f^(n)(a); Maclaurin: a = 0"
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Taylor's & Maclaurin's Series","Solved Problem","Expansion of sin(x) in powers of (x - pi/2)","Find Taylor's series expansion of sin(x) in powers of (x - pi/2).","Let y = sin(x), a = pi/2.
+y(pi/2) = 1; y'(pi/2) = cos(pi/2) = 0; y''(pi/2) = -sin(pi/2) = -1; y'''(pi/2) = 0; y^(4)(pi/2) = 1.
+Substitute in Taylor's series: y(x) = 1 + 0 - (x - pi/2)^2 / 2! + 0 + (x - pi/2)^4 / 4! - ...","sin(x) = 1 - (x - pi/2)^2 / 2! + (x - pi/2)^4 / 4! - ..."
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Taylor's & Maclaurin's Series","Solved Problem","Expansion of log(x) about x = 1","Expand log(x) in powers of (x - 1) using Taylor's theorem.","y = log(x), a = 1.
+y(1) = 0; y'(1) = 1; y''(1) = -1; y'''(1) = 2; y^(4)(1) = -6.
+log(x) = 0 + (x-1)/1! * 1 + (x-1)^2/2! * (-1) + (x-1)^3/3! * 2 + (x-1)^4/4! * (-6) + ...","log(x) = (x-1) - (x-1)^2 / 2 + (x-1)^3 / 3 - (x-1)^4 / 4 + ..."
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Taylor's & Maclaurin's Series","Solved Problem","Maclaurin expansion of e^x and sqrt(1 + sin(2x))","Expand e^x and sqrt(1 + sin(2x)) using Maclaurin's series.","1. e^x: y^(n)(0) = 1 for all n -> e^x = 1 + x/1! + x^2/2! + x^3/3! + ...
+2. sqrt(1 + sin(2x)) = sqrt((sin x + cos x)^2) = cos(x) + sin(x).
+y(0) = 1; y'(0) = 1; y''(0) = -1; y'''(0) = -1.
+sqrt(1 + sin 2x) = 1 + x - x^2/2! - x^3/3! + ...","e^x = 1 + x + x^2/2! + ... ; sqrt(1 + sin 2x) = 1 + x - x^2/2! - x^3/3! + ..."
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Taylor's & Maclaurin's Series","Solved Problem","Maclaurin expansion of log(1 + sin x), log(1 + cos x), log(sec x + tan x), log(sec x), tan x","Obtain Maclaurin series expansions up to terms containing x^3 or x^4 for: (i) log(1 + sin x), (ii) log(1 + cos x), (iii) log(sec x + tan x), (iv) log(sec x), (v) tan x.","(i) log(1 + sin x) = x - x^2/2 + x^3/6 - x^4/12 + ...
+(ii) log(1 + cos x) = log(2) - x^2/4 - x^4/96 + ...
+(iii) log(sec x + tan x) = x + x^3/6 + x^5/24 + ...
+(iv) log(sec x) = x^2/2 + x^4/12 + ...
+(v) tan x = x + x^3/3 + 2x^5/15 + ...","log(sec x) = x^2/2! + 2*x^4/4! + ... ; tan x = x + 2*x^3/3! + ..."
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Indeterminate Forms & L'Hospital's Rule","Theory & Solved Problems","Evaluation of Indeterminate Limits: 0/0, inf/inf, 1^inf, 0^0","Evaluate indeterminate forms using L'Hospital's rule: (1) lim_{x->0} (a^x - b^x)/x, (2) lim_{x->0} [(a^x + b^x)/2]^(1/x), (3) lim_{x->0} [(a^x + b^x + c^x)/3]^(1/x), (4) lim_{x->0} (cos x)^(1/x^2), (5) lim_{x->0} (1/x)^(2 sin x), (6) lim_{x->0} (tan x / x)^(1/x), (7) lim_{x->0} (sin x / x)^(1/x^2).","1. 0/0 form: lim (a^x ln a - b^x ln b)/1 = log(a/b).
+2. 1^inf form: Let L = lim [(a^x + b^x)/2]^(1/x) -> ln L = lim [ln(a^x + b^x) - ln 2]/x = (ln a + ln b)/2 = ln(sqrt(ab)) -> L = sqrt(ab).
+3. By extension: [(a^x + b^x + c^x)/3]^(1/x) -> (abc)^(1/3); 4 terms -> (abcd)^(1/4).
+4. ln L = lim ln(cos x)/x^2 = lim (-tan x)/(2x) = -1/2 -> L = e^(-1/2) = 1/sqrt(e).
+5. L = lim (1/x)^(2 sin x) -> ln L = lim -2 sin x ln x = 0 -> L = e^0 = 1.
+6. lim (tan x / x)^(1/x) = 1.
+7. lim (sin x / x)^(1/x^2) -> ln L = -1/6 -> L = e^(-1/6).","(1) log(a/b); (2) sqrt(ab); (3) (abc)^(1/3); (4) 1/sqrt(e); (5) 1; (6) 1; (7) e^(-1/6)"
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Partial Differentiation & Total Derivatives","Solved Problems","Partial Derivatives, Laplace Equation & Total Derivative Verification","1. If u = x^3 - 3xy^2 + x + e^x cos y + 1, show that u_xx + u_yy = 0.
+2. If r^2 = (x-a)^2 + (y-b)^2 + (z-c)^2, prove r_xx + r_yy + r_zz = 2/r.
+3. Total Derivative: If u = x*y^2 + x^2*y with x = at, y = 2at, find du/dt directly and by chain rule.
+4. If u = f(y-z, z-x, x-y), prove u_x + u_y + u_z = 0.
+5. If u = f(2x - 3y, 3y - 4z, 4z - 2x), prove 6*u_x + 4*u_y + 3*u_z = 0.
+6. If u = f((y-x)/(xy), (z-x)/(zx)), show x^2*u_x + y^2*u_y + z^2*u_z = 0.","1. u_x = 3x^2 - 3y^2 + 1 + e^x cos y, u_xx = 6x + e^x cos y; u_y = -6xy - e^x sin y, u_yy = -6x - e^x cos y -> u_xx + u_yy = 0.
+2. r_x = (x-a)/r -> r_xx = 1/r - (x-a)^2/r^3; summing three terms gives 3/r - r^2/r^3 = 2/r.
+3. du/dt = u_x * dx/dt + u_y * dy/dt = 18*a^3*t^2; Direct substitution gives u = 6*a^3*t^3 -> du/dt = 18*a^3*t^2.
+4. Chain rule with intermediate variables p = y-z, q = z-x, r = x-y: u_x = -u_q + u_r; u_y = u_p - u_r; u_z = -u_p + u_q -> sum = 0.
+5. Similar intermediate substitutions yield (1/2)*u_x + (1/3)*u_y + (1/4)*u_z = 0 -> 6*u_x + 4*u_y + 3*u_z = 0.","u_xx + u_yy = 0; r_xx + r_yy + r_zz = 2/r; du/dt = 18*a^3*t^2; sum u_x + u_y + u_z = 0"
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Jacobians","Definitions & Solved Problems","Evaluation of Jacobians and Coordinate Transformations","1. Find J(u,v / x,y) for u = e^x cos y, v = e^x sin y.
+2. If u = x^2+y^2+z^2, v = xy+yz+zx, w = x+y+z, show J(u,v,w / x,y,z) = 0.
+3. If u = 3x+2y-z, v = x-2y+z, w = x^2+2xy-xz, show J = 0.
+4. If u = yz/x, v = zx/y, w = xy/z, show J = 4.
+5. For spherical coordinates x = r sin theta cos phi, y = r sin theta sin phi, z = r cos theta, show J(x,y,z / r,theta,phi) = r^2 sin theta.","1. J = det([[e^x cos y, -e^x sin y], [e^x sin y, e^x cos y]]) = e^(2x)(cos^2 y + sin^2 y) = e^(2x).
+2. Rows of Jacobian matrix satisfy linear dependence R2 = R2 + (1/2)*R1 -> identical rows proportional to [1,1,1] -> det = 0.
+3. Determinant evaluation yields 0 (functional dependence).
+4. J = (1 / x^2 y^2 z^2) * det([[-yz, zx, xy], [yz, -zx, xy], [yz, zx, -xy]]) = 4.
+5. Standard spherical Jacobian determinant evaluates to r^2 sin theta.","J(u,v) = e^(2x); J(u,v,w) = 0; J(spherical) = r^2 sin(theta)"
+"MATM12.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-2","Differential Calculus - 2","Maxima and Minima of Functions of Two Variables","Methodology & Solved Problems","Extreme Values, Saddle Points & Second Derivative Test (AC - B^2)","Determine extreme values for: (1) f(x,y) = x^3 + y^3 - 3x - 12y + 20, (2) f(x,y) = 2(x^2 - y^2) - x^4 + y^4, (3) f(x,y) = 2 + 2x + 2y - x^2 - y^2, (4) f(x,y) = x^3 + 3xy^2 - 15x^2 - 15y^2 + 72x, (5) f(x,y) = xy(a - x - y).","Conditions: f_x = 0, f_y = 0; A = f_xx, B = f_xy, C = f_yy. Delta = AC - B^2.
+If Delta > 0 and A < 0 -> Maximum; Delta > 0 and A > 0 -> Minimum; Delta < 0 -> Saddle point.
+1. Stationary points: (1,2), (1,-2), (-1,2), (-1,-2). Max at (-1,-2) = 38; Min at (1,2) = 2; Others are saddle points.
+2. (1,0) gives max f = 1; (0,1) gives min f = -1; (0,0) and (1,1) are saddle points.
+3. Stationary point (1,1): A = -2, B = 0, C = -2 -> AC - B^2 = 4 > 0, A < 0 -> Maximum f(1,1) = 4.
+4. Points (4,0): max; (6,0): min; (5,1): saddle point.
+5. f(x,y) = axy - x^2*y - xy^2: stationary point (a/3, a/3) yields maximum value a^3 / 27 (or for 3a/5, a/5).","f_max(x^3+y^3-3x-12y+20) = 38 at (-1,-2); f_min = 2 at (1,2); f_max(2+2x+2y-x^2-y^2) = 4 at (1,1)"

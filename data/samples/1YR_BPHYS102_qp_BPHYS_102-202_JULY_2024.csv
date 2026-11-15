@@ -1,0 +1,54 @@
+﻿Row_Type,Module,Q_No,Part,Content,Marks_M,Bloom_Level_L,Course_Outcome_C
+Header,,,,CBCS SCHEME,,,
+Header,,,,USN: (blank boxes),,,
+Header,,,,Course Code: BPHYS102/202,,,
+Header,,,,"Exam: First/Second Semester B.E./B.Tech. Degree Examination, June/July 2024",,,
+Header,,,,Subject: Applied Physics for CSE Stream,,,
+Header,,,,Time: 3 hrs.,,,
+Header,,,,Max. Marks: 100,,,
+Note,,,,"Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.",,,
+Note,,,,"2. M : Marks , L: Bloom's level , C: Course outcomes.",,,
+Note,,,,3. VTU Hand book is permitted.,,,
+Module_Header,Module – 1,,,Module – 1,,,
+Question,Module – 1,Q.1,a,Explain the construction and working of semiconductor LASER with a neat sketch and energy level diagram.,9,L2,CO1
+Question,Module – 1,Q.1,b,Discuss different types of optical fibers based on modes of propagation and RI profile.,6,L2,CO1
+Question,Module – 1,Q.1,c,"An optical fiber has refractive index of core and cladding of 1.55 and 1.50, respectively. Calculate its numerical aperture and angle of acceptance if it is kept in air.",5,L3,CO5
+OR,,,,OR,,,
+Question,Module – 1,Q.2,a,Obtain the expression for energy density of radiation in term of Einstein's A and B coefficients.,8,L2,CO1
+Question,Module – 1,Q.2,b,Define numerical aperture and derive an expression for numerical aperture of an optical fiber.,7,L2,CO1
+Question,Module – 1,Q.2,c,In a diffraction grating experiment the Laser light undergoes first order diffraction at an angle of 19.3º. Find the wavelength of Laser light. Given the grating constant d = 1.98 × 10⁻⁶m.,5,L3,CO5
+Module_Header,Module – 2,,,Module – 2,,,
+Question,Module – 2,Q.3,a,Setup one dimensional time independent Schrodinger wave equation.,8,L2,CO2
+Question,Module – 2,Q.3,b,State Heisenberg's uncertainty principle and apply the same to prove the non-existence of free electron inside the nucleus.,7,L2,CO2
+Question,Module – 2,Q.3,c,An electron is bound in an infinite potential well of width 0.18nm. Find its energy values in the first two allowed energy states.,5,L3,CO2
+OR,,,,OR,,,
+Question,Module – 2,Q.4,a,Obtain an expression for Eigen function and Eigen energy values for a particle in an infinite potential well of width 'a'.,9,L2,CO2
+Question,Module – 2,Q.4,b,What is wave function? Mention the properties of wave function and give its significance.,6,L2,CO2
+Question,Module – 2,Q.4,c,"Calculate the kinetic energy of a neutron in eV. Given: de-Broglie wave length is 1 Å and mass of neutron, mn = 1.674 × 10⁻²⁷Kg.",5,L3,CO2
+Module_Header,Module – 3,,,Module – 3,,,
+Question,Module – 3,Q.5,a,Distinguish between classical computing and Quantum computing.,6,L2,CO2
+Question,Module – 3,Q.5,b,Explain the CNOT gate and its operation on four different input states.,6,L2,CO2
+Question,Module – 3,Q.5,c,Apply Pauli matrices on the state |0> and |1>.,8,L3,CO2
+OR,,,,OR,,,
+Question,Module – 3,Q.6,a,Explain the working of T-gate mentioning its matrix representation and truth table.,7,L2,CO2
+Question,Module – 3,Q.6,b,Explain Orthogonality and Orthonormality with an example of each.,8,L2,CO2
+Page_Footer,,,,1 of 2,,,
+Question,Module – 3,Q.6,c,A linear operator 'X' operates such that X|0> = |0> and X|1> = i|1>. Find the matrix representation of 'X'.,5,L3,CO2
+Module_Header,Module – 4,,,Module – 4,,,
+Question,Module – 4,Q.7,a,Mention the failures of classical free electron theory and explain the assumptions of Quantum free electron theory of metals.,7,L2,CO3
+Question,Module – 4,Q.7,b,Explain Meissner's effect and the variation of critical field with temperature.,8,L2,CO3
+Question,Module – 4,Q.7,c,A lead wire has a critical field of 6.5 × 10³ A/m at 0 Kelvin. The critical temperature is 7.18K. At what temperature the critical field will drop to 4.5 × 10³A/m.,5,L3,CO3
+OR,,,,OR,,,
+Question,Module – 4,Q.8,a,Define Fermi factor and explain the variation of Fermi factor with temperature and energy.,8,L2,CO3
+Question,Module – 4,Q.8,b,Differentiate Type – I and Type – II superconductors.,8,L2,CO3
+Question,Module – 4,Q.8,c,Calculate the probability of occupation of an energy level 0.02eV above level at temperature 27ºC.,4,L3,CO3
+Module_Header,Module – 5,,,Module – 5,,,
+Question,Module – 5,Q.9,a,"Explain the importance of (i) size and scale and (ii) weight and strength, in animation.",7,L2,CO4
+Question,Module – 5,Q.9,b,Mention the general pattern of Monte – Carlo method and hence explain the procedure to find the value of 'π'.,8,L2,CO4
+Question,Module – 5,Q.9,c,"In the case of animating a jump, the jump height is 2.5m and jump magnification is 5. Calculate the push height and push acceleration. Given gravitational acceleration is 10m/s².",5,L3,CO5
+OR,,,,OR,,,
+Question,Module – 5,Q.10,a,Describe jumping and parts of jump.,9,L2,CO4
+Question,Module – 5,Q.10,b,Distinguish between descriptive and inferential statics.,6,L2,CO4
+Question,Module – 5,Q.10,c,"On a particular place, volcanic eruption occurs once in every 100years on an average. Calculate the probability of volcanic eruption in a 100 years interval for K = 0, 1 and 2, assuming the Poisson's model appropriate.",5,L3,CO5
+End_Marker,,,,*****,,,
+Page_Footer,,,,2 of 2,,,

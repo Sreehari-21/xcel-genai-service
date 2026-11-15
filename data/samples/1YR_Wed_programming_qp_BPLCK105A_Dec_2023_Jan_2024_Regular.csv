@@ -1,0 +1,73 @@
+﻿filename,source_path,page_number,extraction_method,text
+web-2(1).pdf,web-2(1).pdf,1,OCR,"USN |
+
+Time: 3 hrs.
+
+| BPLCK105A/BPLCKA 105
+
+|
+
+First Semester B.E./B.Tech Degree Examination, Dec.2023/Jan.2024
+
+Introduction to Web Programming
+
+2. M : Marks , L: Bloom's level , C: Course outcomes.
+
+Max. Marks; 100
+
+Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.
+
+Module—1 M[L] C
+Q.1_| a. | List and explain the rules of (X)HTML. 8 | L2 | Col
+b. | List and explain most common'¢lements used in (X)HTML documents. 8 | L2 | coz
+c. | Explain the following tags withexample : 4 | L2 | coz
+i) <P>__ ii) <img> _ iii) br. = |
+OR
+Q.2 | a. | What do mean by Document Type Definition (DTD) write the basic | 8 | LI | COI
+structure specification for document type statements?
+|b. | Discuss the (XJHTML tags supported in document head. 8 | L2 |) Col
+Le. | Differentiate between logical versus physical markup. 4 |t2 | col
+: Pte. Module ~2 :
+Q3 | a. | Why few HTML 4 elements removed’ from HTMLS? Give the removed | 10 | LI | coz
+HTML elements list and also CSS alternatives. |
+b. | Explain client side graphics withscanvas>. 10 | L2 | CO2
+OR
+Qa4 | a. | Use HTMLS for performing following tasks : 10/13 | Coz
+i) Draw a square using HTMLS SVG fill the square with green color and
+make 6px brown stroke width.
+ii) Write the following mathematical expression by using -HTMLS
+| MathML d =x y’. a | LQ |
+b. | Explain in detail, emerging elements and attributes to,.stpport web | 10| L2 | CO2
+applications a.
+Module —3
+Q5_| a. | With acxample explain Box, padding and margin properties in CSS. 8 | L2 | CO3
+b. | Explain the different level Of style sheets are available in cascading style | 8 | L2 | CO3
+| sheets. ~~ . |
+Lc. | Explain span and div elements with an example. 4 | L2 | Co3
+OR
+Q6 [we [ Discuss font-style, foni-variant, font-weight properties of CSS 10/12 | CO3
+bs | Explain Text-align,” Text-decoration,, Text-transform and Text-indent | 10 | L2 | CO3
+properties of CSS: ro |
+Kar Module — 4 —
+Q.7 | a. | What is the need of Responsive Design (RWD)? Explain resolution | 10 | L2 | CO4
+switching with an example.
+b. | Crete a HTMLS document for the following table 10/13 CO4
+Grading weights for web programming
+Homework assignments | Exams Ability to
+1 2 ""Tl 3 | 1 2 stay awake
+10% [10% | 10% | 30% | 36% 4%"
+web-2(1).pdf,web-2(1).pdf,2,OCR,"Discuss common formats for Bitmap image files.
+Explain CSS position properties.
+
+Module —5
+Explain event handler attributes. 1g
+Create a webpage containing 3 overlapping images using HTML, CSS and | 14
+JS. Further when the mouse is over any image,-it should be on the top and
+fully displayed.
+
+OR
+) | a. | Explain how forms are processed in client side and server side. Why server | 10
+side processing preferable sometimes.
+b. | Write a note on Document objectmodel. 10
+
+wReRREKK"

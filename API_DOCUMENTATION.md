@@ -1,9 +1,9 @@
 # Xcel RAG GenAI Microservice — API Specification (v1)
 
-**Service Version:** 2.0.0  
-**Base URL:** `http://localhost:8000`  
-**OpenAPI / Interactive Swagger UI:** `http://localhost:8000/docs`  
-**ReDoc Documentation:** `http://localhost:8000/redoc`  
+**Service Version:** 2.0.0
+**Base URL:** `http://localhost:8001`
+**OpenAPI / Interactive Swagger UI:** `http://localhost:8001/docs`
+**ReDoc Documentation:** `http://localhost:8001/redoc`
 
 ---
 
@@ -448,3 +448,18 @@ For existing frontend components and scripts, the following legacy routes remain
 | `DELETE /documents/{id}` | `DELETE /api/v1/documents/{id}` |
 | `GET /health` | `GET /api/v1/health` |
 
+---
+
+## 7. Terminal Client (`scripts/cli_chat.py`)
+
+For rapid testing, debugging, and interactive question-answering without a browser or web dependencies, use the bundled terminal chat interface:
+
+```bash
+# Launch interactive terminal client
+python3 scripts/cli_chat.py
+
+# Launch targeting a specific remote URL or with authentication
+python3 scripts/cli_chat.py --url http://localhost:8000 --api-key your-key
+```
+
+The CLI connects directly to `POST /api/v1/generate`, preserves multi-turn conversation context across session turns, prints source citations with page/row coordinates and relevance scores, and handles error states gracefully.

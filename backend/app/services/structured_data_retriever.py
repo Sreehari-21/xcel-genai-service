@@ -23,6 +23,9 @@ class PandasStructuredDataRetriever(BaseStructuredDataRetriever):
     Structured data retriever supporting condition parsing and dataframe filtering.
     Enables accurate retrieval for numerical and categorical queries (e.g., 'marks > 90', 'DBMS').
     """
+    def __init__(self):
+        self._df_cache: Dict[str, pd.DataFrame] = {}
+
     def retrieve(
         self,
         query: str,
@@ -30,15 +33,17 @@ class PandasStructuredDataRetriever(BaseStructuredDataRetriever):
         file_name: str,
         top_k: int = 5
     ) -> List[RetrievedChunk]:
-        csv_path = os.path.join(settings.processed_dir, f"{document_id}.csv")
-        if not os.path.exists(csv_path):
-            return []
-
-        try:
-            df = pd.read_csv(csv_path)
-        except Exception as e:
-            log_event("ERROR", f"Failed to load processed CSV {csv_path}: {str(e)}")
-            return []
+        df = self._df_cache.get(document_id)
+        if df is None:
+            csv_path = os.path.join(settings.processed_dir, f"{document_id}.csv")
+            if not os.path.exists(csv_path):
+                return []
+            try:
+                df = pd.read_csv(csv_path)
+                self._df_cache[document_id] = df
+            except Exception as e:
+                log_event("ERROR", f"Failed to load processed CSV {csv_path}: {str(e)}")
+                return []
 
         if df.empty:
             return []
@@ -161,21 +166,40 @@ class PandasStructuredDataRetriever(BaseStructuredDataRetriever):
                         mask = mask & (df[target_col] == threshold)
                     conditions_found = True
 
-        # 2. Check categorical value matching (e.g. subject == "DBMS")
+        # 2. Check categorical value matching (e.g. subject == "DBMS", name == "Anu")
+        skip_cols = {"content", "topic", "subtopic", "document_name", "columns", "content_type"}
+        generic_tokens = {
+            "module 1", "module 2", "module 3", "module 4", "module 5",
+            "module-1", "module-2", "module-3", "module-4", "module-5",
+            "heading", "paragraph", "list", "example", "equation", "algorithm",
+            "pdf", "csv", "the", "and", "for", "with", "from", "that", "this"
+        }
+
         for col in df.columns:
-            if not pd.api.types.is_numeric_dtype(df[col]):
-                # Check if any unique value of this column appears as an isolated word in query
-                uniques = df[col].dropna().astype(str).unique()
-                for val in uniques:
-                    val_str = str(val).strip()
-                    if len(val_str) >= 2:
-                        pattern = r'\b' + re.escape(val_str.lower()) + r'\b'
-                        if re.search(pattern, query_lower):
-                            mask = mask & (df[col].astype(str).str.lower() == val_str.lower())
-                            conditions_found = True
+            if col in skip_cols or pd.api.types.is_numeric_dtype(df[col]):
+                continue
+
+            # Only check categorical columns with reasonable unique count
+            uniques = df[col].dropna().astype(str).unique()
+            if len(uniques) > 200:
+                continue
+
+            for val in uniques:
+                val_str = str(val).strip()
+                if len(val_str) >= 2 and val_str.lower() not in generic_tokens:
+                    pattern = r'\b' + re.escape(val_str.lower()) + r'\b'
+                    if re.search(pattern, query_lower):
+                        mask = mask & (df[col].astype(str).str.lower() == val_str.lower())
+                        conditions_found = True
 
         if conditions_found:
             filtered = df[mask]
+            # Prefer substantive content over bare headings if content_type column is present
+            if "content_type" in filtered.columns:
+                substantive = filtered[filtered["content_type"].astype(str).str.lower() != "heading"]
+                if not substantive.empty:
+                    filtered = substantive
+
             # If multiple rows match, sort by numeric column if available (descending)
             if numeric_cols and not filtered.empty:
                 sort_col = numeric_cols[0]

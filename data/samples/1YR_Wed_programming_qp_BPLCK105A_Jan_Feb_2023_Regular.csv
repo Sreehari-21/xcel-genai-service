@@ -1,0 +1,101 @@
+﻿filename,source_path,page_number,extraction_method,text
+web-1.pdf,web-1.pdf,1,OCR,"SCHEME
+USN [TTT BPLCK105A/BPLCKA105
+
+First Semester B.E./B.Tech. Degree Examination, Jan./Feb. 2023
+Introduction to Web Programming
+
+Time: 3 hrs. Max. Marks: 100
+
+Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.
+2. M: Marks , L: Bloom's level , C: Course outcomes.
+
+imi i} _c |
+
+a. | Write a graphical overview of the HTML markup syntax with an example. hel lool nel
+b. | Explain in details the Rules of (XHTML. did
+
+Explain the future of markup two path.
+
+i)
+
+Explain the myths-and misconceptions of HTML and XHTML.
+
+Define the following tags with an example i) meta ii)
+iii) <base> iv) <object> v) <Scripf» vi) Comment.
+
+c. | Write'short notes about the major themes of (X) HTML and Validation, Yi |
+
+Explain the role of the following semantic elements of HTMLS with syntax co2
+and Script segments :
+i) <nav> ii) <section> iii) <aside> iy) <div>
+
+List and explain the HTML4 elements removed from HTMLS and removed L2 | Co2
+HTML4 attributes in HTMS.
+
+Write HEML code for the following table : co2z
+SEMINAR
+| Monday _| 8.00-am — 11.00 am | Introduction to HTML
+
+Tuesday Introduction to CSS
+Advanced HTML
+8.00 am —5,00.pm_| Introduction to XML
+
+Explain the'Client Side Graphics with <Canvas>. did iad
+Pe Module 3
+Define CSS and list outits benefits with explanation. dial ed
+
+b. | What are Selectors? List and explain selectors with an example code | 12| LI | CO3
+
+Cninnat
+
+tn
+
+{| {F
+a"
+web-1.pdf,web-1.pdf,2,OCR,"BPLCK105A/BPLCKA 105
+
+Q.6 | a. | Write an HTML document that has six short paragraphs of text. Define L3 | CO3
+three different paragraph styles P1, P2 and P3. The Pl style must use left
+and right margins of 20 pixels, a background color of RGB value for yellow
+and a foreground color of blue. The P2 style musteuse a font size of 18
+points, font name ‘Arial’ and font style in italic form, The P3 style must use
+
+text indent of | centimeter, a background coloref green and a foreground
+color of white. The 1"" and the 4"" paragraph""must use P1, the 2“! and_S""™
+must use P2 and the 3"" and 6"" must use P3.
+
+b, | Explain the external CSS files and Border properties. ial bal inane
+Module —-4
+Q7 Create a table that correctly uses:the caption , table , td, tr, th , thody, tfood, co3
+thread elements. Briefly discuss the roles of each of these elements.
+
+ia What are different ways.of passing information via the URL. a
+OR
+
+Q8 Create a web page with following specification. The background must L3 | CO3
+render using the*color Cyan. There is one,heading with blue color for the
+paragraphs with 3 different color message Color! — silver — by using HSL
+value, Color2 — fuchsia — use hexadecimal RGB value and Color 3 — bright
+
+orange — use a integer RGB value.
+
+Whys is the img element's alt attribute particularly important for end users Li | CO3
+who are visually impaired_with an example.
+
+Module —5
+
+Q9 What are the three types of nodes in the DOM’s node tree? Explain in Li | CO4
+detail.
+To implement. a rollover with Javascript, what two event — handler L3 | CO4
+attributes should use? Give suitable example.
+
+Q.10 Explain two approaches for event handling in Java Script with suitable code co4
+segments.
+
+| Explain the advantages and disadvantages of client side scripting. ial ba nal
+
+Whats the difference between the text control’s size attribute and its max Li | CO4
+length attribute?
+
+rere"

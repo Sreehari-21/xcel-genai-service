@@ -1,0 +1,12 @@
+Method,Equation f(x)=0,Initial Interval / Guess,Iterative Approximations,Final Root
+Newton-Raphson,x^3 + x^2 + 3x + 4 = 0,x0 = -1,"x1 = -1.25, x2 = -1.223, x3 = -1.2225",-1.2225
+Newton-Raphson,x^3 - 2x - 5 = 0,"[2, 3]","x0 = 2, x1 = 2.1, ...",2.094
+Newton-Raphson,x sin(x) + cos(x) = 0,x0 = pi (~3.1416),"x1 = 2.8233, x2 = 2.7986, x3 = 2.7984",2.7984
+Newton-Raphson,x e^x - 2 = 0,x0 = 1,"x1 = 0.8679, x2 = 0.8528, x3 = 0.8526",0.8526
+Newton-Raphson,x log10(x) = 1.2,x0 = 2.5,"x1 = 2.7465, x2 = 2.7406, x3 = 2.74064",2.7406
+Newton-Raphson,x tan(x) + 1 = 0,x0 = 2.5,"x1 = 2.7755, x2 = 2.7983, x3 = 2.7983",2.7983
+Newton-Raphson,3x = cos(x) + 1,x0 = 0.5,"x1 = 0.6085, x2 = 0.6071, x3 = 0.6071",0.6071
+Regula-Falsi,x^3 - 2x - 5 = 0,"a=2, b=2.1","x1 = 2.0942, x2 = 2.0945",2.094
+Regula-Falsi,tan(x) + tanh(x) = 0,"a=2, b=3","x1 = 2.59, x2 = 2.4518, x3 = 2.3994",2.3994
+Regula-Falsi,2x + log10(x) = 7,"a=3.5, b=4","x1 = 3.7889, x2 = 3.79",3.79
+Regula-Falsi,x^2 - ln(x) = 12,"a=3.6, b=3.7","x1 = 3.6457, x2 = 3.6460",3.6460

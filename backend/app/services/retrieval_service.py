@@ -10,18 +10,27 @@ from app.services.structured_data_retriever import structured_retriever
 from app.services.document_service import document_service
 
 class QueryAnalysis:
-    def __init__(self, query: str, query_type: str, has_numerical_filter: bool, detected_keywords: List[str]):
+    def __init__(
+        self,
+        query: str,
+        query_type: str,
+        has_numerical_filter: bool,
+        detected_keywords: List[str],
+        target_document: Optional[str] = None
+    ):
         self.query = query
         self.query_type = query_type  # 'general', 'pdf_only', 'csv_only', 'mixed', 'numerical'
         self.has_numerical_filter = has_numerical_filter
         self.detected_keywords = detected_keywords
+        self.target_document = target_document
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "query": self.query,
             "query_type": self.query_type,
             "has_numerical_filter": self.has_numerical_filter,
-            "detected_keywords": self.detected_keywords
+            "detected_keywords": self.detected_keywords,
+            "target_document": self.target_document
         }
 
 class UnifiedRetrievalService:
@@ -29,12 +38,39 @@ class UnifiedRetrievalService:
         q_lower = query.lower()
         
         # Check explicit filter first
+        target_doc = filters.get("document_name") or filters.get("file_name") if filters else None
+        if not target_doc:
+            # Check if query references a specific registered document or course code (e.g., BCS403, BCS301, students.csv)
+            registered = document_service.list_documents()
+            for doc in registered:
+                fname_lower = doc.file_name.lower()
+                clean_base = fname_lower.replace(".pdf", "").replace(".csv", "").replace("_structured_notes", "")
+                if fname_lower in q_lower or (len(clean_base) >= 5 and clean_base in q_lower):
+                    target_doc = doc.file_name
+                    break
+            if not target_doc:
+                # Detect course codes like BCS403, BCS301, BBOC407, BUHK408
+                code_match = re.search(r'\b([a-zA-Z]{3,4}\d{3}[a-zA-Z]?)\b', query)
+                if code_match:
+                    code = code_match.group(1).lower()
+                    # Check for module number as well (e.g. module 2)
+                    mod_match = re.search(r'\bmodule\s*[-_]?\s*(\d+)\b', q_lower)
+                    mod_num = mod_match.group(1) if mod_match else None
+                    for doc in registered:
+                        d_lower = doc.file_name.lower()
+                        if code in d_lower:
+                            if mod_num and f"module-{mod_num}" in d_lower or f"module_{mod_num}" in d_lower:
+                                target_doc = doc.file_name
+                                break
+                            elif not target_doc:
+                                target_doc = doc.file_name
+
         if filters and "source_type" in filters:
             st = filters["source_type"].lower()
             if st == "pdf":
-                return QueryAnalysis(query, "pdf_only", False, ["source_filter:pdf"])
+                return QueryAnalysis(query, "pdf_only", False, ["source_filter:pdf"], target_doc)
             elif st in ["csv", "csv_records"]:
-                return QueryAnalysis(query, "csv_only", False, ["source_filter:csv"])
+                return QueryAnalysis(query, "csv_only", False, ["source_filter:csv"], target_doc)
 
         # Check for numerical / relational operations
         num_match = bool(re.search(r'(?:above|below|greater|less|>|<|==|=|scored|marks|grade|salary|count)\s*\d+', q_lower))
@@ -55,6 +91,10 @@ class UnifiedRetrievalService:
 
         if num_match:
             q_type = "numerical"
+        elif target_doc and target_doc.endswith(".csv"):
+            q_type = "csv_only"
+        elif target_doc and target_doc.endswith(".pdf"):
+            q_type = "pdf_only"
         elif pdf_hits and csv_hits:
             q_type = "mixed"
         elif "both" in q_lower or ("pdf" in q_lower and "csv" in q_lower):
@@ -70,7 +110,8 @@ class UnifiedRetrievalService:
             query=query,
             query_type=q_type,
             has_numerical_filter=num_match,
-            detected_keywords=pdf_hits + csv_hits
+            detected_keywords=pdf_hits + csv_hits,
+            target_document=target_doc
         )
 
     def retrieve(
@@ -109,6 +150,9 @@ class UnifiedRetrievalService:
         if analysis.query_type != "csv_only":
             fetch_pdf_k = max(top_k * 4, 15)
             pdf_filters = {"document_name": filters.get("document_name")} if filters and "document_name" in filters else None
+            if not pdf_filters and analysis.target_document and analysis.target_document.endswith(".pdf"):
+                pdf_filters = {"document_name": analysis.target_document}
+
             pdf_chunks = vector_store.query(
                 collection_name=ChromaVectorStore.COLLECTION_PDF,
                 query_embedding=query_embedding,
@@ -120,8 +164,11 @@ class UnifiedRetrievalService:
 
         # 2. CSV Vector retrieval (if not pdf_only)
         if analysis.query_type != "pdf_only":
-            fetch_csv_k = max(top_k * 3, 10)
+            fetch_csv_k = max(top_k * 4, 15)
             csv_filters = {"document_name": filters.get("file_name")} if filters and "file_name" in filters else None
+            if not csv_filters and analysis.target_document and analysis.target_document.endswith(".csv"):
+                csv_filters = {"document_name": analysis.target_document}
+
             csv_chunks = vector_store.query(
                 collection_name=ChromaVectorStore.COLLECTION_CSV_RECORDS,
                 query_embedding=query_embedding,
@@ -141,19 +188,27 @@ class UnifiedRetrievalService:
             pipeline_trace["schema_candidates_count"] = len(schema_chunks)
             candidates.extend(schema_chunks)
 
-            # 4. Structured Pandas Retrieval for numerical/categorical filters
-            # Check all registered CSV documents
-            registered_docs = document_service.list_documents()
-            csv_docs = [d for d in registered_docs if d.file_type == "csv"]
+            # 4. Structured Pandas Retrieval (only run when numerical/relational operator or tabular inquiry is present)
+            structured_signals = ["who scored", "highest", "lowest", "average", "total", "marks", "salary", "students", "rows", "columns", "table", "dataset"]
+            q_lower = query.lower()
+            needs_structured = analysis.has_numerical_filter or any(sig in q_lower for sig in structured_signals)
+
             structured_matches = []
-            for d in csv_docs:
-                matches = structured_retriever.retrieve(
-                    query=query,
-                    document_id=d.document_id,
-                    file_name=d.file_name,
-                    top_k=top_k
-                )
-                structured_matches.extend(matches)
+            if needs_structured:
+                registered_docs = document_service.list_documents()
+                csv_docs = [d for d in registered_docs if d.file_type == "csv"]
+                # If target doc is known, limit search to that document to save latency
+                if analysis.target_document:
+                    csv_docs = [d for d in csv_docs if d.file_name == analysis.target_document]
+
+                for d in csv_docs:
+                    matches = structured_retriever.retrieve(
+                        query=query,
+                        document_id=d.document_id,
+                        file_name=d.file_name,
+                        top_k=top_k
+                    )
+                    structured_matches.extend(matches)
 
             pipeline_trace["structured_candidates_count"] = len(structured_matches)
             candidates.extend(structured_matches)
@@ -175,8 +230,9 @@ class UnifiedRetrievalService:
 
         # For mixed / hybrid queries requiring multiple modalities, ensure balanced source representation
         if analysis.query_type == "mixed" and top_k > 2:
-            pdf_reranked = [c for c in all_reranked if c.metadata.get("source_type") == "pdf"]
-            csv_reranked = [c for c in all_reranked if c.metadata.get("source_type") in ["csv", "csv_schema"]]
+            # Only allocate quota to modalities that have genuine relevance (score >= 0.15)
+            pdf_reranked = [c for c in all_reranked if c.metadata.get("source_type") == "pdf" and c.score >= 0.15]
+            csv_reranked = [c for c in all_reranked if c.metadata.get("source_type") in ["csv", "csv_schema"] and c.score >= 0.15]
 
             if pdf_reranked and csv_reranked:
                 balanced: List[RetrievedChunk] = []

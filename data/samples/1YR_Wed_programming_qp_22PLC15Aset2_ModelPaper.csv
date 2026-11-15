@@ -1,0 +1,285 @@
+﻿filename,source_path,page_number,extraction_method,text
+22PLC15Aset2.pdf,22PLC15Aset2.pdf,1,direct,"Model Question Paper-I/
+USN 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+First/Second Se
+Introduc
+ 
+TIME: 03 Hours    
+ 
+ 
+   Note: 
+01. Answer any FIVE full qu
+ 
+ 
+Mod
+Q.01
+a
+List and explain  most common 
+ 
+b 
+What do mean by Document Typ
+(X)HTML documents derived fr
+ 
+c 
+Name the rendering modes of  M
+chooses in which mode to parse 
+O
+Q.02 
+a 
+List and demonstrate the rules of
+ 
+b 
+Differentiate between Logical ve
+ 
+c 
+Discuss the any three Myths and
+Mo
+Q. 03 
+a 
+Why few HTML4 Elements Rem
+HTML Elements list and also CS
+ 
+b 
+Write the snippet of code to dem
+(i) Indicating Dates and Time (ii
+ 
+c 
+Comment on the internationaliza
+specification. 
+O
+Q.04 
+a 
+How HTML5 perform the Draw
+with an example to draw few dif
+ 
+b 
+What is the use of command Ele
+the help of  code snippet. 
+c
+Mention the rules to remember w
+Mo
+Q. 05 
+a 
+Briefly explain CSS Syntax and 
+ 
+b 
+Suppose you want to apply CS
+HTML5 elements. What should 
+ 
+c 
+What are the different methods u
+any one of them.
+O
+Q. 06 
+a 
+Discuss font-style, font-variant, 
+ 
+b 
+Expalin Text-align, text-decorati
+of CSS. 
+Mo
+Q. 07 
+a 
+Give the code to create a webpag
+ 
+ 
+22PLC1
+/II with effect from 2022-23 (CBCS
+ 
+ 
+ 
+ 
+emester B.E. Degree Examination
+ction to Web Programming 
+uestions, choosing at least ONE question from e
+dule -1 
+*
+T
+elements used in (X)HTML documents
+L
+ype Definition (DTD). Write the basic structure  
+rom the specifications.  
+L
+Modern Web browsers. How browser typically 
+a document? 
+L
+OR 
+ 
+f (X)HTML. 
+L
+ersus physical markup. 
+L
+d Misconceptions About HTML and XHTML. 
+L
+dule-2
+ 
+moved from HTML5?  Give the  Removed 
+SS alternatives 
+L
+monstrate the following semantic inline elements 
+i) Inserting Figures 
+L
+ation supporting changes in the HTML5 
+L
+OR 
+ 
+wing and Styling Lines and Shapes? Explain 
+fferent shapes with fills and styles. 
+L
+ement and its attributes in HTML5. Explain with L
+while mappings between markup and script.
+L
+dule-3 
+ 
+Style. 
+L
+S to text that doesn’t coincide with any of the 
+you do? Give an illustrative example.
+L
+used specify the RGB Values for Color explain 
+L
+OR 
+ 
+font-weight properties of CSS. 
+L
+ion, text-transform, and text-indent properties 
+L
+dule-4
+ 
+ge with the output as shown below. 
+L
+15A/22PLC25A 
+S Scheme) 
+ 
+ 
+ 
+Max.  Marks: 100
+each MODULE.  
+*Bloom’s 
+Taxonomy 
+Level 
+Marks 
+L1,L2
+08Marks
+L1,L3 
+08Marks
+L3 
+04Marks
+ 
+L1,L3 
+10Marks 
+L4 
+04Marks
+L3 
+06Marks
+ 
+L2 
+10Marks
+L3,L5 
+06Marks
+L1 
+04Marks
+ 
+L1,L3 
+10Marks
+L1,L3 
+06Marks
+L1
+04Marks
+ 
+L3 
+06Marks
+L2 
+10Marks
+L3 
+04Marks
+ 
+L2 
+10Marks
+L3 
+10Marks
+ 
+L5 
+08Marks"
+22PLC15Aset2.pdf,22PLC15Aset2.pdf,2,direct,"22PLC15A/22PLC25A 
+Page 02 of 02 
+ 
+ 
+b 
+Explain different href attribute values and their jumping effects 
+L3 
+08Marks
+ 
+c 
+Mention and briefly describe the Common formats for web page bitmap image 
+files.
+L1,L3 
+04Marks
+OR 
+ 
+ 
+Q. 08 
+a 
+What is the need of  Responsive web design (RWD)?  Explain resolution-
+switching with an example. 
+L1,L2,L3 
+10Marks
+ 
+b 
+Illustrate the situation in which webpage designer thiks of CSS rule uses the 
+float property and a value of left or right.Justify how the propety and values are 
+useful in such situations
+L3,L5 
+08Mraks
+ 
+c 
+What is browsing context? Name the element used to create it. 
+L1 
+02Marks
+Module-5
+Q. 09 
+a 
+What is a function in Java JavaScript?  Explain  syntax for a function definition 
+with an example.
+L3 
+06Marks
+ 
+b List Some of the more popular controls and the elements used to 
+implement them. 
+L2,L5 
+ 
+ 
+c 
+Write a Java Script program that on clicking a button, displays scrolling 
+text which moves from left to right with a small delay. 
+L5 
+08Marks
+OR 
+ 
+ 
+Q. 10 
+a 
+Explain text control attributes. 
+L2 
+05Marks
+ 
+b 
+Write a note on reset and focus Methods 
+L2,L3 
+03Mark 
+ 
+c 
+Create a webpage containing 3 overlapping images using HTML, CSS 
+and JS. Further when the mouse is over any image, it should be on the 
+top and fully displayed. 
+L5 
+12Marks
+*Bloom’s Taxonomy Level: Indicate as L1, L2, L3, L4, etc. It is also desirable to indicate the COs and POs to be 
+attained by every bit of questions."

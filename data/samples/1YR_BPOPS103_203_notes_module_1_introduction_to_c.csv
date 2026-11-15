@@ -1,0 +1,77 @@
+"module","topic","instruction","input","output"
+"Module 1","Computer Definition & Core Tasks","Define a computer and list its core tasks.","","A computer is an electronic device that accepts data and instructions as input, performs required mathematical and logical operations at high speed, and outputs the result. Its four primary tasks are:
+1. Input: Sending data and instructions to the computer.
+2. Processing: Hardware and software working on data to produce results.
+3. Output: Displaying or presenting results to the user.
+4. Storage: Saving results inside or outside the computer for future use."
+"Module 1","Characteristics of Computers","Explain the major characteristics of computers.","","The major characteristics of computers are:
+- Speed: Can perform millions of operations per second (measured in nanoseconds: 1 ns = 10^-9 s, or picoseconds: 1 ps = 10^-12 s).
+- Accuracy: Consistently produces accurate results provided input is correct ('garbage-in, garbage-out').
+- Automation: Executes instructions without human intervention once initiated.
+- Diligence: Never gets tired or loses concentration during repetitive tasks.
+- Versatile: Capable of performing multiple diverse tasks concurrently.
+- Memory: Features primary memory (RAM) and secondary memory (disks) for storage.
+- No IQ: Lacks independent decision-making abilities and requires external user guidance.
+- Economical: Long-term savings in time, energy, and costs."
+"Module 1","Data vs Information","What is the difference between data and information?","","Data is raw, unorganized fact (e.g., date of birth). Information is processed data that carries contextual meaning and utility (e.g., calculating age using date of birth)."
+"Module 1","Von Neumann vs Harvard Architecture","Compare Von Neumann Architecture and Harvard Architecture.","","Von Neumann Architecture stores both program instructions and data in the same memory and uses a shared data bus, making execution slower due to serial access. Harvard Architecture uses physically separate memories and distinct buses for instructions and data, allowing simultaneous instruction fetch and data read/write for faster execution."
+"Module 1","Computer Generations","Summarize the five generations of computers.","","1. First Generation (1942-1955): Based on Vacuum Tubes; primary memory: Electromagnetic relay; secondary storage: Punch cards; machine/assembly language.
+2. Second Generation (1955-1964): Based on Transistors; primary memory: Magnetic core memory; secondary storage: Magnetic tapes/disks; high-level programming.
+3. Third Generation (1964-1975): Based on Integrated Circuits (ICs); primary memory: Large magnetic core memory; secondary storage: Magnetic tapes/disks; up to 1M transactions/sec.
+4. Fourth Generation (1975-1989): Based on Microprocessors (LSI/VLSI); primary memory: Semiconductor memory; secondary storage: Floppy disks/tapes; introduced GUIs, C, C++.
+5. Fifth Generation (1989-Present): Based on Ultra Large Scale Integration (ULSI) and Artificial Intelligence; semiconductor memory; programmed in Java, Python, C#."
+"Module 1","Classification of Computers","Explain the classification of computers according to size and power.","","1. Supercomputers: Fastest, most powerful, and expensive systems (e.g., CRAY-1, CRAY-2), using parallel processing for weather forecasting, nuclear research, etc.
+2. Mainframe Computers: Large-scale multi-user computers used in banks, airlines, and WWW servers; accessed through dumb terminals (monitor + keyboard only) or intelligent terminals (local processor, no local storage).
+3. Minicomputers (Midrange): Between mainframes and PCs, used in business and hospitals.
+4. Microcomputers: Popular desktop PCs, laptops, workstations (high-performance microcomputers for graphic/engineering design), network computers, smartphones, and tablets."
+"Module 1","Basic Organization of Computers","Describe the functional units of a computer system.","","- Input Unit: Accepts external data/commands and converts them to binary machine code.
+- Central Processing Unit (CPU): The brain of the computer, containing:
+  * Arithmetic Logic Unit (ALU): Executes arithmetic (+, -, *, /) and logical calculations.
+  * Control Unit (CU): Central nervous system that directs instruction execution and coordinates components.
+- Storage Unit: Divided into Primary Storage (RAM: fast, volatile main memory) and Secondary Storage (HDD/SSD: permanent, non-volatile auxiliary storage).
+- Output Unit: Converts processed binary results into human-understandable format."
+"Module 1","Input and Output Devices","Categorize and describe key input and output devices.","","- Input Devices:
+  * Pointing: Mouse (mechanical, optical, cordless), Trackball, Touchpad, Joystick, Stylus.
+  * Optical: Barcode reader, Flatbed/Handheld scanner, OCR (Optical Character Recognition), OMR (Optical Mark Recognition), MICR (Magnetic Ink Character Recognition for bank checks).
+  * Audiovisual: Microphone, Digital cameras, Webcams.
+- Output Devices:
+  * Soft copy: Monitors (CRT, LCD with TFT, Plasma), Projectors (LCD, DLP), Speakers/Headphones.
+  * Hard copy: Impact printers (Dot Matrix, Daisy Wheel, Line/Band printers) and Non-impact printers (Inkjet, Laser printers, Plotters)."
+"Module 1","Programming Paradigms","Differentiate between Monolithic, Procedural, Structured, and Object-Oriented programming paradigms.","","- Monolithic: Single unsegmented block of code relying on global data and jump/goto statements; difficult to debug and maintain.
+- Procedural: Programs split into subroutines accessing shared global data (e.g., FORTRAN, COBOL); emphasizes algorithms.
+- Structured: Top-down modular approach grouping related logic into functions/modules; improves reuse and maintenance (e.g., C).
+- Object-Oriented (OOP): Bottom-up data-centric approach encapsulating data and functions into objects; data hiding prevents unauthorized access."
+"Module 1","Software Development Life Cycle","List and explain the 6 phases of software development.","","1. Requirement Analysis: Understand and document user expectations, objectives, and hardware/software capabilities.
+2. Design: Formulate program structure, algorithms, flowcharts, and pseudocode.
+3. Implementation: Code algorithms in high-level programming languages and test modules.
+4. Testing: Verify integrated modules using unit testing, integration testing, and system testing with test datasets.
+5. Deployment, Training, & Support: Install software in production and train users.
+6. Maintenance: Ongoing bug fixes and feature updates; rebuild if maintenance exceeds 25% of development cost."
+"Module 1","Algorithms, Flowcharts, and Pseudocode","Define algorithm, flowchart symbols, and pseudocode.","","- Algorithm: A step-by-step, finite, unambiguous sequence of instructions to solve a problem.
+- Flowchart: Graphical representation of logic using standard symbols: Oval (Start/End), Parallelogram (Input/Output), Rectangle (Process/Statements), Rhombus (Decision/Condition), Hexagon (Looping), Circle (Connector).
+- Pseudocode: Informal high-level description using programming structures for human comprehension, omitting machine-specific syntax."
+"Module 1","Types of Programming Errors","Detail the 4 types of errors in C programs.","","1. Run-time Errors: Occur during program execution due to illegal actions (e.g., division by zero, running out of memory).
+2. Compile-time Errors: Detected during compilation; includes Syntax Errors (violating grammar rules, e.g., missing ';') and Semantic Errors (grammatically valid but meaningless, e.g., 'a * b = c;').
+3. Logical Errors: Logic flaws causing unexpected output while compiling and running without errors.
+4. Linker Errors: Occur when the linker cannot locate the definition of a called function (e.g., clrscr() called without conio.h)."
+"Module 1","C Program Structure & Compilation Workflow","Describe the structure of a C program and the compilation pipeline.","","Structure of C program: Preprocessor directives (#include, #define) -> Global declarations -> main() function with local declarations and statements -> User-defined functions.
+Compilation workflow:
+1. Source Code (.c) undergoes Preprocessing (expands directives, removes comments).
+2. Compiler converts preprocessed code to Object Code (.o or .obj).
+3. Linker links Object Code with system/standard libraries to generate an Executable File (.exe)."
+"Module 1","C Tokens and Identifiers","What are C tokens and what are the rules for identifier names?","","C tokens are the basic building blocks: Keywords (32 reserved words), Identifiers, Constants, Strings, Special Characters, and Operators.
+Rules for identifiers:
+- Can contain letters, digits, and underscores (_).
+- Must begin with a letter or underscore.
+- Case sensitive (e.g., 'num' != 'Num').
+- Cannot be a reserved keyword.
+- No punctuation or special characters permitted (no spaces or hyphens)."
+"Module 1","C Data Types and Ranges","Summarize fundamental data types, sizes, and ranges in C.","","- char (1 byte): -128 to 127 (unsigned char: 0 to 255)
+- int (2 bytes): -32,768 to 32,767 (unsigned int: 0 to 65,535)
+- long int (4 bytes): -2,147,483,648 to 2,147,483,647 (unsigned long: 0 to 4,294,967,295)
+- float (4 bytes): 3.4E-38 to 3.4E+38
+- double (8 bytes): 1.7E-308 to 1.7E+308
+- long double (10 bytes): 3.4E-4932 to 1.1E+4932
+- void: Valueless type."
+"Module 1","Formatted I/O (printf and scanf)","Explain the syntax and rules for printf() and scanf() in C.","","- printf(""%[flags][width][.precision]type"", vars): Prints formatted text to monitor. Common specifiers: %d (decimal), %c (char), %f (float), %s (string), %x (hex).
+- scanf(""%[modifier]type"", &vars): Reads formatted data from keyboard. Requires variable address (&) for storage. Input fields must be delimited by whitespace; matching format string controls conversion."

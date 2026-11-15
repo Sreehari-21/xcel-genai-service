@@ -1,0 +1,54 @@
+﻿Row_Type,Module,Q_No,Part,Content,Marks_M,Bloom_Level_L,Course_Outcome_C
+Header,,,,CBCS SCHEME,,,
+Header,,,,USN: (blank boxes),,,
+Header,,,,Course Code: BPHYS102/202,,,
+Header,,,,"Exam: First/Second Semester B.E./B.Tech. Degree Examination, June/July 2025",,,
+Header,,,,Subject: Applied Physics for CSE Stream,,,
+Header,,,,Time: 3 hrs.,,,
+Header,,,,Max. Marks: 100,,,
+Note,,,,"Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.",,,
+Note,,,,2. VTU Formula Hand Book is permitted.,,,
+Note,,,,"3. M : Marks, L: Bloom's level, C: Course outcomes.",,,
+Module_Header,Module – 1,,,Module – 1,,,
+Question,Module – 1,Q.1,a,Discuss the three processes of interaction of radiation with matter along with relevant mathematical expressions and diagrams.,09,L2,CO1
+Question,Module – 1,Q.1,b,Define attenuation and give expression for attenuation coefficient in an optical fiber. Explain the three major causes of attenuation.,07,L2,CO1
+Question,Module – 1,Q.1,c,"In a diffraction grating experiment, the laser light undergoes third order diffraction with diffraction angle 2.2°. The grating constant is d = 5.05×10⁻⁵ m. The distance between the grating and source is 0.8 m. Find the wavelength of laser.",04,L3,CO5
+OR,,,,OR,,,
+Question,Module – 1,Q.2,a,"Define acceptance angle and numerical aperture. Hence, derive an expression for NA in terms of RIs of core, cladding and surrounding.",08,L2,CO1
+Question,Module – 1,Q.2,b,Discuss the application of laser in bar-code scanner and laser printer with the help of relevant diagrams.,08,L2,CO1
+Question,Module – 1,Q.2,c,"Given the Numerical aperture 0.30 and RI of core 1.52, calculate the R.I of clad.",04,L3,CO1
+Module_Header,Module – 2,,,Module – 2,,,
+Question,Module – 2,Q.3,a,Derive the expression for deBroglie wavelength by analogy and explain Heisenberg uncertainty principle with relevant mathematical expressions.,08,L2,CO2
+Question,Module – 2,Q.3,b,"Discuss eigen wavefunction, probability function for a particle in an infinite potential well for the ground state and 1st excited state with neat relevant diagram.",08,L2,CO2
+Question,Module – 2,Q.3,c,Calculate the energy of first three states for an electron in a one dimensional potential well of width 0.2 nm.,04,L3,CO2
+OR,,,,OR,,,
+Question,Module – 2,Q.4,a,Set up Schrodinger's time-independent differential wave equation. Mention the expression for 3 dimensional version of the same.,08,L2,CO2
+Question,Module – 2,Q.4,b,Write note on : i) Wave function ii) Max Born interpretation iii) Principle of complementarity,08,L2,CO2
+Question,Module – 2,Q.4,c,The speed of an electron is measured to within an uncertainty of 3×10⁴ ms⁻¹ in one dimension. What is the minimum width required by the electron to be confined in an atom?,04,L3,CO2
+Module_Header,Module – 3,,,Module – 3,,,
+Question,Module – 3,Q.5,a,Discuss (i) Quantum NOT gate (ii) CNOT gate with matrix representation and their operation on the basis states.,08,L2,CO2
+Page_Footer,,,,1 of 2,,,
+Question,Module – 3,Q.5,b,Define qubit and mention three properties. Explain the representation of qubit using Bloch sphere.,08,L2,CO2
+Question,Module – 3,Q.5,c,"Given |ψ> = [α₁; α₂] (column vector with entries α₁ over α₂) and |φ> = [β₁; β₂] (column vector with entries β₁ over β₂), prove that <ψ|φ> = <φ|ψ>*",04,L3,CO2
+OR,,,,OR,,,
+Question,Module – 3,Q.6,a,Explain the operation of (i) Hadamard gate and (ii) Toffoli gate with matrix representation and truth table.,08,L2,CO2
+Question,Module – 3,Q.6,b,Explain orthogonality and orthonormality with an example for each.,08,L2,CO2
+Question,Module – 3,Q.6,c,"Show that the matrix A = [[i, 0, 0], [0, i, 0], [0, 0, i]] (3×3 matrix; rows shown in brackets) is unitary.",04,L3,CO2
+Module_Header,Module – 4,,,Module – 4,,,
+Question,Module – 4,Q.7,a,Mention 3 failures of CFET and the assumptions of QFET.,07,L2,CO3
+Question,Module – 4,Q.7,b,Write short notes on (i) quantum tunnelling (ii) squid (iii) charge qubit (iv) Josephson junction.,08,L2,CO3
+Question,Module – 4,Q.7,c,Calculate the probability of occupation of an energy level 0.02 eV above Fermi level at 300 K.,05,L3,CO3
+OR,,,,OR,,,
+Question,Module – 4,Q.8,a,Define Fermi factor. Discuss the variation of Fermi factor with temperature and energy. Represent the same using graph.,08,L2,CO3
+Question,Module – 4,Q.8,b,"With relevant diagrams, explain Type-1 (Soft) and type-2(Hard) superconductors with two examples for each.",08,L2,CO3
+Question,Module – 4,Q.8,c,"Superconducting aluminium has critical temperature of 1.2 K at zero magnetic field. If the critical field is 0.01 Tesla at 0 K, find its critical field at 0.5 K.",04,L3,CO3
+Module_Header,Module – 5,,,Module – 5,,,
+Question,Module – 5,Q.9,a,Illustrate odd rule and odd rule multipliers with suitable example for slow-in and slow-out.,08,L2,CO4
+Question,Module – 5,Q.9,b,Mention the general pattern of Monte Carlo method and hence determine the value of π .,08,L2,CO4
+Question,Module – 5,Q.9,c,"Given the base distance 0.5 cm for the slow-in and given the last frame is 6th , calculate the distance between the frames #3 and #4 .",04,L3,CO4
+OR,,,,OR,,,
+Question,Module – 5,Q.10,a,Distinguish between descriptive and inferential statistics.,08,L2,CO4
+Question,Module – 5,Q.10,b,"In the context of animation, describe the action of jump with measurable physical quantities and relations between them.",08,L2,CO4
+Question,Module – 5,Q.10,c,The average number of internet failures in a household per week is 3. What is the probability of 4 internet failures happening next week assuming Poisson model?,04,L3,CO4
+End_Marker,,,,*****,,,
+Page_Footer,,,,2 of 2,,,

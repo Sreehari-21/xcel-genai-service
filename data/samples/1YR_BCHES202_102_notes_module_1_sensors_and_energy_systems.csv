@@ -1,0 +1,42 @@
+"module","topic","instruction","input","output"
+"Module 1","Definition and Components of Sensors","Define a sensor and explain its three primary components.","","A sensor is a device that detects and responds to physical/chemical inputs from the environment.
+Components:
+1. Receptor: Chemical element that interacts selectively with the analyte, producing a signal (change in potential, conductivity, heat, or pH).
+2. Transducer: Converts the receptor-analyte interaction signal into a measurable electrical signal.
+3. Electrical Signal & Display: Processes and digitizes the transducer's signal to display readable values."
+"Module 1","Electrochemical Sensors Principle & Steps","Explain the working steps and components of an electrochemical sensor.","","Components: Working/sensing electrode, reference electrode, counter electrode, and electrolyte.
+Working Steps:
+1. Diffusion of analyte to the electrode/electrolyte interface.
+2. Adsorption of analyte on the electrode surface.
+3. Electrochemical redox reaction with electron transfer.
+4. Desorption of products from the electrode.
+5. Diffusion of products into bulk electrolyte or gas phase."
+"Module 1","Conductometric Sensors","Describe the principle, working, and formula of conductometric sensors.","","Conductometric sensors measure changes in electrical conductance of an electrolytic solution due to analyte concentration, ion count, and ion mobility.
+Conductivity cell: Two Pt foils of unit area (1 cm²) separated by unit distance (1 cm), defining volume 1 cm³.
+Formula: Specific conductance k = (1/R) * (l/a), where l/a is cell constant and R is resistance.
+Application: Estimation of acids/bases, water salinity, and ionic impurities."
+"Module 1","Optical and Thermometric Sensors","Explain the principle and components of Optical and Thermometric sensors.","","- Optical Sensors: Based on Beer-Lambert law measuring absorbance, emission, or scattering of light (UV-Vis-IR) by colored analyte. Components: light source (tungsten lamp), filter/monochromator, sample cuvette, photocell, and display recorder.
+- Thermometric Sensors: Measures heat liberated during catalytic reaction between analyte and receptor. Uses a tubular catalytic reactor with thermistor (resistive transition metal oxide transducer) or thermocouple converting heat into electrical voltage."
+"Module 1","Dissolved Oxygen (DO) Sensors","Explain optical and electrochemical sensors used for measuring Dissolved Oxygen (DO).","","- Optical DO Sensor: Uses a semi-permeable membrane and luminescent dye. Light excites the dye; dissolved oxygen quenches emitted luminescence inversely proportional to DO concentration.
+- Electrochemical DO Sensor: Uses Pb/Zn anode, inert Ag cathode, KOH electrolyte, and Teflon membrane. Anode: 2Zn -> 2Zn2+ + 4e-; Cathode: O2 + 2H2O + 4e- -> 4OH-. Resultant current is proportional to DO."
+"Module 1","Electrochemical Gas Sensors (SOx and NOx)","Describe the construction and reactions of electrochemical sensors for SOx and NOx gases.","","Components: Particulate filter, gas-permeable hydrophobic membrane, sensing/counter/reference electrodes, and electrolyte.
+- SOx Sensor: Au/Nafion sensing electrode, 0.5M H2SO4 electrolyte. Reaction: SO2 + 2H2O -> SO4(2-) + 4H+ + 2e-.
+- NO2 Sensor: Au, Pt/Nafion sensing electrode, 10M H2SO4. Reaction: NO2 + 2H+ + 2e- -> NO + 2H2O.
+- NO Sensor: Au/NASICON sensing electrode, NaNO2 electrolyte. Reaction: NO + 2H2O -> NO3(2-) + 4H+ + 3e-."
+"Module 1","Disposable Sensors (Ascorbic Acid & Glyphosate)","What are disposable sensors and how do they detect Ascorbic Acid and Glyphosate?","","Disposable sensors are low-cost, portable test strips with screen-printed electrodes (working, counter, reference) on a substrate.
+- Ascorbic Acid: MWCNT and gold nanoparticle modified working electrode oxidizes ascorbic acid to dehydroascorbic acid + 2H+ + 2e-.
+- Glyphosate: Au nanoparticle electrode at 0.78V oxidizes glyphosate, altering electrolyte current proportionally to pesticide concentration."
+"Module 1","Lithium-Ion Battery (LIB)","Explain the construction, reactions, and working of a Lithium-ion battery.","","Composition: Graphite anode, LiCoO2 cathode, lithium salt in organic solvent (LiPF6/LiBF4 in ether) electrolyte, polypropylene separator. Output: 3.6V.
+- Charging: Li+ deintercalates from cathode and intercalates into graphite anode.
+  Cathode: LiCoO2 -> Li(1-x)CoO2 + xLi+ + xe-
+  Anode: 6C + xLi+ + xe- -> xLiC6
+- Discharging: Li+ migrates back from anode to cathode.
+  Anode: xLiC6 -> 6C + xLi+ + xe-
+  Cathode: Li(1-x)CoO2 + xLi+ + xe- -> LiCoO2"
+"Module 1","Sodium-Ion Battery (SIB)","Describe the construction, cell chemistry, and trade-offs of Sodium-ion batteries.","","Composition: Hard carbon anode, NaCoO2 cathode, ethylene carbonate/diethyl carbonate electrolyte, polypropylene separator. Output: 1.85V to 3.45V.
+- Chemistry: Reversible Na+ intercalation: NaCoO2 + 6C <-> Na(1-x)CoO2 + xNaC6.
+- Advantages: Abundant low-cost sodium, easy recycling, non-toxic.
+- Disadvantages: Larger Na+ ionic radius reduces kinetics and energy density; lower operating voltage than LIB."
+"Module 1","Quantum Dot Sensitized Solar Cells (QDSSC)","Explain the principle, construction, and working of QDSSC.","","Principle: Uses nanoscale quantum dots (tunable bandgap) as light absorbers on TiO2.
+Construction: Photoanode (FTO glass coated with TiO2 and QDs like CdS/CdSe), polysulphide redox electrolyte (S(2-)/Sx(2-)), and counter electrode.
+Working: Light excites QDs, injecting electrons into TiO2 conduction band toward external circuit. Polysulphide electrolyte reduces holes on QDs (S(2-) + 2h+ -> S), and regenerates at cathode."

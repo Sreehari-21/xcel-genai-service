@@ -1,0 +1,16 @@
+Section,Topic,Key Concept / Theorem,Example / Condition
+1. Algebraic Structures,Group,"Closure, Associative, Identity (e), Inverse (a^-1)","(I, +) is abelian group"
+1. Algebraic Structures,Ring,"(R,+) abelian group, (R,*) semi-group, distributive laws","(Z, +, *) is a ring"
+1. Algebraic Structures,Field,Commutative ring with unity where every non-zero element has multiplicative inverse,"(Q,+,*), (R,+,*), (C,+,*) are fields"
+2. Vector Spaces,Vector Space Axioms,Abelian group under addition (4 axioms) + Scalar multiplication (4 postulates),"V=R^n, P_n[x], M_mxn"
+2. Vector Spaces,Subspaces,"Subset W is subspace iff a*u + b*v in W for all a,b in F, u,v in W",Plane through origin ax+by+cz=0 is subspace of R^3
+3. Linear Combination & Span,Linear Combination,v = a1*v1 + a2*v2 + ... + an*vn,"(1,-2,5) = -6(1,1,1) + 3(1,2,3) + 2(2,-1,1)"
+3. Linear Combination & Span,Linear Independence,sum(ai*vi) = 0 implies all ai = 0,Matrix rank = number of vectors implies independence
+4. Basis & Dimension,Basis,Linearly independent spanning set of V,"Standard basis for R^3: e1=(1,0,0), e2=(0,1,0), e3=(0,0,1)"
+4. Basis & Dimension,Dimension,Number of vectors in any basis of V,"dim(R^n) = n, dim({0}) = 0"
+5. Linear Transformations,Definition,T(u+v) = T(u)+T(v) and T(a*u) = a*T(u),"T: R^2 -> R^3: T(x,y) = (x+y, x-y, y)"
+5. Linear Transformations,Kernel & Image,"Ker(T) = {v in V : T(v) = 0}, Img(T) = {T(v) : v in V}","Ker(T) is null space, Img(T) is range space"
+5. Linear Transformations,Rank-Nullity Theorem,Rank(T) + Nullity(T) = dim(Domain V),"For T: R^2 -> R^3, Rank = 2, Nullity = 0 -> 2 + 0 = 2"
+6. Matrices of Transformations,Matrix Representation,"[T: B, B'] using coordinate vectors as columns","Change of basis transition matrix P = [v1_B, v2_B, ...]"
+7. Inner Product Spaces,Inner Product & Norm,"<u,v> satisfies linearity, symmetry, positive definiteness; ||u|| = sqrt(<u,u>)","<u,v> = sum(ui*vi) in R^n; int(f(t)*g(t)dt, 0..1) in P[t]"
+7. Inner Product Spaces,Orthogonality,"u and v are orthogonal iff <u,v> = 0","u=(1,1,1) is orthogonal to v=(1,2,-3)"

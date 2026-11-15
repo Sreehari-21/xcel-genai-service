@@ -52,13 +52,31 @@ class CSVService:
     def parse_csv(self, file_path: str, document_id: str, file_name: str) -> ProcessedCSV:
         log_event("CSV PROCESSING", f"Parsing CSV: {file_name} from {file_path}")
         
-        # 1. Read file with fallback encodings
+        # 1. Read file with fallback encodings and robust header detection
         encodings = ["utf-8", "utf-8-sig", "latin1", "cp1252"]
         df = None
         for enc in encodings:
             try:
-                df = pd.read_csv(file_path, encoding=enc)
-                break
+                temp_df = pd.read_csv(file_path, encoding=enc)
+                if len(temp_df.columns) > 1 or (not temp_df.empty and not str(temp_df.columns[0]).startswith(('-', '=', '#'))):
+                    df = temp_df
+                    break
+            except Exception:
+                pass
+
+            # Fallback: scan for first delimited header line (skipping banner/comment lines)
+            try:
+                with open(file_path, "r", encoding=enc, errors="replace") as f:
+                    lines = [f.readline() for _ in range(25)]
+                skip = 0
+                for i, line in enumerate(lines):
+                    if "," in line and not line.strip().startswith(("---", "===", "///", "#")):
+                        skip = i
+                        break
+                temp_df = pd.read_csv(file_path, encoding=enc, skiprows=skip, on_bad_lines="skip")
+                if not temp_df.empty and len(temp_df.columns) > 0:
+                    df = temp_df
+                    break
             except Exception:
                 continue
 
