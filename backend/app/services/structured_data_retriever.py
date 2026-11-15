@@ -147,12 +147,10 @@ class PandasStructuredDataRetriever(BaseStructuredDataRetriever):
                         break
                 if not target_col and numeric_cols:
                     # Common names: marks, score, salary, price, age, count
-                    for preferred in ["marks", "score", "grade", "total", "amount", "price"]:
+                    for preferred in ["marks", "score", "grade", "total", "amount", "price", "salary", "count"]:
                         if preferred in numeric_cols:
                             target_col = preferred
                             break
-                    if not target_col:
-                        target_col = numeric_cols[0]
 
                 if target_col:
                     if op == '>':

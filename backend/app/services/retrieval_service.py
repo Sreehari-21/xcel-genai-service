@@ -158,16 +158,20 @@ class UnifiedRetrievalService:
             pipeline_trace["structured_candidates_count"] = len(structured_matches)
             candidates.extend(structured_matches)
 
-        # Deduplicate candidates by chunk id
-        seen_ids = set()
-        deduped_candidates: List[RetrievedChunk] = []
+        # Deduplicate candidates by chunk id, preserving the highest score / structured metadata
+        deduped_candidates_dict: Dict[str, RetrievedChunk] = {}
         for c in candidates:
-            if c.id not in seen_ids:
-                seen_ids.add(c.id)
-                deduped_candidates.append(c)
+            if c.id not in deduped_candidates_dict:
+                deduped_candidates_dict[c.id] = c
+            else:
+                existing = deduped_candidates_dict[c.id]
+                # Prefer structured match or higher base score
+                if c.metadata.get("retrieval_method") == "structured_pandas" or c.score > existing.score:
+                    deduped_candidates_dict[c.id] = c
+        deduped_candidates = list(deduped_candidates_dict.values())
 
         # Stage 3: Reranking
-        all_reranked = reranking_service.rerank(query, deduped_candidates, top_k=max(top_k * 2, 10))
+        all_reranked = reranking_service.rerank(query, deduped_candidates, top_k=len(deduped_candidates))
 
         # For mixed / hybrid queries requiring multiple modalities, ensure balanced source representation
         if analysis.query_type == "mixed" and top_k > 2:

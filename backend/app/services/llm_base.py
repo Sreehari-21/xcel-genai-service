@@ -57,10 +57,12 @@ class BaseLLMService(ABC):
         self,
         query: str,
         context: str,
-        conversation_id: Optional[str] = None
+        conversation_id: Optional[str] = None,
+        conversation_history: Optional[List[Dict[str, str]]] = None
     ) -> Dict[str, Any]:
         """
-        Generate answer via LLM given retrieved context and optional multi-turn conversation ID.
+        Generate answer via LLM given retrieved context, optional conversation ID,
+        and optional caller-provided conversation history turns.
         Must return a dict:
         {
             "answer": str,

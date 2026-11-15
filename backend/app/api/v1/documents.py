@@ -50,3 +50,17 @@ async def delete_document(document_id: str):
         "message": f"Document '{document_id}' and all associated vector embeddings deleted successfully."
     }
 
+@router.post("/sync", dependencies=[Depends(verify_api_key)])
+async def sync_documents():
+    """
+    Trigger immediate synchronization of documents in the uploads directory.
+    Identifies unindexed or newly placed PDF/CSV files and indexes them.
+    """
+    from app.services.watcher_service import document_watcher
+    stats = document_watcher.sync_now()
+    return {
+        "status": "success",
+        "message": f"Synchronization completed: {stats['processed']} processed, {stats['skipped']} skipped, {stats['failed']} failed.",
+        "stats": stats
+    }
+

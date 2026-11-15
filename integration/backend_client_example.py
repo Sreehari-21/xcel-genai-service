@@ -156,6 +156,82 @@ class XcelGenAIClient:
         except httpx.TimeoutException:
             raise GenAITimeoutError("Delete operation timed out")
 
+    def generate(
+        self,
+        message: str,
+        conversation_history: Optional[List[Dict[str, str]]] = None,
+        conversation_id: Optional[str] = None,
+        request_id: Optional[str] = None,
+        scope: str = "hybrid",
+        top_k: int = 5,
+        temperature: float = 0.2,
+        user_id: Optional[str] = None,
+        session_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """
+        Execute grounded RAG generation via POST /api/v1/generate.
+        Designed specifically for integration with the main MIRA conversation backend.
+
+        Args:
+            message: User's natural language question/instruction.
+            conversation_history: List of preceding dialogue turns [{'role': 'user'|'assistant', 'content': '...'}].
+            conversation_id: Optional conversation UUID.
+            request_id: Client-provided UUID to preserve end-to-end distributed trace.
+            scope: Retrieval domain ('hybrid', 'pdf', 'csv').
+            top_k: Number of context passages to retrieve.
+            temperature: LLM sampling temperature (0.0 to 1.0).
+            user_id: Optional upstream user UUID.
+            session_id: Optional upstream session UUID.
+
+        Returns:
+            Dict containing status, request_id, answer, sources, retrieval_metadata, and execution_metrics.
+        """
+        import uuid
+        url = f"{self.base_url}/api/v1/generate"
+        payload: Dict[str, Any] = {
+            "request_id": request_id or str(uuid.uuid4()),
+            "message": message,
+            "conversation_history": conversation_history or [],
+            "scope": scope,
+            "top_k": top_k,
+            "temperature": temperature,
+        }
+        if conversation_id:
+            payload["conversation_id"] = conversation_id
+        if user_id:
+            payload["user_id"] = user_id
+        if session_id:
+            payload["session_id"] = session_id
+
+        try:
+            with self._client_session(timeout=self.timeout) as client:
+                res = client.post(url, json=payload, headers=self._get_headers())
+
+                if res.status_code == 200:
+                    data = res.json()
+                    if data.get("status") == "error":
+                        err = data.get("error", {})
+                        raise GenAIAPIError(
+                            200,
+                            f"[{err.get('code', 'UNKNOWN')}] {err.get('message', 'Generation failed')}",
+                            details=err
+                        )
+                    return data
+                elif res.status_code == 401:
+                    raise GenAIAuthenticationError("Authentication failed: invalid or missing API key.")
+                else:
+                    try:
+                        err_json = res.json()
+                        err_detail = err_json.get("error", {}).get("message") or err_json.get("detail", res.text)
+                    except Exception:
+                        err_detail = res.text
+                    raise GenAIAPIError(res.status_code, err_detail)
+
+        except httpx.TimeoutException:
+            raise GenAITimeoutError(f"Inference request timed out after {self.timeout}s")
+        except httpx.ConnectError as e:
+            raise GenAIClientError(f"Connection failed: {e}")
+
     def query(
         self,
         query: str,
@@ -220,18 +296,52 @@ def demonstrate_integration():
     print("Xcel RAG Microservice Integration Demonstration")
     print("=" * 60)
 
-    # 1. Health Probe
+    # 1. Health Probe (including Ollama status)
     try:
         health = client.check_health()
         print(f"[✓] Microservice Status: {health.get('status')}")
         print(f"    Version: {health.get('version')}")
         print(f"    Active LLM: {health.get('llm_provider')} ({health.get('configured_model')})")
+        print(f"    Ollama Connected: {health.get('ollama_connected')} | Model Available: {health.get('model_available')}")
         print(f"    Total Documents Indexed: {health.get('total_documents')}")
     except GenAIClientError as e:
         print(f"[!] Health check failed: {e}")
         return
 
-    # 2. Document Upload Example
+    # 2. Main Backend Contract: POST /api/v1/generate
+    print("\n" + "-" * 60)
+    print("Testing MIRA Backend Contract: POST /api/v1/generate")
+    print("-" * 60)
+    gen_query = "What is database normalization and what are the benefits of 2NF and 3NF?"
+    history = [
+        {"role": "user", "content": "I am designing a relational database schema for high-throughput orders."},
+        {"role": "assistant", "content": "Designing for high throughput requires proper normalization to eliminate redundancy while balancing join complexity."}
+    ]
+    caller_uuid = "12345678-1234-5678-1234-567812345678"
+
+    try:
+        gen_res = client.generate(
+            message=gen_query,
+            conversation_history=history,
+            request_id=caller_uuid,
+            scope="hybrid",
+            top_k=3,
+            temperature=0.2
+        )
+        print(f"[✓] Generate Success:")
+        print(f"    Preserved Caller Request ID: {gen_res.get('request_id')}")
+        print(f"    Status: {gen_res.get('status')}")
+        print(f"\nGenerated Answer:\n{gen_res.get('answer')}\n")
+        print("Citations (Grounded Sources):")
+        for src in gen_res.get("sources", []):
+            page_or_row = f"Page {src['page']}" if src.get("page") else f"Row {src.get('row')}"
+            print(f"  - [{src['source_type'].upper()}] {src['file_name']} ({page_or_row}) — Score: {src.get('score')}")
+        metrics = gen_res.get("execution_metrics", {})
+        print(f"\nMetrics: Latency = {metrics.get('latency_ms')} ms, Tokens = {metrics.get('tokens_usage')}")
+    except GenAIClientError as e:
+        print(f"[!] Generate API failed: {e}")
+
+    # 3. Document Upload Example
     sample_pdf = "./data/samples/dbms.pdf"
     if os.path.exists(sample_pdf):
         try:
@@ -242,9 +352,9 @@ def demonstrate_integration():
         except GenAIClientError as e:
             print(f"[!] Upload error: {e}")
 
-    # 3. Query Execution Example
+    # 4. Legacy Query Execution Example (POST /api/v1/query)
     test_query = "What is database normalization and what are the benefits of 2NF and 3NF?"
-    print(f"\n[+] Executing Query: '{test_query}'...")
+    print(f"\n[+] Executing Legacy UI Query: '{test_query}'...")
     try:
         response = client.query(query=test_query, top_k=5, scope="hybrid")
         request_id = response["request_id"]
@@ -260,7 +370,7 @@ def demonstrate_integration():
         print(f"  Latency: {response.get('execution_metrics', {}).get('total_latency_ms')} ms")
         print(f"  Tokens: {response.get('execution_metrics', {}).get('tokens_usage')}")
 
-        # 4. Diagnostics Trace Retrieval
+        # 5. Diagnostics Trace Retrieval
         print(f"\n[+] Fetching Developer Diagnostic Trace for {request_id}...")
         trace_data = client.get_query_trace(request_id)
         print(f"[✓] Trace Retrieved:")

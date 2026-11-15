@@ -39,7 +39,8 @@ class OllamaService(BaseLLMService):
         self,
         query: str,
         context: str,
-        conversation_id: Optional[str] = None
+        conversation_id: Optional[str] = None,
+        conversation_history: Optional[List[Dict[str, str]]] = None
     ) -> Dict[str, Any]:
         """Generate answer using local Ollama model (qwen2.5:7b) passing retrieved context."""
         context_block = context if context.strip() else "No relevant documents or records were found in the database."
@@ -51,7 +52,13 @@ User Question:
 
         messages = [{"role": "system", "content": SYSTEM_PROMPT}]
 
-        if conversation_id:
+        # Inject conversation history turns: prefer caller-provided history, else fallback to SQLite session
+        if conversation_history:
+            for turn in conversation_history:
+                role = turn.get("role", "user")
+                content = turn.get("content", "")
+                messages.append({"role": role, "content": content})
+        elif conversation_id:
             history = self.conversation_manager.get_history(conversation_id)
             for turn in history:
                 messages.append({"role": turn["role"], "content": turn["content"]})

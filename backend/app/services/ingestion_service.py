@@ -1,6 +1,7 @@
 import os
 import uuid
 import re
+import hashlib
 from typing import Optional
 from fastapi import HTTPException
 from app.core.config import settings
@@ -26,7 +27,10 @@ class IngestionService:
         self,
         file_bytes: bytes,
         file_name: str,
-        document_id: Optional[str] = None
+        document_id: Optional[str] = None,
+        file_path: Optional[str] = None,
+        file_hash: Optional[str] = None,
+        force: bool = False
     ) -> DocumentMetadata:
         clean_name = sanitize_filename(file_name)
         ext = clean_name.split(".")[-1].lower() if "." in clean_name else ""
@@ -45,15 +49,26 @@ class IngestionService:
                 detail=f"File exceeds maximum allowed size of {settings.max_file_size_mb}MB."
             )
 
+        # 1. Reliable Duplicate Detection by Content Hash
+        computed_hash = file_hash or hashlib.sha256(file_bytes).hexdigest()
+        if not force:
+            existing = document_service.get_by_hash(computed_hash)
+            if existing and existing.processing_status == "completed":
+                log_event("UPLOAD", f"Document '{clean_name}' already indexed as {existing.document_id} (hash={computed_hash[:8]}). Skipping duplicate.")
+                if clean_name and existing.file_name != clean_name:
+                    return existing.model_copy(update={"file_name": clean_name})
+                return existing
+
         if not document_id:
             prefix = "doc" if ext == "pdf" else "csv"
             document_id = f"{prefix}_{uuid.uuid4().hex[:10]}"
 
-        file_path = os.path.join(settings.upload_dir, f"{document_id}_{clean_name}")
-        with open(file_path, "wb") as f:
-            f.write(file_bytes)
-
-        log_event("UPLOAD", f"Saved {ext.upper()} {clean_name} ({file_size} bytes) to {file_path}")
+        # If an existing file path on disk was provided, use it directly to avoid duplicate copies
+        if not file_path or not os.path.exists(file_path):
+            file_path = os.path.join(settings.upload_dir, f"{document_id}_{clean_name}")
+            with open(file_path, "wb") as f:
+                f.write(file_bytes)
+            log_event("UPLOAD", f"Saved {ext.upper()} {clean_name} ({file_size} bytes) to {file_path}")
 
         # Register initial document record
         doc_record = DocumentMetadata(
@@ -61,7 +76,8 @@ class IngestionService:
             file_name=clean_name,
             file_type=ext,
             file_size=file_size,
-            processing_status="processing"
+            processing_status="processing",
+            file_hash=computed_hash
         )
         document_service.register_document(doc_record)
 
