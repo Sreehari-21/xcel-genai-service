@@ -1,0 +1,50 @@
+﻿Row_Type,Module,Q_No,Part,Content,Marks_M,Bloom_Level_L,Course_Outcome_C
+Header,,,,CBCS SCHEME,,,
+Header,,,,USN: (blank boxes),,,
+Header,,,,Course Code: BPOPS103/203,,,
+Header,,,,"Exam: First/Second Semester B.E./B.Tech. Degree Examination, June/July 2024",,,
+Header,,,,Subject: Principles of Programming using C,,,
+Header,,,,Time: 3 hrs.,,,
+Header,,,,Max. Marks: 100,,,
+Note,,,,"Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.",,,
+Note,,,,"2. M : Marks , L: Bloom's level , C: Course outcomes.",,,
+Module_Header,Module – 1,,,Module – 1,,,
+Question,Module – 1,Q.1,a,Define Computer. Explain the various types of computer.,10,L2,CO1
+Question,Module – 1,Q.1,b,Explain the basic structures of C program in detail. Write a sample program to demonstrate the components in the structure of C program.,10,L2,CO2
+OR,,,,OR,,,
+Question,Module – 1,Q.2,a,Explain scanf( ) and printf( ) functions in C language with syntax and example.,08,L2,CO2
+Question,Module – 1,Q.2,b,What is variable? Explain rules for constructing variable in C. Give example for valid and invalid variable.,06,L2,CO2
+Question,Module – 1,Q.2,c,"Illustrate the flowchart and write a C program which takes as input p, t, v compute the simple interest and display result.",06,L2,CO2
+Module_Header,Module – 2,,,Module – 2,,,
+Question,Module – 2,Q.3,a,Explain the following operators in 'C': i) Relational ii) Logical iii) Conditional iv) Bitwise.,08,L2,CO2
+Question,Module – 2,Q.3,b,Explain for loop statement with syntax and example program.,06,L2,CO2
+Question,Module – 2,Q.3,c,Write a C program to simulate simple calculator that performs arithmetic operations using switch statement. Error message should be displayed if any attempt is made to divide by zero.,06,L2,CO3
+OR,,,,OR,,,
+Question,Module – 2,Q.4,a,"Explain if, if-else, nested if and cascaded if-else statements with syntax and example.",08,L2,CO2
+Question,Module – 2,Q.4,b,"Write a C program that takes three coefficient (a, b, c) to calculate roots of quadratic equation, print all possible roots with appropriate messages for a set of coefficients.",06,L2,CO5
+Question,Module – 2,Q.4,c,"Explain break and continue statements with respect while, do-while and for loops.",06,L2,CO2
+Module_Header,Module – 3,,,Module – 3,,,
+Question,Module – 3,Q.5,a,Define function. Explain categories of user defined functions.,10,L2,CO4
+Question,Module – 3,Q.5,b,Define two-dimension array. Write a C program to multiply 2 matrix by ensuring their multiplication compatibility.,10,L2,CO3
+OR,,,,OR,,,
+Question,Module – 3,Q.6,a,"Explain function call, function definition and function prototype with syntax and example for each.",10,L2,CO4
+Question,Module – 3,Q.6,b,Write a C program to implement Binary search for integers.,05,L2,CO3
+Question,Module – 3,Q.6,c,What is Recursion? Write a C program to compute factorial of number using recursion.,05,L2,CO3
+Module_Header,Module – 4,,,Module – 4,,,
+Question,Module – 4,Q.7,a,Define string. Explain any four string manipulating functions with example.,10,L2,CO3
+Question,Module – 4,Q.7,b,Write a C program to concatenate two strings without using built-in function strcut( ).,05,L2,CO3
+Question,Module – 4,Q.7,c,Explain string unformatted input/output functions with example.,05,L2,CO3
+Page_Footer,,,,1 of 2,,,
+OR,,,,OR,,,
+Question,Module – 4,Q.8,a,Define pointer. Explain pointer variable declaration and initialization with suitable example.,08,L2,CO3
+Question,Module – 4,Q.8,b,Explain pass by value and pass by address with example.,04,L2,CO3
+Question,Module – 4,Q.8,c,"Write a C program using pointers to compute sum, mean, standard deviation of all elements stored in an array of n real numbers.",08,L2,CO3
+Module_Header,Module – 5,,,Module – 5,,,
+Question,Module – 5,Q.9,a,Explain structure declaration and how structure member are accessed with example.,10,L2,CO3
+Question,Module – 5,Q.9,b,"Implement a structure to read, write and compute average marks and the students scoring above and below average of class N students.",10,L3,CO5
+OR,,,,OR,,,
+Question,Module – 5,Q.10,a,Compare between structure and union with syntax and example.,06,L2,CO3
+Question,Module – 5,Q.10,b,"Explain fopen( ), fclose( ), fscanf( ) and fprintf( ) with syntax and example program considering all above functions.",10,L2,CO4
+Question,Module – 5,Q.10,c,What are enumeration variable? How are they declared?,04,L2,CO3
+End_Marker,,,,*****,,,
+Page_Footer,,,,2 of 2,,,

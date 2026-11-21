@@ -1,0 +1,35 @@
+"source_file","course_code","course_title","module_number","module_title","section_topic","record_type","problem_or_theorem_title","cleaned_statement_or_problem","step_by_step_working_or_notes","final_result_or_formula"
+"MATM15.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-5","Linear Algebra","Rank of a Matrix","Theory & Solved Problems","Rank Determination using Echelon Form","Define rank of a matrix. Find rank by reducing to row echelon form for matrices: (1) [[1,2,3],[2,3,4],[3,5,7]], (2) 4x4 matrix [[2,3,0,1],[1,0,1,2],[-1,1,1,-2],[1,5,3,-1]], (3) [[1,2,3,1],[2,1,-1,0],[3,3,2,1],[2,4,6,2]], (4) 4x4 consecutive matrix [[11,12,13,14],[12,13,14,15],[13,14,15,16],[14,15,16,17]].","Rank = number of non-zero rows in echelon form.
+1. R2->R2-2R1, R3->R3-3R1 gives [[1,2,3],[0,-1,-2],[0,-1,-2]]; R3->R3-R2 gives row of zeros -> Rank = 2.
+2. R1 <-> R2, then standard elimination yields 3 non-zero rows -> Rank = 3.
+3. R4 -> R4 - 2R1 gives row of zeros; R3 -> R3 - R2 - R1 gives row of zeros -> Rank = 2.
+4. R2-R1, R3-R1, R4-R1 give identical rows [1,1,1,1], [2,2,2,2], [3,3,3,3] -> R3-2R2 = 0, R4-3R2 = 0 -> only 2 non-zero rows -> Rank = 2.","(1) Rank = 2; (2) Rank = 3; (3) Rank = 2; (4) Rank = 2"
+"MATM15.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-5","Linear Algebra","System of Linear Equations","Theory & Parameter Investigation","Consistency and Investigation of Parameters lambda and mu","1. Rouche-Capelli theorem conditions: (i) Unique solution: rho(A) = rho([A|B]) = n; (ii) Infinite solutions: rho(A) = rho([A|B]) < n; (iii) Inconsistent (no solution): rho(A) != rho([A|B]).
+2. Investigate values of lambda and mu for: 2x + 3y + 5z = 9, 7x + 3y - 2z = 8, 2x + 3y + lambda*z = mu.
+3. Investigate for: x + 2y + 3z = 6, x + 3y + 5z = 9, 2x + 5y + lambda*z = mu.","2. Augmented matrix [A|B] reduces to: [[2, 3, 5 | 9], [0, -15, -39 | -47], [0, 0, lambda - 5 | mu - 9]].
+- Unique solution: lambda != 5, mu can be any value.
+- Infinite solutions: lambda = 5 and mu = 9 (rho(A) = rho([A|B]) = 2 < 3).
+- No solution: lambda = 5 and mu != 9 (rho(A) = 2, rho([A|B]) = 3).
+3. Augmented matrix reduces to: [[1, 2, 3 | 6], [0, 1, 2 | 3], [0, 0, lambda - 8 | mu - 15]].
+- Unique: lambda != 8, any mu.
+- Infinite: lambda = 8, mu = 15.
+- No solution: lambda = 8, mu != 15.","(2) Unique: lambda!=5; Infinite: lambda=5, mu=9; None: lambda=5, mu!=9. (3) Unique: lambda!=8; Infinite: lambda=8, mu=15; None: lambda=8, mu!=15"
+"MATM15.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-5","Linear Algebra","Direct Methods for Linear Systems","Solved Problems","Gauss Elimination and Gauss-Jordan Methods","1. Solve by Gauss Elimination: x + y + z = 6, x - y + 2z = 5, 3x + y + z = 8.
+2. Solve by Gauss Elimination: x + y + z = 9, 2x + y - z = 0, 2x + 5y + 7z = 52.
+3. Solve by Gauss-Jordan: x + y + z = 9, x - 2y + 3z = 8, 2x + y - z = 3.
+4. Solve by Gauss-Jordan: x + y + z = 11, 3x - y + 2z = 12, 2x + y - z = 3.","1. Upper triangular form: [[1,1,1 | 6], [0,-2,1 | -1], [0,0,-3 | -9]] -> -3z = -9 -> z = 3; -2y + 3 = -1 -> y = 2; x + 2 + 3 = 6 -> x = 1.
+2. Upper triangular form: [[1,1,1 | 9], [0,-1,-3 | -18], [0,0,-4 | -20]] -> z = 5, y = 3, x = 1.
+3. Gauss-Jordan converts [A|B] to diagonal identity matrix [I|X]: [[1,0,0 | 2], [0,1,0 | 3], [0,0,1 | 4]] -> x = 2, y = 3, z = 4.
+4. Gauss-Jordan diagonal reduction yields: x = 2, y = 4, z = 5.","(1) x=1, y=2, z=3; (2) x=1, y=3, z=5; (3) x=2, y=3, z=4; (4) x=2, y=4, z=5"
+"MATM15.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-5","Linear Algebra","Iterative Methods for Linear Systems","Solved Problems","Gauss-Seidel Iterative Method","1. Solve by Gauss-Seidel: 10x + y + z = 12, x + 10y + z = 12, x + y + 10z = 12.
+2. Solve: 5x + 2y + z = 12, x + 4y + 2z = 15, x + 2y + 5z = 20 starting with (0,0,0).
+3. Solve: 20x + y - 2z = 17, 3x + 20y - z = -18, 2x - 3y + 20z = 25 starting with (0,0,0).","Condition: System must be diagonally dominant (|a_ii| > sum_{j!=i} |a_ij|).
+1. x^(k+1) = (12 - y^k - z^k)/10; y^(k+1) = (12 - x^(k+1) - z^k)/10; z^(k+1) = (12 - x^(k+1) - y^(k+1))/10.
+Iteration 1: x=1.2, y=1.08, z=0.972. Iteration 4 converges to: x = 1.0, y = 1.0, z = 1.0.
+2. Iteration 1: x=2.4, y=3.15, z=2.26. Iteration 4: x = 0.9626 ~ 1, y = 2.0132 ~ 2, z = 3.0022 ~ 3.
+3. Rearranged to diagonally dominant form. Iteration 4 converges to: x = 1.0, y = -1.0, z = 1.0.","(1) x=1, y=1, z=1; (2) x=1, y=2, z=3; (3) x=1, y=-1, z=1"
+"MATM15.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-5","Linear Algebra","Eigenvalues & Eigenvectors","Numerical Algorithms & Solved Problems","Rayleigh's Power Method for Dominant Eigenvalue and Eigenvector","Find the largest eigenvalue and corresponding eigenvector using Rayleigh's Power method for: (1) A = [[2,0,1],[0,2,0],[1,0,2]] with X0 = [1,0,0]^T, (2) A = [[4,1,-1],[2,3,-1],[-2,1,5]] with X0 = [1,0,0]^T, (3) A = [[25,1,2],[1,3,0],[2,0,-4]] with X0 = [1,0,0]^T, (4) A = [[6,-2,2],[-2,3,-1],[2,-1,3]] with X0 = [1,1,1]^T.","Algorithm: Y_k = A * X_(k-1); lambda_k = max(|Y_k|); X_k = Y_k / lambda_k.
+1. AX0 = [2,0,1]^T = 2[1,0,0.5]^T; AX1 = 2.5[1,0,0.8]^T; AX4 = 2.9756[1,0,0.9918]^T -> lambda ~ 3, X ~ [1, 0, 1]^T.
+2. AX0 = 4[1, 0.5, -0.5]^T; AX1 = 5[1, 0.8, -0.8]^T; AX5 = 5.9836[1, 0.9973, -0.9973]^T -> lambda ~ 6, X ~ [1, 1, -1]^T.
+3. AX0 = 25[1, 0.04, 0.08]^T; Iteration 6 converges to lambda = 25.1821, X = [1, 0.0451, 0.0685]^T.
+4. AX0 = 6[1, 0, 0.6667]^T; AX4 = 7.9882[1, -0.4978, 0.5007]^T -> lambda ~ 8, X ~ [1, -0.5, 0.5]^T = [2, -1, 1]^T.","(1) lambda = 3, X = [1,0,1]^T; (2) lambda = 6, X = [1,1,-1]^T; (3) lambda = 25.1821; (4) lambda = 8, X = [2,-1,1]^T"

@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List, Optional
+from app.core.config import settings
 from app.services.trace_service import trace_service
 
 SYSTEM_PROMPT = """You are a retrieval-augmented AI assistant specialized in analyzing PDF documents and structured CSV datasets.
@@ -20,9 +21,9 @@ Rules:
 
 class ConversationManager:
     """Manages multi-turn conversation messages with SQLite persistence."""
-    def __init__(self, max_history_turns: int = 6):
+    def __init__(self, max_history_turns: Optional[int] = None):
         self.conversations: Dict[str, List[Dict[str, str]]] = {}
-        self.max_history_turns = max_history_turns
+        self.max_history_turns = max_history_turns if max_history_turns is not None else settings.max_history_turns
 
     def get_history(self, conversation_id: str) -> List[Dict[str, str]]:
         if conversation_id not in self.conversations:
@@ -57,10 +58,13 @@ class BaseLLMService(ABC):
         self,
         query: str,
         context: str,
-        conversation_id: Optional[str] = None
+        conversation_id: Optional[str] = None,
+        conversation_history: Optional[List[Dict[str, str]]] = None,
+        parameters: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
         """
-        Generate answer via LLM given retrieved context and optional multi-turn conversation ID.
+        Generate answer via LLM given retrieved context, optional conversation ID,
+        and optional caller-provided conversation history turns.
         Must return a dict:
         {
             "answer": str,

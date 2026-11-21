@@ -1,0 +1,40 @@
+"module","topic","instruction","input","output"
+"Module 5","E-Waste Definition, Sources, and Composition","Define e-waste, its primary sources, and chemical composition.","","E-waste (electronic waste) comprises discarded, obsolete, or broken electrical and electronic equipment.
+Sources: Consumer electronics (phones, TVs, laptops), office equipment (printers, PCs), medical devices, electronics toys.
+Composition: Valuable metals (Cu, Au, Ag, Al), structural plastics and polymers, glass, printed circuit boards (PCBs), batteries, and toxic heavy metals."
+"Module 5","Toxic Materials in E-Waste and Health Hazards","List toxic materials in e-waste and their specific health impacts.","","1. Lead (solder, CRT glass): Neurological damage, cognitive impairment, kidney dysfunction.
+2. Mercury (switches, backlights): Brain damage, tremors, nervous system toxicity.
+3. Cadmium (Ni-Cd batteries, chip resistors): Kidney disease, bone fragility (Itai-Itai), carcinogen.
+4. Brominated Flame Retardants (BFRs in plastics): Endocrine disruption, hormonal disorders.
+5. Polyvinyl Chloride (PVC): Releases carcinogenic dioxins and furans when incinerated."
+"Module 5","Need and Objectives of E-Waste Management","Why is e-waste management critically required?","","1. Environmental Protection: Prevents leaching of heavy metals into soil and aquifers.
+2. Resource Conservation: Recovers scarce precious metals (Au, Ag, Pd, Cu), reducing mining demand.
+3. Carbon Reduction: Recycling metals uses significantly less energy than extracting virgin ores.
+4. Public Health: Eliminates toxic informal burning and informal acid bathing."
+"Module 5","Steps in E-Waste Recycling","Explain the typical operational steps in an e-waste recycling plant.","","1. Collection & Transport: Gathering e-waste safely from designated drop-off channels.
+2. Manual Dismantling: Segregating hazardous units (batteries, toner cartridges, LCDs).
+3. Shredding: Mechanical fragmentation into small fractions.
+4. Separation: Magnetic sorting (ferrous metals), eddy current separation (non-ferrous metals like Al, Cu), and density/air classification (plastics).
+5. Refining & Recovery: Chemical or metallurgical recovery of pure metals."
+"Module 5","Hydrometallurgical Extraction of E-Waste","Explain the principle and steps of hydrometallurgical recycling.","","Hydrometallurgy extracts metals using aqueous chemical solutions.
+Steps:
+1. Pretreatment: Mechanical pulverization to increase surface area.
+2. Leaching: Acidic (H2SO4, HNO3, aqua regia) dissolution of metals into aqueous leachate.
+3. Separation & Purification: Solvent extraction, selective precipitation, or ion exchange.
+4. Recovery: Electrowinning or reduction to precipitate pure elemental metals.
+Advantage: Lower energy consumption and fewer air emissions than smelting."
+"Module 5","Pyrometallurgical Methods of E-Waste Recycling","Describe pyrometallurgical e-waste recycling and its trade-offs.","","Pyrometallurgy uses thermal smelting at high temperatures in blast or arc furnaces to melt and separate metals from slag.
+Steps: Incineration of organic fractions -> Smelting into base metal matte -> Refining.
+Trade-offs: High metal throughput, but consumes substantial energy and generates hazardous airborne emissions (dioxins, furans) and toxic fly ash."
+"Module 5","Direct Recycling of E-Waste","What is direct recycling and what are its advantages?","","Direct recycling recovers and reuses components or disassembled materials (e.g., intact plastics, chips, undamaged circuit modules) without intermediate chemical breakdown or melting.
+Advantages: Minimal energy input, lowest carbon footprint, preserved material properties, and reduced environmental pollution."
+"Module 5","Extraction of Gold from E-Waste","Detail the chemical reactions and experimental steps to extract gold from PCB e-waste.","","1. Segregation: Collect and shred gold-plated PCB edge connectors.
+2. Leaching with Aqua Regia (3:1 HCl:HNO3):
+   Au + HNO3 + 4HCl -> HAuCl4 + NO + 2H2O
+3. Precipitation with Sodium Metabisulfite (Na2S2O5):
+   2H[AuCl4] + 3Na2S2O5 + 3H2O -> 2Au(s) + 3SO2 + 3Na2SO4 + 8HCl
+4. Purification: Filter precipitated brown gold powder, wash, and melt into high-purity gold bullion."
+"Module 5","Role of Stakeholders in E-Waste Management","Explain the responsibilities of Producers, Consumers, Recyclers, and Statutory Bodies in e-waste management.","","1. Producers: Extended Producer Responsibility (EPR) — financing take-back mechanisms, designing non-toxic recyclable electronics (eco-design).
+2. Consumers: Segregating e-waste from household trash and depositing with authorized recyclers.
+3. Recyclers: Operating environmentally sound, licensed dismantling and metal recovery facilities.
+4. Statutory Bodies / Governments: Enforcing e-waste guidelines, setting up collection targets, and preventing illegal informal dumping."

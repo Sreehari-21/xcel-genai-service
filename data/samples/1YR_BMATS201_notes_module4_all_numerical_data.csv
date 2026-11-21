@@ -1,0 +1,113 @@
+--- ROOT FINDING ITERATIONS (NEWTON-RAPHSON & REGULA-FALSI) ---
+Method,Equation f(x)=0,Initial Interval / Guess,Iterative Approximations,Final Root
+Newton-Raphson,x^3 + x^2 + 3x + 4 = 0,x0 = -1,"x1 = -1.25, x2 = -1.223, x3 = -1.2225",-1.2225
+Newton-Raphson,x^3 - 2x - 5 = 0,"[2, 3]","x0 = 2, x1 = 2.1, ...",2.094
+Newton-Raphson,x sin(x) + cos(x) = 0,x0 = pi (~3.1416),"x1 = 2.8233, x2 = 2.7986, x3 = 2.7984",2.7984
+Newton-Raphson,x e^x - 2 = 0,x0 = 1,"x1 = 0.8679, x2 = 0.8528, x3 = 0.8526",0.8526
+Newton-Raphson,x log10(x) = 1.2,x0 = 2.5,"x1 = 2.7465, x2 = 2.7406, x3 = 2.74064",2.7406
+Newton-Raphson,x tan(x) + 1 = 0,x0 = 2.5,"x1 = 2.7755, x2 = 2.7983, x3 = 2.7983",2.7983
+Newton-Raphson,3x = cos(x) + 1,x0 = 0.5,"x1 = 0.6085, x2 = 0.6071, x3 = 0.6071",0.6071
+Regula-Falsi,x^3 - 2x - 5 = 0,"a=2, b=2.1","x1 = 2.0942, x2 = 2.0945",2.094
+Regula-Falsi,tan(x) + tanh(x) = 0,"a=2, b=3","x1 = 2.59, x2 = 2.4518, x3 = 2.3994",2.3994
+Regula-Falsi,2x + log10(x) = 7,"a=3.5, b=4","x1 = 3.7889, x2 = 3.79",3.79
+Regula-Falsi,x^2 - ln(x) = 12,"a=3.6, b=3.7","x1 = 3.6457, x2 = 3.6460",3.6460
+
+--- NEWTON FORWARD DIFFERENCE TABLE 1 ---
+x,y,dy,d2y,d3y,d4y
+0.1,0.1003,0.0508,0.0008,0.0002,0.0002
+0.15,0.1511,0.0516,0.001,0.0004,
+0.2,0.2027,0.0526,0.0014,,
+0.25,0.2553,0.054,,,
+0.3,0.3033,,,,
+
+--- NEWTON FORWARD DIFFERENCE TABLE 2 ---
+x,y,dy,d2y,d3y,d4y
+0,-5,-5,6,6,0
+1,-10,1,12,6,
+2,-9,13,18,,
+3,4,31,,,
+4,35,,,,
+
+--- CIRCLE AREA INTERPOLATION ---
+Diameter (x),Area (y),del_y,del2_y,del3_y,del4_y
+80,5026,648,40,-2,4
+85,5674,688,38,2,
+90,6362,726,40,,
+95,7088,766,,,
+100,7854,,,,
+
+--- STUDENT MARKS FREQUENCY TABLE ---
+Marks Range,Upper Limit (x),No of Students (Frequency),Cumulative Students (y),dy,d2y,d3y,d4y
+30-40,40,31,31,42,9,-25,37
+40-50,50,42,73,51,-16,12,
+50-60,60,51,124,35,-4,,
+60-70,70,35,159,31,,,
+70-80,80,31,190,,,,
+
+--- SLUM INCOME DISTRIBUTION ---
+Income Per Day (Rs),Upper Limit (x),No of Persons,Cumulative Persons (y),dy,d2y,d3y,d4y
+Under 10,10,20,20,45,70,25,-215
+10-20,20,45,65,115,95,-190,
+20-30,30,115,180,210,-95,,
+30-40,40,210,390,115,,,
+40-50,50,115,505,,,,
+
+--- POPULATION CENSUS (1951-1991) ---
+Year (x),Population (y in lakhs/thousands),dy,d2y,d3y,d4y
+1951,19.96,19.69,-0.53,-0.23,-0.01
+1961,39.65,19.16,-0.76,-0.24,
+1971,58.81,18.4,-1.0,,
+1981,77.21,17.4,,,
+1991,94.61,,,,
+
+--- TRIGONOMETRIC INTERPOLATION ---
+Angle (degrees),Value y,del_y,del2_y,del3_y
+45,0.7071,0.0589,-0.0057,-0.0007
+50,0.766,0.0532,-0.0064,
+55,0.8192,0.0468,,
+60,0.866,,,
+
+--- NEWTON DIVIDED DIFFERENCE TABLE 1 ---
+x,f(x),1st Divided Diff,2nd Divided Diff,3rd Divided Diff
+5,150,121,24,1
+7,392,265,32,1
+11,1452,457,42,
+13,2366,709,,
+17,5202,,,
+
+--- NEWTON DIVIDED DIFFERENCE TABLE 2 ---
+x,f(x),1st Divided Diff,2nd Divided Diff,3rd Divided Diff
+4,48,52,15,1
+5,100,97,21,1
+7,294,202,27,1
+10,900,310,33,
+11,1210,409,,
+13,2028,,,
+
+--- NEWTON DIVIDED DIFFERENCE TABLE 3 ---
+x,f(x),1st Divided Diff,2nd Divided Diff,3rd Divided Diff
+2,10,43,19,2
+4,96,100,27,2
+5,196,154,35,2
+6,350,259,45,
+8,868,439,,
+10,1746,,,
+
+--- LAGRANGE INTERPOLATION SUMMARY ---
+Problem No,x_values,y_values,Target x,Interpolated / Estimated y,Interpolating Polynomial
+Lagrange Ex 1,"0, 1, 3, 4","-12, 0, 6, 12",x = 2,4,y = x^3 - 7x^2 + 18x - 12
+Lagrange Ex 2,"5, 6, 9, 11","12, 13, 14, 16",x = 10,14.67 (44/3),-
+Lagrange Ex 3,"0, 2, 3, 6","-4, 2, 14, 158",x = 4,40,-
+Lagrange Ex 4,"-1, 1, 2, 3","0, -2, 9, 8",x = 2.2,9.728,y = -1.5x^3 + 5x^2 + 1.5x - 4
+Lagrange Ex 5,"1, 3, 4, 6","-3, 9, 30, 132",x = 5,69,-
+Lagrange Ex 6,"2.8, 4.1, 4.9, 6.2","9.8, 13.4, 15.5, 19.6",x = 8,28.7336,-
+
+--- NUMERICAL INTEGRATION SUMMARY ---
+Method,Integral,"Interval [a, b]",n (subintervals),h (step),x points,y points,Calculated Value
+Trapezoidal Rule,"int(1/x dx, 2..7)","[2, 7]",5,1.0,"2, 3, 4, 5, 6, 7","0.5, 0.3333, 0.25, 0.2, 0.1667, 0.1428",1.2707
+Trapezoidal Rule,"int(1/(16+x^2) dx, 0..2)","[0, 2]",6,1/3,"0, 1/3, 2/3, 1, 4/3, 5/3, 2","0.0625, 0.0620, 0.0608, 0.0588, 0.0562, 0.0532, 0.05",0.1166
+Trapezoidal Rule,Table Data,"[1.4, 2.2]",4,0.2,"1.4, 1.6, 1.8, 2.0, 2.2","4.0552, 4.9530, 6.0436, 7.3891, 9.0250",4.9852
+Simpson's 1/3 Rule,"int(1/(1+x^2) dx, 0..1)","[0, 1]",6,1/6,"0, 1/6, 2/6, 3/6, 4/6, 5/6, 1","1, 0.9730, 0.9, 0.8, 0.6923, 0.5902, 0.5",0.7854 (pi approx = 3.1416)
+Simpson's 1/3 Rule,"int(cos(x) dx, 0..pi/2)","[0, pi/2]",10,pi/20 (9 deg),0 to 90 deg step 9 deg,"1, 0.9877, 0.9510, 0.8910, 0.8090, 0.7071, 0.5878, 0.4540, 0.3090, 0.1564, 0",1.0000 (approx 0.0984*... = 1.000)
+Simpson's 1/3 Rule,"int(1/(4x+5) dx, 0..5)","[0, 5]",10,0.5,"0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5","0.2, 0.1428, 0.1111, 0.0909, 0.0769, 0.0666, 0.0588, 0.0526, 0.0476, 0.0434, 0.04",0.4023 (log 5 approx = 1.6092)
+

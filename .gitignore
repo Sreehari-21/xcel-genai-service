@@ -2,18 +2,42 @@
 .venv/
 venv/
 ENV/
+env/
 
 # Secrets & Environment variables
 .env
+.env.*
+!.env.example
 *.env.local
 
-# Python cache
+# Python cache & build artifacts
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
 
-# Storage data (ignore contents, retain directories)
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs & Diagnostics
+*.log
+logs/
+
+# Storage & Runtime data (ignore runtime contents, retain directory markers)
 data/uploads/*
 !data/uploads/.gitkeep
 data/chroma/*
@@ -21,11 +45,9 @@ data/chroma/*
 data/processed/*
 !data/processed/.gitkeep
 
-# Node / Frontend
+# Node / Frontend (Archived)
 frontend/node_modules/
 frontend/dist/
+archive/frontend/node_modules/
+archive/frontend/dist/
 *.local
-
-# OS
-.DS_Store
-Thumbs.db

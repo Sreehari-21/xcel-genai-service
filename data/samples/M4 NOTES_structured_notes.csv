@@ -1,0 +1,318 @@
+﻿document_name,module,topic,subtopic,content,page_number,content_type
+M4 NOTES.pdf,,,,Digital Design &Computer Organization(BCS302),1,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,1,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 1",1,paragraph
+M4 NOTES.pdf,Module 4: ,,,MODULE 4,1,heading
+M4 NOTES.pdf,Module 4: ,INPUT/OUTPUT ORGANIZATION,,INPUT/OUTPUT ORGANIZATION,1,heading
+M4 NOTES.pdf,Module 4: ,INPUT/OUTPUT ORGANIZATION,,"There are a number of input/output (I/O) devices, that can be connected to a computer. The input may be from a keyboard, a sensor, switch, mouse etc. Similarly output may be a speaker, monitor, printer, a digital display etc. These variety of I/O devices exchange information in varied format, having different word length, transfer speed is different, but are connected to the same system and exchange information with the same computer. Computer must be capable of handling these wide variety of devices.",1,paragraph
+M4 NOTES.pdf,Module 4: ,ACCESSING I/O-DEVICES,,ACCESSING I/O-DEVICES,1,heading
+M4 NOTES.pdf,Module 4: ,ACCESSING I/O-DEVICES,,A single bus-structure can be used for connecting I/O-devices to a computer. The simple arrangement of connecting set of I/O devices to memory and processor by means of system bus is as shown in the figure. Such an arrangement is called as Single Bus Organization. Fig: A Single Bus structure,1,paragraph
+M4 NOTES.pdf,Module 4: ,ACCESSING I/O-DEVICES,,Digital Design &Computer Organization(BCS302),2,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,2,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 2",2,paragraph
+M4 NOTES.pdf,Module -4,,,• The single bus organization consists of,2,list
+M4 NOTES.pdf,Module -4,,,"o Memory
+o Processor
+o System bus
+o I/O device",2,code
+M4 NOTES.pdf,Module -4,,,• The system bus consists of 3 types of buses:,2,list
+M4 NOTES.pdf,Module -4,,,"o Address bus (Unidirectional)
+o Data bus (Bidirectional)
+o Control bus (Bidirectional)",2,code
+M4 NOTES.pdf,Module -4,,,• The system bus enables all the devices connected to it to involve in the data transfer operation.,2,list
+M4 NOTES.pdf,Module -4,,,• The system bus establishes data communication between I/O device and processor.,2,list
+M4 NOTES.pdf,Module -4,,,• Each I/O device is assigned a unique set of address.,2,list
+M4 NOTES.pdf,Module -4,,,"• When processor places an address on address-lines, the intended- device responds to the command.",2,list
+M4 NOTES.pdf,Module -4,,,• The processor requests either a read or write-operation.,2,list
+M4 NOTES.pdf,Module -4,,,• The requested data are transferred over the data-lines Steps for input operation:,2,list
+M4 NOTES.pdf,Module -4,,,• The address bus of system bus holds the address of the input device.,2,list
+M4 NOTES.pdf,Module -4,,,• The control unit of CPU generates IORD Control signal.,2,list
+M4 NOTES.pdf,Module -4,,,• When this control signal is activated the processor reads the data from the input device (DATAIN) into the CPU register. Steps for output operation:,2,list
+M4 NOTES.pdf,Module -4,,,• The address bus of system bus holds the address of the output device.,2,list
+M4 NOTES.pdf,Module -4,,,• The control unit of CPU generates IOWR control signal.,2,list
+M4 NOTES.pdf,Module -4,,,• When this control signal is enabled CPU transfers the data from processor register to output device(DATAOUT),2,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),3,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,3,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 3 There are 2 schemes available to connect I/O devices to CPU",3,paragraph
+M4 NOTES.pdf,Module -4,,,1. Memory mapped I/O:,3,list
+M4 NOTES.pdf,Module -4,,,"• In this technique, both memory and I/O devices use the  common bus to transfer the data to CPU .",3,list
+M4 NOTES.pdf,Module -4,,,•  same address space is used for both memory and I/O interface. They have only one set of read and write signals.,3,list
+M4 NOTES.pdf,Module -4,,,• All memory related instructions are used for data transfer between I/O and processor.,3,list
+M4 NOTES.pdf,Module -4,,,"• In case of memory mapped I/O input operation can be implemented as, MOVE DATAIN , R0 Source         destination This instruction sends the contents of location DATAIN to register R0.",3,list
+M4 NOTES.pdf,Module -4,,,"• Similarly output can be implemented as,  MOVE R DATAOUT",3,list
+M4 NOTES.pdf,Module -4,,,• The data is written from R0 to DATAOUT location (address of output buffer.,3,list
+M4 NOTES.pdf,Module -4,,,"2)  I/O Mapped I/O: ➢ In this technique, a separate bus  is used for I/O devices and memory to transfer the data to CPU. Address space for memory and I/O devices are different. ➢ Hence two sets of instruction are used for data transfer. ➢ One set for memory operations and another set for I/O operations. Whole address space is available for the program. ➢ Eg – IN AL, DX Source Destination",3,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),4,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,4,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 4 I/O INTERFACE The hardware arrangement of connecting i/p device to the system bus is as shown in the fig. Fig: I/O interface for an input device This hardware arrangement is called as I/O interface. The I/O interface consists of 3 functional devices namely:",4,paragraph
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),5,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,5,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 5",5,paragraph
+M4 NOTES.pdf,Module -4,,,1) Address Decoder:,5,list
+M4 NOTES.pdf,Module -4,,,"o Its function is to decode the address, in-order to recognize the input device",5,code
+M4 NOTES.pdf,Module -4,,,whose address is available on the unidirectional address bus.,5,paragraph
+M4 NOTES.pdf,Module -4,,,"o The recognition of input device is done first, and then the control and data",5,code
+M4 NOTES.pdf,Module -4,,,registers becomes  active.,5,paragraph
+M4 NOTES.pdf,Module -4,,,o The unidirectional address bus of system bus is connected to input of the,5,code
+M4 NOTES.pdf,Module -4,,,address decoder as shown in figure,5,paragraph
+M4 NOTES.pdf,Module -4,,,2) Control Circuit:,5,list
+M4 NOTES.pdf,Module -4,,,o The control bus of system bus is connected to control circuit as shown in the,5,code
+M4 NOTES.pdf,Module -4,,,fig.,5,paragraph
+M4 NOTES.pdf,Module -4,,,"o The processor sends commands to the I/O system through the control bus.
+o It controls the read write operations with respect to I/O device.",5,code
+M4 NOTES.pdf,Module -4,,,3) Status & Data register:,5,paragraph
+M4 NOTES.pdf,Module -4,,,o It specifies type of operation (either read or write operation) to be performed,5,code
+M4 NOTES.pdf,Module -4,,,on I/O device. It specifies the position of operation. 4) Data Register:,5,paragraph
+M4 NOTES.pdf,Module -4,,,o The data bus carries the data from the I/O devices to or from the processor.,5,code
+M4 NOTES.pdf,Module -4,,,The data bus is connected to the data/ status register.,5,paragraph
+M4 NOTES.pdf,Module -4,,,"o The data register stores the data, read from input device or the data, to be",5,code
+M4 NOTES.pdf,Module -4,,,"written into output device. There are 2 types: DATAIN - Input-buffer associated with keyboard. DATAOUT -Output data buffer of a display/printer. Data buffering is an essential task of an I/O interface. Data transfer rates of processor and memory are high, when compared with the I/O devices, hence the data are buffered at the I/O interface circuit and then forwarded to output device, or forwarded to processor in case of input devices.",5,paragraph
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),6,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,6,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 6 DATAOUT Buffer DATAIN Buffer Input Device Processor Processor Output Device Input & Output registers – Various registers in keyboard and display devices - DATAIN register: is a part of input device. It is used to store the ASCII characters read from keyboard. DATAOUT register: is a part of output device. It is used to store the ASCII characters to be displayed on the output device. STATUS register stores the status of working of I/O devices –",6,paragraph
+M4 NOTES.pdf,Module -4,,,"• SIN flag – This flag is set to 1, when DATAIN buffer contains the data from keyboard. The flag is set to 0, after the data is passed from DATAIN buffer to the processor.",6,list
+M4 NOTES.pdf,Module -4,,,"• SOUT flag – This flag is set to 1, when DATAOUT buffer is empty and the data can be added to it by processor. The flag is set to 0, when DATAOUT buffer has the data to be displayed.",6,list
+M4 NOTES.pdf,Module -4,,,"• KIRQ (Keyboard Interrupt Request) – By setting this flag to 1, keyboard requests the processor to obtain its service and an interrupt is sent to the processor. It is used along with the SIN flag.",6,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),7,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,7,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 7",7,paragraph
+M4 NOTES.pdf,Module -4,,,"• DIRQ(Display Interrupt Request) – The output device request the processor to obtain its service for output operation, by activating this flag to 1. Control registers KEN (keyboard Enable) – Enables the keyboard for input operations. DEN (Display Enable) – Enables the output device for input operations. Program Controlled I/O ➢ In this technique CPU is responsible for executing data from the memory for output and storing data in memory for executing of Programmed I/O ➢ Drawback of the Programmed I/O: was that the CPU has to monitor the units all the times when the program is executing. Thus, the CPU stays in a program loop until the I/O unit indicates that it is ready for data transfer. ➢ This is a time-consuming process and the CPU time is wasted a lot in keeping an eye to the executing of program.",7,list
+M4 NOTES.pdf,Module -4,,,"• It is the process of controlling the input and output operations by executing 2 sets of instruction, one set for input operation and the next set for output operation.",7,list
+M4 NOTES.pdf,Module -4,,,"• The program checks the status of I/O register and reads or displays data. Here the I/O operation is controlled by program. WAITK TestBit #0, STATUS (Checks SIN flag) Branch = 0 WAITK Move DATAIN, R0 (Read character) [ *Code to read a character from DATAIN to R0] This code checks the SIN flag, and if it is set to 0 (ie. If no character in DATAIN Buffer), then move back to WAITK label. This loop continues until SIN flag is set to 1. When SIN is 1, data is moved from DATAIN to R0 register. Thus the program, continuously checks for input operation. Similarly code for Output operation, WAITD TestBit #0, STATUS (Checks SOUT flag) Branch = 0 WAITD Move R0, DATAOUT (Send character for display) The code checks the SOUT flag, and if it is set to 1 (ie. If no character in DATAOUT Buffer), then move back to WAITK label. This loop continues until SOUT flag is set to 0. When SOUT is 0, data is moved from R0 register to DATAOUT (ie. Sent by processor).",7,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),8,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,8,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 8",8,paragraph
+M4 NOTES.pdf,Module -4,Interrupt,,Interrupt,8,heading
+M4 NOTES.pdf,Module -4,Interrupt,,• It is an event which suspends the execution of one program and begins the execution of another program.,8,list
+M4 NOTES.pdf,Module -4,Interrupt,,"• In program controlled I/O, a program should continuously check whether the I/O device is free. By this continuous checking the processor execution time is wasted. It can be avoided by I/O device sending an ‘interrupt’ to the processor, when I/O device is free.",8,list
+M4 NOTES.pdf,Module -4,Interrupt,,"• The interrupt invokes a subroutine called Interrupt Service Routine (ISR), which resolves the cause of interrupt.",8,list
+M4 NOTES.pdf,Module -4,Interrupt,,• The occurrence of interrupt causes the processor to transfer the execution control from user program to ISR. Program1                                 ISR,8,list
+M4 NOTES.pdf,Module -4,Interrupt,,Digital Design &Computer Organization(BCS302),9,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,9,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 9 The following steps takes place when the interrupt related instruction is executed:",9,paragraph
+M4 NOTES.pdf,Module -4,,,• It suspends the execution of current instruction i.,9,list
+M4 NOTES.pdf,Module -4,,,• Transfer the execution control to sub program from main program.,9,list
+M4 NOTES.pdf,Module -4,,,• Increments the content of PC by 4 memory location.,9,list
+M4 NOTES.pdf,Module -4,,,• It decrements SP by 4 memory locations.,9,list
+M4 NOTES.pdf,Module -4,,,• Pushes the contents of PC into the stack segment memory whose address is stored in SP.,9,list
+M4 NOTES.pdf,Module -4,,,• It loads PC with the address of the first instruction of the sub program. The following steps takes place when ‘return’ instruction is executed in ISR -,9,list
+M4 NOTES.pdf,Module -4,,,• It transfers the execution control from ISR to user program.,9,list
+M4 NOTES.pdf,Module -4,,,• It retrieves the content of stack memory location whose address is stored in SP into the PC.,9,list
+M4 NOTES.pdf,Module -4,,,"• After retrieving the return address from stack memory location into the PC it increments the Content of SP by 4 memory location. Interrupt Latency / interrupt response time is the delay between the time taken for receiving an interrupt request and start of the execution of the ISR. Generally, the long interrupt latency is unacceptable. INTERRUPT HARDWARE",9,list
+M4 NOTES.pdf,Module -4,,,• The external device (I/O device) sends interrupt request to the processor by activating a bus line and called as interrupt request line.,9,list
+M4 NOTES.pdf,Module -4,,,• All I/O device uses the same single interrupt-request line.,9,list
+M4 NOTES.pdf,Module -4,,,• One end of this interrupt request line is connected to input power supply by means of a register.,9,list
+M4 NOTES.pdf,Module -4,,,• The another end of interrupt request line is connected to INTR (Interrupt request) signal of processor as shown in the fig.,9,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),10,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,10,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 10",10,paragraph
+M4 NOTES.pdf,Module -4,,,"• The I/O device is connected to interrupt request line by means of switch, which is grounded as shown in the fig.",10,list
+M4 NOTES.pdf,Module -4,,,• When all the switches are open the voltage drop on interrupt request line is equal to the VDD and INTR value at process is 0. • This state is called as in-active state of the interrupt request line.,10,list
+M4 NOTES.pdf,Module -4,,,• The I/O device interrupts the processor by closing its switch.,10,list
+M4 NOTES.pdf,Module -4,,,"• When switch is closed the voltage drop on the interrupt request line is found to be zero, as the switch is grounded, hence INTR=0 and INTR=1.",10,list
+M4 NOTES.pdf,Module -4,,,"• The signal on the interrupt request line is logical OR of requests from the several I/O devices. Therefore, INTR=INTR1 + INTR2 + + INTRn ENABLING AND DISABLING THE INTERRUPTS The arrival of interrupt request from external devices or from within a process, causes the suspension of on-going execution and start the execution of another program.",10,list
+M4 NOTES.pdf,Module -4,,,• Interrupt arrives at any time and it alters the sequence of execution. Hence the interrupt to be executed must be selected carefully.,10,list
+M4 NOTES.pdf,Module -4,,,• All computers can enable and disable interruptions as desired.,10,list
+M4 NOTES.pdf,Module -4,,,"• When an interrupt is under execution, other interrupts should not be invoked. This is performed in a system in different ways.",10,list
+M4 NOTES.pdf,Module -4,,,• The problem of infinite loop occurs due to successive interruptions of active INTR signals.,10,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),11,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,11,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 11",11,paragraph
+M4 NOTES.pdf,Module -4,,,• There are 3 mechanisms to solve problem of infinite loop:,11,list
+M4 NOTES.pdf,Module -4,,,1) Processor should ignore the interrupts until execution of first instruction of the ISR.,11,list
+M4 NOTES.pdf,Module -4,,,2) Processor should automatically disable interrupts before starting the execution of the ISR.,11,list
+M4 NOTES.pdf,Module -4,,,3) Processor has a special INTR line for which the interrupt-handling circuit. Interrupt-circuit responds only to leading edge of signal. Such line is called edge- triggered.,11,list
+M4 NOTES.pdf,Module -4,,,• Sequence of events involved in handling an interrupt-request:,11,list
+M4 NOTES.pdf,Module -4,,,1) The device raises an interrupt-request.,11,list
+M4 NOTES.pdf,Module -4,,,2) The processor interrupts the program currently being executed.,11,list
+M4 NOTES.pdf,Module -4,,,3) Interrupts are disabled by changing the control bits in the processor status register (PS).,11,list
+M4 NOTES.pdf,Module -4,,,"4) The device is informed that its request has been recognized. And in response, the device deactivates the interrupt-request signal.",11,list
+M4 NOTES.pdf,Module -4,,,5) The action requested by the interrupt is performed by the interrupt-service routine.,11,list
+M4 NOTES.pdf,Module -4,,,"6) Interrupts are enabled and execution of the interrupted program is resumed. HANDLING MULTIPLE DEVICES While handling multiple devices, the issues concerned are:",11,list
+M4 NOTES.pdf,Module -4,,,• How can the processor recognize the device requesting an interrupt?,11,list
+M4 NOTES.pdf,Module -4,,,• How can the processor obtain the starting address of the appropriate ISR?,11,list
+M4 NOTES.pdf,Module -4,,,• Should a device be allowed to interrupt the processor while another interrupt is being serviced?,11,list
+M4 NOTES.pdf,Module -4,,,• How should 2 or more simultaneous interrupt-requests be handled? VECTORED INTERRUPT,11,list
+M4 NOTES.pdf,Module -4,,,• A device requesting an interrupt identifies itself by sending a special-code to processor over bus.,11,list
+M4 NOTES.pdf,Module -4,,,"• Then, the processor starts executing the ISR.",11,list
+M4 NOTES.pdf,Module -4,,,• The special-code indicates starting-address of ISR.,11,list
+M4 NOTES.pdf,Module -4,,,• The special-code length ranges from 4 to 8 bits.,11,list
+M4 NOTES.pdf,Module -4,,,• The location pointed to by the interrupting-device is used to store the staring address to ISR.,11,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),12,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,12,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 12",12,paragraph
+M4 NOTES.pdf,Module -4,,,• The staring address to ISR is called the interrupt vector.,12,list
+M4 NOTES.pdf,Module -4,,,• Processor → loads interrupt-vector into PC & → executes appropriate ISR.,12,list
+M4 NOTES.pdf,Module -4,,,"• When processor is ready to receive interrupt-vector code, it activates INTA line.",12,list
+M4 NOTES.pdf,Module -4,,,"• Then, I/O-device responds by sending its interrupt-vector code & turning off the INTR signal.",12,list
+M4 NOTES.pdf,Module -4,,,• The interrupt vector also includes a new value for the Processor Status Register INTERRUPT NESTING,12,list
+M4 NOTES.pdf,Module -4,,,• A multiple-priority scheme is implemented by using separate INTR & INTA lines for each device,12,list
+M4 NOTES.pdf,Module -4,,,• Each INTR line is assigned a different priority-level as shown in Figure.,12,list
+M4 NOTES.pdf,Module -4,,,• Each device has a separate interrupt-request and interrupt-acknowledge line.,12,list
+M4 NOTES.pdf,Module -4,,,• Each interrupt-request line is assigned a different priority level.,12,list
+M4 NOTES.pdf,Module -4,,,• Interrupt requests received over these lines are sent to a priority arbitration circuit in the processor.,12,list
+M4 NOTES.pdf,Module -4,,,"• If the interrupt request has a higher priority level than the priority of the processor, then the request is accepted.",12,list
+M4 NOTES.pdf,Module -4,,,• Priority-level of processor is the priority of program that is currently being executed.,12,list
+M4 NOTES.pdf,Module -4,,,• Processor accepts interrupts only from devices that have higher-priority than its own. Priority Device Device Devic p Processor INTA I N T R 1 I N T R p INT p,12,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),13,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,13,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 13",13,paragraph
+M4 NOTES.pdf,Module -4,,,"• At the time of execution of ISR for some device, priority of processor is raised to that of the device.",13,list
+M4 NOTES.pdf,Module -4,,,"• Thus, interrupts from devices at the same level of priority or lower are disabled. Privileged Instruction",13,list
+M4 NOTES.pdf,Module -4,,,• Processor's priority is encoded in a few bits of PS word. (PS = Processor-Status).,13,list
+M4 NOTES.pdf,Module -4,,,• Encoded-bits can be changed by Privileged Instructions that write into PS.,13,list
+M4 NOTES.pdf,Module -4,,,• Privileged-instructions can be executed only while processor is running in Supervisor Mode.,13,list
+M4 NOTES.pdf,Module -4,,,• Processor is in supervisor-mode only when executing operating-system routines. Privileged Exception,13,list
+M4 NOTES.pdf,Module -4,,,• User program cannot → accidently or intentionally change the priority of the processor & → disrupt the system-operation.,13,list
+M4 NOTES.pdf,Module -4,,,• An attempt to execute a privileged-instruction while in user-mode leads to a Privileged Exception. SIMULTANEOUS REQUESTS DAISY CHAIN,13,list
+M4 NOTES.pdf,Module -4,,,• The daisy chain with multiple priority levels is as shown in the figure.,13,list
+M4 NOTES.pdf,Module -4,,,• The interrupt request line INTR is common to all devices as shown in the fig.,13,list
+M4 NOTES.pdf,Module -4,,,• The interrupt acknowledge line is connected in a daisy fashion as shown in the figure.,13,list
+M4 NOTES.pdf,Module -4,,,• This signal propagates serially from one device to another device.,13,list
+M4 NOTES.pdf,Module -4,,,"• The several devices raise an interrupt by activating INTR signal. In response to the signal, processor transfers its device by activating INTA signal.",13,list
+M4 NOTES.pdf,Module -4,,,"• This signal is received by device 1. The device-1 blocks the propagation of INTA signal to device-2, when it needs processor service.",13,list
+M4 NOTES.pdf,Module -4,,,• The device-1 transfers the INTA signal to next device when it does not require the processor service.,13,list
+M4 NOTES.pdf,Module -4,,,• In daisy chain arrangement device-1 has the highest priority. Advantage: It requires fewer wires than the individual connection,13,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),14,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,14,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 14 ARRANGEMENT OF PRIORITY GROUPS",14,paragraph
+M4 NOTES.pdf,Module -4,,,"• In this technique, devices are organizes in a group and each group is connected to the processor at a different priority level.",14,list
+M4 NOTES.pdf,Module -4,,,• With in a group devices are connected in a daisy chain fashion as shown in the figure.,14,list
+M4 NOTES.pdf,Module -4,Direct Memory Access (DMA),,Direct Memory Access (DMA),14,heading
+M4 NOTES.pdf,Module -4,Direct Memory Access (DMA),,• It is the process of transferring the block of data at high speed in between main memory and external device (I/O devices) without continuous intervention of CPU is called as DMA.,14,list
+M4 NOTES.pdf,Module -4,Direct Memory Access (DMA),,• The DMA operation is performed by one control circuit and is part of the I/O interface. • This control circuit is called DMA controller. Hence DMA transfer operation is performed by DMA controller.,14,list
+M4 NOTES.pdf,Module -4,Direct Memory Access (DMA),,• To initiate Directed data transfer between main memory and external devices DMA controller needs parameters from the CPU.,14,list
+M4 NOTES.pdf,Module -4,Direct Memory Access (DMA),,"• These 3 Parameters are: 1)Starting address of the memory block. 2)No of words to be transferred. 3)Type of operation (Read or Write). After receiving these 3 parameters from CPU, DMA controller establishes directed data transfer operation between main memory and external devices without the involvement of CPU.",14,list
+M4 NOTES.pdf,Module -4,Direct Memory Access (DMA),,Digital Design &Computer Organization(BCS302),15,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,15,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 15",15,paragraph
+M4 NOTES.pdf,Module -4,,,• Register of DMA Controller: It consists of 3 type of register: Starting address register: The format of starting address register is as shown in the fig. It is used to store the starting address of the memory block. . Word-Count register: The format of word count register is as shown in fig. It is used to store the no of words to be transferred from main memory to external devices and vice versa. Status and Controller register: The format of status and controller register is as shown in fig.,15,list
+M4 NOTES.pdf,Module -4,,,a) DONE bit:,15,list
+M4 NOTES.pdf,Module -4,,,• The DMA controller sets this bit to 1 when it completes the direct data transfer between main memory and external devices.,15,list
+M4 NOTES.pdf,Module -4,,,• This information is informed to CPU by means of DONE bit.,15,list
+M4 NOTES.pdf,Module -4,,,b) R/W (Read or Write):,15,list
+M4 NOTES.pdf,Module -4,,,• This bit is used to differentiate between memory read or memory write operation.,15,list
+M4 NOTES.pdf,Module -4,,,• The R/W = 1 for read operation and = 0 for write operation.,15,list
+M4 NOTES.pdf,Module -4,,,"• When this bit is set to 1, DMA controller transfers the one block of data from external device to main memory.",15,list
+M4 NOTES.pdf,Module -4,,,"• When this bit is set to 0, DMA controller transfers the one block of data from main memory to external device.",15,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),16,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,16,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 16",16,paragraph
+M4 NOTES.pdf,Module -4,,,c) IE (Interrupt enable) bit:,16,list
+M4 NOTES.pdf,Module -4,,,• The DMA controller enables the interrupt enable bit after the completion of DMA operation d)Interrupt request (IRQ):,16,list
+M4 NOTES.pdf,Module -4,,,• The DMA controller requests the CPU to transfer new block of data from source to destination by activating this bit. The computer with DMA controller is as shown in the fig.:,16,list
+M4 NOTES.pdf,Module -4,,,• The DMA controller connects two external devices namely disk 1 and disk 2 to system bus as shown in the above fig.,16,list
+M4 NOTES.pdf,Module -4,,,• The DMA controller also interconnects high speed network devices to system bus as shown in the above fig.,16,list
+M4 NOTES.pdf,Module -4,,,• Let us consider direct data transfer operation by means of DMA controller without the involvement of CPU in between main memory and disk 1 as indicated by dotted lines (in the fig.).,16,list
+M4 NOTES.pdf,Module -4,,,• To establish direct data transfer operation between main memory and disk,16,list
+M4 NOTES.pdf,Module -4,,,1. DMA controller    request the processor to obtain 3 parameters namely: 1)Starting address of the memory block. 2)No of words to be transferred. 3)Type of operation (Read or Write).,16,list
+M4 NOTES.pdf,Module -4,,,"• After receiving these 3 parameters from processor, DMA controller directly transfers block of data main memory and external devices (disk 1).",16,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),17,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,17,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 17",17,paragraph
+M4 NOTES.pdf,Module -4,,,• This information is informed to CPU by setting respective bits in the status and controller register of DMA controller. These are 2 types of request with respect to system bus 1). CPU request. 2). DMA request. Highest priority will be given to DMA request.,17,list
+M4 NOTES.pdf,Module -4,,,•  Actually the CPU generates memory cycles to perform read and write operations. The DMA controller steals memory cycles from the CPU to perform read and write operations. This approach is called as “Cycle stealing”.,17,list
+M4 NOTES.pdf,Module -4,,,• An exclusive option will be given for DMA controller to transfer block of data from external devices to main memory and from main memory to external devices. This technique is called as “Burst mode of operation.” BUS ARBITRATION,17,list
+M4 NOTES.pdf,Module -4,,,• Any device which initiates data transfer operation on bus at any instant of time is called as Bus- Master.,17,list
+M4 NOTES.pdf,Module -4,,,"• When the bus mastership is transferred from one device to another device, the next device is ready to obtain the bus mastership.",17,list
+M4 NOTES.pdf,Module -4,,,• The bus-mastership is transferred from one device to another device based on the principle of priority system. There are two types of bus-arbitration technique:,17,list
+M4 NOTES.pdf,Module -4,,,a) Centralized bus arbitration: In this technique CPU acts as a bus-master or any control unit connected to bus can be acts as a bus master. The schematic diagram of centralized bus arbitration is as shown in the fig.:,17,list
+M4 NOTES.pdf,Module -4,,,Digital Design &Computer Organization(BCS302),18,paragraph
+M4 NOTES.pdf,Module -4,,,Module -4,18,heading
+M4 NOTES.pdf,Module -4,,,"Dr.Ajay V G, Dept. of CSE 18 The following steps are necessary to transfer the bus mastership from CPU to one of the DMA controller: • The DMA controller request the processor to obtain the bus mastership by activating BR (Bus request) signal",18,paragraph
+M4 NOTES.pdf,Module -4,,,• In response to this signal the CPU transfers the bus mastership to requested devices DMA controller1 in the form of BG (Bus grant). • When the bus mastership is obtained from CPU the DMA controller1 blocks the propagation of bus grant signal from one device to another device.,18,list
+M4 NOTES.pdf,Module -4,,,• The BG signal is connected to DMA controller2 from DMA controller1 in as daisy fashion style is as shown in the figure.,18,list
+M4 NOTES.pdf,Module -4,,,"• When the DMA controller1 has not sent BR request, it transfers the bus mastership to DMA controller2 by unblocking bus grant signal.",18,list
+M4 NOTES.pdf,Module -4,,,"• When the DMA controller1 receives the bus grant signal, it blocks the signal from passing to DMA controller2 and enables BBSY signal. When BBSY signal is set to 1 the set of devices connected to system bus doesn’t have any rights to obtain the bus mastership from the CPU.",18,list
+M4 NOTES.pdf,Module -4,,,b) Distributed bus arbitration:,18,list
+M4 NOTES.pdf,Module -4,,,• In this technique 2 or more devices trying to access system bus at the same time may participate in bus arbitration process.,18,list
+M4 NOTES.pdf,Module -4,,,• The schematic diagram of distributed bus arbitration is as shown in the figure,18,list
+M4 NOTES.pdf,Module -4,,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 19",19,paragraph
+M4 NOTES.pdf,Module -4,,,• The external device requests the processor to obtain bus mastership by enabling start arbitration signal.,19,list
+M4 NOTES.pdf,Module -4,,,• In this technique 4 bit code is assigned to each device to request the CPU in order to obtain bus mastership.,19,list
+M4 NOTES.pdf,Module -4,,,• Two or more devices request the bus by placing 4 bit code over the system bus.,19,list
+M4 NOTES.pdf,Module -4,,,• The signals on the bus interpret the 4 bit code and produces winner as a result from the CPU.,19,list
+M4 NOTES.pdf,Module -4,,,"• When the input to the one driver = 1, and input to the another driver = 0, on the same bus line, this state is called as “Low level voltage state of bus”.",19,list
+M4 NOTES.pdf,Module -4,,,• Consider 2 devices namely A & B trying to access bus mastership at the same time. Let assigned code for devices A & B are 5 (0101) & 6 (0110) respectively.,19,list
+M4 NOTES.pdf,Module -4,,,• The device A sends the pattern (0101) and device B sends its pattern (0110) to master. The signals on the system bus interpret the 4 bit code for devices A & B produces device B as a winner.,19,list
+M4 NOTES.pdf,Module -4,,,• The device B can obtain the bus mastership to initiate direct data transfer between external devices and main memory.,19,list
+M4 NOTES.pdf,Module -4,The Memory System,,The Memory System,19,heading
+M4 NOTES.pdf,Module -4,The Memory System,,"Speed, Size and Cost The block diagram of memory hierarchy is as shown in the figure below.",19,paragraph
+M4 NOTES.pdf,Module -4,The Memory System,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 20",20,paragraph
+M4 NOTES.pdf,Module -4,The Memory System,,"• Registers: The fastest access is to data held in registers. Hence registers are part of the memory hierarchy. More speed, small size and cost per bit is also more.",20,list
+M4 NOTES.pdf,Module -4,The Memory System,,"• At the next level of hierarchy, small amount of memory can be directly implemented on the processor chip.",20,list
+M4 NOTES.pdf,Module -4,The Memory System,,• This memory is called as processor cache. It holds the copy of recently   accessed data and instructions. There are 2 levels of caches viz level-1 and level-2. Level-1 cache is part of the processor and level-2 cache is placed in between level-1 cache and main  memory. • The level-2 cache is implemented using SRAM chips,20,list
+M4 NOTES.pdf,Module -4,The Memory System,,• The next level in the memory hierarchy is called as main memory. It is implemented using dynamic memory components (DRAM). The main memory is larger but slower than cache memory. The access time for main memory is ten times longer than the cache memory,20,list
+M4 NOTES.pdf,Module -4,The Memory System,,• The level next in the memory hierarchy is called as secondary memory. It holds huge amount of data.,20,list
+M4 NOTES.pdf,Module -4,The Memory System,,•       The main-memory is built with DRAM,20,list
+M4 NOTES.pdf,Module -4,The Memory System,,"• SRAMs are used in cache memory, where speed is essential.",20,list
+M4 NOTES.pdf,Module -4,The Memory System,,• The Cache-memory is of 2 types:,20,list
+M4 NOTES.pdf,Module -4,The Memory System,,1) Primary/Processor Cache (Level1 or L1 cache) ➢ It is always located on the processor-chip.,20,list
+M4 NOTES.pdf,Module -4,The Memory System,,2) Secondary Cache (Level2 or L2 cache) ➢ It is placed between the primary-cache and the rest of the memory.,20,list
+M4 NOTES.pdf,Module -4,The Memory System,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 21",21,paragraph
+M4 NOTES.pdf,Module -4,The Memory System,,"• The memory is implemented using the dynamic components (SIMM, DIMM). The access time for main-memory is about 10 times longer than the access time for L1 cache.",21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,Cache Memory,21,heading
+M4 NOTES.pdf,Module -4,Cache Memory,,It is the fast access memory located in between processor and main memory as shown in the fig. It is designed to reduce the access time. The cache memory holds the copy of recently accessed data and instructions.,21,paragraph
+M4 NOTES.pdf,Module -4,Cache Memory,,• The processor needs less access time to read the data and instructions from the cache memory as compared to main memory .,21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• Hence by incorporating cache memory, in between processor and main memory, it is possible to enhance the performance of the system.",21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The effectiveness of cache mechanism is based on the property of “Locality of Reference”. Locality of Reference,21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• Many instructions in the localized areas of program are executed repeatedly during some time of execution,21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• Remainder of the program is accessed relatively infrequently,21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• There are 2 types of locality reference:,21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"1) Temporal ➢ The recently executed instructions are likely to be executed again and again. ➢ Eg – instruction in loops, nested loops and few function calls.",21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,2) Spatial ➢ Instructions in close proximity to recently executed instruction are likely to be executed soon. (near by instructions),21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• If active segment of program is placed in cache-memory, then total execution time can be reduced.",21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• Cache Block / cache line refers to the set of contiguous address locations of some size.,21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The Cache-memory stores a reasonable number of blocks at a given time. Processor Cache Memory Main Memory,21,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 22",22,paragraph
+M4 NOTES.pdf,Module -4,Cache Memory,,• This number of blocks is small compared to the total number of blocks available in main-memory.,22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• Correspondence b/w main-memory-block & cache-memory-block is specified by mapping-function.,22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• If the cache memory is full, one of the block should be removed to create space for the new block, this is decided by cache control hardware.",22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The collection of rule for selecting the block to be removed is called the Replacement Algorithm.,22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The cache control-circuit determines whether the requested-word currently exists in the  cache.,22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• If data is available, for read-operation, the data is read from cache.",22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The write-operation (writing to memory) is done in 2 ways:,22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,1) Write-through protocol &,22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"2) Write-back protocol. Write-Through Protocol ➢ Here the cache-location and the main-memory-locations are updated simultaneously. Write-Back Protocol ➢ This technique is to → update only the cache-location & → mark the cache-location with a flag bit called Dirty/Modified Bit. ➢ The word in memory will be updated later, when the marked-block is removed from cache. During Read-operation",22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• If the requested-word currently does not exists in the cache, then read-miss will occur.",22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• To overcome the read miss, Load–through/Early restart protocol is used. Load–Through Protocol ➢ The block of words that contains the requested-word is copied from the memory into cache. ➢ After entire block is loaded into cache, the requested-word is forwarded to  processor.",22,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 23 ➢ During Write-operation",23,paragraph
+M4 NOTES.pdf,Module -4,Cache Memory,,"• If the requested-word does not exists in the cache, then write-miss will occur.",23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"1) If Write Through Protocol is used, the information is written directly into main-memory.",23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"2) If Write Back Protocol is used, → then block containing the addressed word is first brought into the cache & → then the desired word in the cache is over-written with the new information. Mapping functions There are 3 techniques to map main memory blocks into cache memory –",23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,1. Direct mapped cache,23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,2. Associative Mapping,23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,3. Set-Associative Mapping DIRECT MAPPING,23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• The simplest way to determine cache locations in which to store memory blocks is the direct mapping technique as shown in the figure. • If there are 128 blocks in a cache, the block-j of the main-memory maps onto block-j modulo-128 of the cache . When the memory-blocks 0, 128, & 256 are loaded into cache, the block is stored in cache-block 0. Similarly, memory- blocks 1, 129, 257 are stored in  cache-block 1.(eg:1mod 128=1, 129 mod 128=1)",23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The contention may arise,23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,1) Even when the cache is full.,23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,2) But more than one memory-block is mapped onto a given cache-block position.,23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The contention is resolved by   allowing the new blocks to overwrite the currently resident-block. Memory-address determines placement of block in the cache.,23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• Cache block number= (block-j of main memory)%128;,23,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 24 • The main memory block is loaded into cache block by means of memory address. The main memory address consists of 3 fields as shown in the figure. • Each block consists of 16 words. Hence least significant 4 bits are used to select    one of the 16 words. • The 7bits of memory address are used to specify the position of the cache block, location. The most significant 5 bits of the memory address are stored in the tag bits. The tag bits are used to map one of 25 = 32 blocks into cache block location (tag bit has value 0-31). • The higher order 5 bits of memory address are compared with the tag bits associated with cache location. If they match, then the desired word is in that block  of the cache.",24,paragraph
+M4 NOTES.pdf,Module -4,Cache Memory,,"• If there is no match, then the block containing the required word must first be read      from the main memory main memory block has to be placed in particular cache block number by using below formula Cache block number=main memory block number %  number of blocks present in cache memory. For eg: main memory block 129 has to be placed in cache block number 1 by using above formula i.e Cache block number=129 %  128   (consider remainder  that is 1). Cache block number=258 %  128   (consider remainder  that is 2). Main memory block 258 has to be placed in cache block 2",24,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 25 and loaded into the cache. It is very easy to implement, but   not flexible.",25,paragraph
+M4 NOTES.pdf,Module -4,Cache Memory,,2. Associative Mapping:,25,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• It is also called as associative mapped cache. It is much more flexible. • In this technique main memory block can be placed into any cache block position. • In this case , 12 tag bits are required to identify a memory block when it is resident of the cache memory.",25,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The Associative Mapping technique is illustrated as shown in the fig.,25,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• In this technique 12 bits of address generated by the processor are compared with the tag bits of each block of the cache to see if the desired block is present. This is called as associative mapping technique.,25,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 26",26,paragraph
+M4 NOTES.pdf,Module -4,Cache Memory,,3. Set Associative Mapping:,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• It is the combination of direct and associative mapping techniques.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The blocks of cache are divided into several groups. Such a groups are called as sets.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• Each set consists of number of cache blocks. A memory block is loaded into  one of the cache sets.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• The main memory address consists of three fields, as shown in the figure.",26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The lower 4 bits of memory address are used to select a word from a 16 words.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• A cache consists of 64 sets as shown in the figure. Hence 6 bit set field is used to       select a cache set from 64 sets.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• As there are 64 sets, the memory is divided into groups containing 64 blocks, where each group is given a tag number.",26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The most significant 6 bits of memory address is compared with the tag fields of  each set to determine whether memory block is available or not.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The following figure clearly describes the working principle of Set Associative Mapping technique.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• cache that has “k” blocks per set is called as “k-way set associative cache‟.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• Each block contains a control-bit called a valid-bit.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The Valid-bit indicates that whether the block contains valid-data (updated data).,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• The dirty bit indicates that whether the block has been modified during its cache residency. Valid-bit=0 - When power is initially applied to system. Valid-bit=1 - When the block is loaded from main-memory at first time.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"• If the main-memory-block is updated by a source & if the block in the source is   already exists in the cache, then the valid-bit will be cleared to “0‟.",26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• If Processor & DMA uses the same copies of data then it is called as Cache Coherence Problem.,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,• Advantages:,26,list
+M4 NOTES.pdf,Module -4,Cache Memory,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 27 1) Contention problem of direct mapping is solved by having few choices  for block placement. 2) The hardware cost is decreased by reducing the size of associative search.",27,paragraph
+M4 NOTES.pdf,Module -4,Cache Memory,,"Digital Design &Computer Organization(BCS302) MODULE -4 Dr.Ajay V G, Dept. of CSE, 28",28,paragraph

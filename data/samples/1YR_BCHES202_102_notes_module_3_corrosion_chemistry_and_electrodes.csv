@@ -1,0 +1,39 @@
+"module","topic","instruction","input","output"
+"Module 3","Corrosion Chemistry and Electrochemical Theory","Define corrosion and state the electrochemical theory of wet corrosion.","","Corrosion is the spontaneous deterioration and loss of a metal/alloy due to chemical/electrochemical reaction with its environment.
+Electrochemical Theory: Wet corrosion occurs via micro galvanic cells on the metal surface:
+- Anode: Metal oxidation M -> M(n+) + ne- (undergoes corrosion).
+- Cathode: Reduction of environmental species (protected). In acidic medium: 2H+ + 2e- -> H2 (deaerated) or 2H+ + 1/2 O2 + 2e- -> H2O (aerated). In neutral/alkaline: H2O + 1/2 O2 + 2e- -> 2OH-."
+"Module 3","Types of Corrosion: Galvanic and Differential Aeration","Explain Differential Metal (Galvanic) and Differential Aeration corrosion.","","- Differential Metal: Two dissimilar metals in contact in an electrolyte; the metal with lower electrode potential oxidizes as anode (e.g., Fe corrodes when coupled with Cu).
+- Differential Aeration: Metal exposed to uneven oxygen concentrations. Less aerated regions act as anodes (corrode), while well-aerated regions act as cathodes (protected). Examples: Waterline corrosion in steel tanks and pitting corrosion under surface dust particles."
+"Module 3","Corrosion Control Methods","Describe Galvanization, Anodization, and Sacrificial Anode protection.","","- Galvanization: Hot-dip coating of iron with molten zinc (419°C) using NH4Cl flux; Zn acts as sacrificial barrier.
+- Anodization: Anodic oxidation of aluminum in 5-10% chromic acid (30-40°C, 0-40V) creating thick, protective Al2O3 layer: 2Al + 3H2O -> Al2O3 + 3H2.
+- Sacrificial Anodic Protection: Connecting structure (steel pipe) to more electroactive metal (Zn or Mg block) via insulated wire; active metal sacrifices itself."
+"Module 3","Corrosion Penetration Rate (CPR)","Define Corrosion Penetration Rate (CPR) and state its mathematical formula.","","CPR is the depth of corrosion damage per unit time.
+Formula: CPR = (k * W) / (D * A * T)
+Where W = weight loss (mg), D = metal density (g/cm³), A = exposed surface area, T = exposure time (hours).
+Units & Constants: k = 534 for CPR in mils per year (mpy) with area in in²; k = 87.6 for CPR in mm/year with area in cm². Acceptable threshold is <0.5 mm/year (20 mpy)."
+"Module 3","Classification of Electrodes","List the six types of electrodes with examples.","","1. Metal-Metal ion: Cu/Cu(2+)
+2. Redox electrode: Pt in Fe(2+)/Fe(3+)
+3. Gas electrode: Standard Hydrogen Electrode (SHE: Pt/H2/H+)
+4. Metal-Insoluble salt: Calomel electrode (Hg/Hg2Cl2/Cl-)
+5. Amalgam electrode: Pb(Hg)/Pb(2+)
+6. Ion-selective electrode: Glass electrode for H+ ion selectivity"
+"Module 3","Glass Electrode and pH Determination","Describe the construction and working of a glass electrode for measuring pH.","","Construction: Glass tube with thin bulb of low-resistance silicate glass containing 0.1M HCl and Ag/AgCl internal reference electrode.
+Boundary potential Eb = L - 0.0591 pH.
+Overall Glass Electrode Potential: EG = L1 - 0.0591 pH.
+pH determination: Combined with Saturated Calomel Electrode (SCE):
+Ecell = EG - ESCE = L1 - 0.0591 pH - ESCE
+pH = (K - Ecell) / 0.0591, where K = L1 - ESCE."
+"Module 3","Calomel Reference Electrode","Explain the construction, half-cell reactions, and Nernst equation of Calomel electrode.","","Construction: Glass tube with Hg at bottom, Hg + Hg2Cl2 paste, and saturated KCl solution with immersed Pt contact wire. Representation: Cl- | Hg2Cl2 | Hg.
+Reversible Reaction: Hg2Cl2 + 2e- <-> 2Hg + 2Cl-.
+Nernst Equation: E = E0 - (0.0591 / 2) * log[Cl-]^2 = E0 - 0.0591 log[Cl-].
+Potential is inversely proportional to [Cl-]: 0.1N KCl = 0.334V, 1.0N KCl = 0.281V, Saturated KCl = 0.242V."
+"Module 3","Concentration Cells","Define a concentration cell and derive its EMF expression.","","A concentration cell consists of two identical electrodes immersed in the same electrolyte at different concentrations (M1 < M2) joined by a salt bridge.
+Cell: Ag | AgNO3 (M1) || AgNO3 (M2) | Ag
+Anode: Ag -> Ag+(M1) + e-; Cathode: Ag+(M2) + e- -> Ag.
+Since both electrodes are identical, E0_cell = 0.
+EMF: Ecell = (0.0591 / n) * log(M2 / M1)."
+"Module 3","Potentiometric Titration (Estimation of Iron)","Explain the principle and procedure of potentiometric estimation of Fe(2+).","","Principle: Measures potential change of indicator electrode (Pt) paired with reference SCE during redox titration according to Nernst equation.
+Procedure: Titrate FAS (Fe2+) acidified with H2SO4 against K2Cr2O7 titrant in 0.5 mL increments. Reaction: 6Fe(2+) + Cr2O7(2-) + 14H+ -> 6Fe(3+) + 2Cr(3+) + 7H2O. Plot delta E / delta V vs volume of K2Cr2O7; sharp maximum peak marks the equivalence point."
+"Module 3","Conductometric Titrations (Acid-Base Combinations)","Explain conductometric titration curves for strong acid vs strong base and weak acid vs strong base.","","- Strong Acid vs Strong Base (HCl vs NaOH): Conductance initially drops sharply as highly mobile H+ (350 S.cm²/mol) are replaced by slower Na+ (50 S.cm²/mol). After equivalence point, conductance rises steeply due to excess mobile OH- ions.
+- Weak Acid vs Strong Base (CH3COOH vs NaOH): Initial conductance is low due to poor dissociation. As NaOH is added, conductance moderately increases due to formed CH3COONa salt. After neutralization, conductance climbs sharply due to excess free OH- ions."

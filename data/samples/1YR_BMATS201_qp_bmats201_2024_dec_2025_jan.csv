@@ -1,0 +1,31 @@
+﻿Module,Q No,Part,Question,Marks,Bloom's Level,CO
+1,1,a,Evaluate ∫(x=-a to a) ∫(y=-b to b) ∫(z=-c to c) (x² + y² + z²) dz dy dx.,7,L2,CO1
+1,1,b,"Prove that β(m, n) = Γ(m)·Γ(n)/Γ(m+n).",7,L2,CO1
+1,1,c,Evaluate ∫(0 to ∞) ∫(0 to ∞) e^(−(x²+y²)) dy dx by changing to polar coordinates.,6,L3,CO1
+1,2,a,Evaluate ∫(x=0 to 4a) ∫(y=x²/4a to 2√(ax)) xy dy dx by change the order of integration.,7,L2,CO1
+1,2,b,Show that ∫(0 to π/2) dθ/√(sinθ) × ∫(0 to π/2) √(sinθ) dθ = π.,7,L2,CO1
+1,2,c,"Write a program to find the volume of the tetrahedron bounded by the planes x = 0, y = 0, z = 0, x/a + y/b + z/c = 1.",6,L3,CO5
+2,3,a,"Find the directional derivative of φ = 4xz³ − 3x²y²z at the point (2, -1, 2) along 2i − 3j + 6k.",7,L2,CO2
+2,3,b,"Find the value of the constants a, b, c such that F = (x + y + az)i + (bx + 2y − z)j + (x + cy + 2z)k is irrotational.",7,L2,CO2
+2,3,c,Show that the cylindrical co-ordinate system is orthogonal.,6,L3,CO2
+2,4,a,"Find the value of the constants 'a' such that the vector field, F = (axy − z³)i + (a − 2)x²j + (1 − a)xz²k is irrotational.",7,L2,CO2
+2,4,b,"Find the angle between the surfaces x² + y² + z² = 9 and z = x² + y² − 3 at the point (2, -1, 2).",7,L2,CO2
+2,4,c,"Write a program to verify whether the following vectors (2, 1, 5, 4) and (3, 4, 7, 8) are orthogonal.",6,L3,CO5
+3,5,a,"Express the matrix A = [[3, -1], [1, -2]] in the vector spaces of 2×2 matrices as a linear combination of B = [[1, 1], [0, -1]], C = [[1, 1], [-1, 0]], D = [[1, -1], [0, 0]].",7,L2,CO3
+3,5,b,"Determine whether the vectors V1 = (1, 2, 3), V2 = (3, 1, 7) and V3 = (2, 5, 8) are linearly dependent or linearly independent.",7,L2,CO3
+3,5,c,"Verify the rank nullity theorem for the linear transformation T: R³ → R³ defined by T(x, y, z) = (x + 2y − z, y + z, x + y − 2z).",6,L3,CO3
+3,6,a,"Let W be the subspace of R⁵ spanned by x1 = (1, 2, -1, 3, 4), x2 = (2, 4, -2, 6, 8), x3 = (1, 3, 2, 2, 6), x4 = (1, 4, 5, 1, 8) and x5 = (2, 7, 3, 3, 9). Find a subset of vectors which forms a basis of W.",7,L2,CO3
+3,6,b,"Consider the following polynomials in p(t) and inner product: f(t) = t + 2, g(t) = 3t − 2, h(t) = t² − 2t − 3 and <f, g> = ∫(0 to 1) f(t)g(t) dt. (i) Find <f, g> and <f, h> (ii) Find ||f|| and ||g||.",7,L2,CO3
+3,6,c,"If V is a vector space of polynomials over R. Find a basis and dimension of the subspaces W and V, spanned by the polynomials x1 = t³ − 2t² + 4t + 1, x2 = 2t³ − 3t² + 9t − 1, x3 = t³ + 6t − 5, x4 = 2t³ − 5t² + 7t + 5.",6,L2,CO3
+4,7,a,Find the real root of the equation x log10 x − 1.2 = 0 by Regular Falsi method. Correct to four decimal places.,7,L2,CO4
+4,7,b,"From the following table find the number of students who have obtained less than 45 marks. Marks: 30-40, 40-50, 50-60, 60-70, 70-80; No. of students: 31, 42, 51, 35, 31.",7,L2,CO4
+4,7,c,Evaluate ∫(0 to 1) dx/(1+x²) by using Simpson's (1/3)rd rule taking four equal strips.,6,L3,CO4
+4,8,a,"Fit the polynomial for the following data using Newton's divided difference formula and hence find f(3). x: 2, 4, 5, 6, 8, 10; y: 10, 96, 196, 350, 868, 1746.",7,L2,CO4
+4,8,b,"Using Lagrange's interpolation formula find f(4). x: 0, 2, 3, 6; y: -4, 2, 14, 158.",7,L2,CO4
+4,8,c,Use Simpson's (3/8)th rule to evaluate ∫(1 to 4) e^(1/x) dx by taking four ordinates.,6,L3,CO4
+5,9,a,Employ Taylor's series method to solve the initial value problem dy/dx = x − y²; y(0) = 1 at the point x = 0.1 by considering upto 4th degree terms.,7,L2,CO4
+5,9,b,"Apply Milne's method to compute y(1.4) for the differential equation dy/dx = x² + y/2, given that y(1) = 2, y(1.1) = 2.2156, y(1.3) = 2.4649 and y(1.3) = 2.7514 correct to four decimal places. [as printed in paper]",7,L2,CO4
+5,9,c,"Use fourth order Runge Kutta method to find the value of y at x = 0.1, given that dy/dx = 3e^x + 2y, y(0) = 0 and h = 0.1.",6,L3,CO4
+5,10,a,"Use Modified Euler's method to compute y(0.1), given that dy/dx = x² + y; y(0) = 1 by taking h = 0.05.",7,L2,CO4
+5,10,b,"If dy/dx = 2e^x − y; y(0) = 2, y(0.1) = 2.010, y(0.2) = 2.040 and y(0.3) = 2.090. Find the value of y at x = 0.4 correct to four decimal places by applying Milne's predictor and corrector method.",7,L2,CO4
+5,10,c,"Write a program to solve: dy/dx − 2y = 3e^x with y(0) = 0 using Taylor's series method at x1 = 0.1, x2 = 0.2 and x3 = 0.3.",6,L3,CO5

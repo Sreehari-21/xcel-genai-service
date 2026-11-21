@@ -1,0 +1,41 @@
+"module","topic","instruction","input","output"
+"Module 2","Phonetics & English Speech Sounds","Explain the phonetic division of the 44 English speech sounds.","","Phonetics is the study of speech sounds. English has 26 letters representing 44 distinct phonemes:
+- 20 Vowel Sounds:
+  * 12 Monophthongs (Pure Vowels): Short and long steady vowel sounds (e.g., /i:/, /ɪ/, /u:/, /ʊ/, /e/, /ə/, /ɜ:/, /ɔ:/, /æ/, /ʌ/, /ɑ:/, /ɒ/).
+  * 8 Diphthongs (Vowel Glides): Complex sounds formed by gliding from one vowel quality to another (e.g., /eɪ/, /aɪ/, /ɔɪ/, /əʊ/, /aʊ/, /ɪə/, /eə/, /ʊə/).
+- 24 Consonant Sounds:
+  * Voiced (vocal cords vibrate, e.g., /b/, /d/, /g/, /v/, /z/, /ð/, /dʒ/, /m/, /n/, /ŋ/, /l/, /r/, /w/, /j/).
+  * Unvoiced / Voiceless (no vocal cord vibration, e.g., /p/, /t/, /k/, /f/, /s/, /θ/, /ʃ/, /tʃ/, /h/)."
+"Module 2","IPA & Received Pronunciation (RP)","Define IPA and Received Pronunciation (RP) in phonetics.","","- IPA (International Phonetic Alphabet): A standardized alphabetic system of phonetic notation created to provide a unique symbol for each sound across languages.
+- RP (Received Pronunciation): The historically recognized standard accent of Southern British English, commonly used as the reference dialect in pronunciation dictionaries."
+"Module 2","Rules for Pronouncing English Vowels","Summarize the major rules for vowel pronunciation in English.","","1. Single vowel followed by a terminal consonant produces a short vowel sound (e.g., cat, bed, lot, fish).
+2. Silent 'e' rule: A final silent 'e' lengthens the preceding vowel (e.g., bake, file, rope, make).
+3. Vowel digraphs: When two vowels appear consecutively in a syllable, the first is pronounced long and the second remains silent/short (e.g., boat, beat, rain, leaf).
+4. Vowel followed by two terminal consonants is short (e.g., hand, bark, wish).
+5. Terminal single vowel is typically pronounced as a long vowel (e.g., be, he, go, pi)."
+"Module 2","Rules for Pronouncing Consonants ('c', 'g', 'th')","Explain the pronunciation rules for the letters 'c', 'g', and digraph 'th'.","","- Letter 'c': Pronounced soft /s/ before 'e', 'i', or 'y' (city, cell, cycle); pronounced hard /k/ before 'a', 'o', 'u' (cat, cot, cut).
+- Letter 'g': Often pronounced soft /dʒ/ before 'e', 'i', or 'y' (gem, giant); pronounced hard /g/ before 'a', 'o', 'u' (game, got, gum).
+- Digraph 'th':
+  * Voiceless /θ/: Content words and initial position (thick, think, author, bath).
+  * Voiced /ð/: Function words (the, this, that, then, they) and between vowels (father, feather, bathe)."
+"Module 2","Silent Letters in English Words","Identify silent letters in common English words with examples.","","- Silent 'k': knife, knight, know, knock
+- Silent 'b': plumber, tomb, bomb, comb, doubt
+- Silent 't': fasten, listen, castle, whistle, soften
+- Silent 'h': honest, hour, heir, honor
+- Silent 'w': write, wrap, wrong, sword
+- Silent 'p': pneumonia, psychology, psalm, receipt
+- Silent 'l': salmon, almond, calm, talk, walk"
+"Module 2","Spelling Rules in English","Explain core spelling rules including 'i before e', doubling consonants, and suffix adjustments.","","1. 'i before e except after c': believe, relief vs. receive, ceiling.
+2. Consonant Doubling (1:1:1 rule): Words of 1 syllable with 1 vowel followed by 1 consonant double the final consonant before a vowel suffix (sit -> sitting, big -> bigger, refer -> referred).
+3. Dropping Silent 'e': Drop silent 'e' when adding vowel suffix (write -> writing); retain 'e' after 'ce'/'ge' with -able/-ous (noticeable, courageous).
+4. Changing 'y' to 'ies' or 'i': Consonant + y changes to 'ies' for plurals (baby -> babies) and 'i' before suffixes (happy -> happiness), but vowel + y retains 'y' (delay -> delays).
+5. Plural '-f' to '-ves': knife -> knives, leaf -> leaves (exceptions: chief -> chiefs, roof -> roofs)."
+"Module 2","Word Stress and Stress Shift","Explain syllable stress and how stress shift alters meaning or grammatical function.","","Syllable stress is the relative acoustic emphasis (pitch, loudness, duration) placed on a specific syllable in a multisyllabic word.
+Stress Shift: Moving the primary stress can change a word's grammatical part of speech:
+- 'RE-cord (noun) vs re-'CORD (verb)
+- 'CON-duct (noun) vs con-'DUCT (verb)
+- 'PRE-sent (noun/adjective) vs pre-'SENT (verb)
+- 'PHO-to-graph (noun) -> pho-'TO-gra-pher (person) -> pho-to-'GRA-phic (adjective)."
+"Module 2","Intonation Patterns in English","Describe the three primary intonation contours in spoken English and when they are used.","","1. Falling Intonation (↘): Pitch drops at the end of an utterance. Used in definite statements, commands, Wh-questions (information-seeking), and exclamations.
+2. Rising Intonation (↗): Pitch rises at the sentence conclusion. Used in Yes/No questions, polite requests, and question tags expressing genuine uncertainty.
+3. Rise-Fall Intonation (↗↘): Pitch rises through items and falls on the final element. Used in alternative choices ('Would you like tea or coffee?'), serialized lists, and conditional clauses."

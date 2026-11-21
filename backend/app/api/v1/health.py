@@ -11,8 +11,14 @@ router = APIRouter(tags=["Health"])
 def get_health_status():
     vector_stats = vector_store.get_stats()
     provider = settings.llm_provider.lower()
+    ollama_ready = False
     if provider == "ollama":
         active_model = settings.ollama_model
+        try:
+            from app.services.ollama_service import ollama_service
+            ollama_ready = ollama_service.verify_model_loaded()
+        except Exception:
+            ollama_ready = False
     elif provider in ["claude", "anthropic"]:
         active_model = settings.claude_model
     else:
@@ -24,6 +30,8 @@ def get_health_status():
         "version": settings.service_version,
         "llm_provider": settings.llm_provider,
         "configured_model": active_model,
+        "ollama_connected": ollama_ready,
+        "model_available": ollama_ready,
         "openai_model": settings.openai_model,
         "openai_api_key_configured": bool(settings.openai_api_key and not settings.openai_api_key.startswith("your_key")),
         "anthropic_api_key_configured": bool(settings.anthropic_api_key and not settings.anthropic_api_key.startswith("your_key")),

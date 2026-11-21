@@ -1,0 +1,31 @@
+﻿Module,Q No,Part,Question,Marks,Bloom's Level,CO
+1,1,a,Evaluate ∫(x=0 to 1) ∫(y=0 to √(1−x²)) ∫(z=0 to √(1−x²−y²)) xyz dz dy dx.,7,L2,CO1
+1,1,b,Evaluate by changing the order of integration ∫(y=0 to a) ∫(x=y to a) x/(x²+y²) dx dy.,7,L3,CO1
+1,1,c,"Show that β(m, n) = Γ(m)Γ(n)/Γ(m+n).",6,L2,CO1
+1,2,a,Evaluate ∫(x=-2 to 2) ∫(y=0 to √(4−x²)) (2 − x) dy dx by changing into polar coordinates.,7,L3,CO1
+1,2,b,A pyramid is bounded by three coordinate planes and the plane x + 2y + 3z = 6. Compute the volume by double integration.,7,L3,CO1
+1,2,c,"Using Mathematical tools, write the code to find the area of the cardioids r = a(1 + cosθ) by double integration.",6,L3,CO5
+2,3,a,"Show that the two surfaces xz² + y + z² = 9 and z = 4 − 4xy at (1, -1, 2) are orthogonal.",7,L3,CO2
+2,3,b,"If F = grad(xy³z²), find divF and curlF at the point (1, -1, 1).",7,L2,CO2
+2,3,c,Prove that the cylindrical coordinate system is orthogonal.,6,L3,CO2
+2,4,a,"Find the directional derivative of φ = x log z − y² + 4 at (-1, 2, 1) in the direction of the vector 2i − j − 2k.",7,L2,CO2
+2,4,b,"Find the constants a, b and c such that F = (axy − z³)i + (bx² + z)j + (bxz² + cy)k is irrotational.",7,L2,CO2
+2,4,c,"Using the Mathematical tools, write the codes to find the gradient of φ = xy²z³.",6,L3,CO5
+3,5,a,"Let W = {(x, y, z) | lx + my + nz = 0}, then prove that W is a subspace of R³.",7,L2,CO3
+3,5,b,"Find the basis and the dimension of the subspace spanned by the vectors {(2, 4, 2), (1, -1, 0), (1, 2, 1), (0, 3, 1)} in V3(R).",7,L2,CO3
+3,5,c,"Prove that T: R³ → R³ be defined by T(x, y, z) = (2x − 3y, x + 4, 5z) is not a linear transformation.",6,L3,CO3
+3,6,a,"Show that the matrix E = [[-1, 7], [8, -1]] lies in the sub space span {A, B, C} of vector space M22 of 2×2 matrices, where A = [[1, 0], [2, 1]], B = [[2, -3], [0, 2]] and C = [[0, 1], [2, 0]].",7,L2,CO3
+3,6,b,"Verify the Rank-nullity theorem for the linear transformation T: R³ → R³ defined by T(x, y, z) = (x + 2y − z, y + z, x + y − 2z).",7,L3,CO3
+3,6,c,"Define an Inner product space. Consider f(t) = 4t + 3, g(t) = t², the inner product <f, g> = ∫(0 to 1) f(t)g(t) dt. Find <f, g> and ||g||.",6,L2,CO3
+4,7,a,Find the real root of the equation x log10 x = 1.2 by the Regula-Falsi method between 2 and 3. (Carryout three iterations).,7,L2,CO4
+4,7,b,"From the following table, estimate the number of students who have obtained the marks between 40 and 45. Marks: 30-40, 40-50, 50-60, 60-70, 70-80; Number of students: 31, 42, 51, 35, 31.",7,L2,CO4
+4,7,c,Compute the value of ∫(0.2 to 1.4) (sin x − log x + e^x) dx using Simpson's 3/8th rule taking six parts.,6,L3,CO4
+4,8,a,"Using Newton-Raphson method compute the real root of the equation x sin x + cos x = 0 near x = π, correct to four decimal places.",7,L2,CO4
+4,8,b,"If y(0) = -12, y(1) = 0, y(3) = 6 and y(4) = 12, find the Lagrange's interpolation polynomial and estimate y(2).",7,L2,CO4
+4,8,c,Evaluate ∫(0 to 3) dx/(4x+5) using Trapezoidal rule by taking 7 ordinates.,6,L3,CO4
+5,9,a,"Employ Taylor's series method to obtain y(0.1) for dy/dx = 2y + 3e^x, y(0) = 0 considering upto 4th degree terms.",7,L2,CO4
+5,9,b,"Using Runge-Kutta method of fourth order, solve y' = log10(y/(1−x)) given y(0) = 1 at x = 0.2.",7,L3,CO4
+5,9,c,"Solve dy/dx = 2e^x − y, y(0) = 2, y(0.1) = 2.010, y(0.2) = 2.040, y(0.3) = 2.090, find y(0.4) using Milne's method.",6,L2,CO4
+5,10,a,"Given dy/dx = x + |√y|, y(0) = 1. Compute y(0.4) with h = 0.2 using Euler's modified method. Perform two modifications in each stage.",7,L2,CO4
+5,10,b,"Apply Milne's predictor-corrector formulae to compute y(4.5), given that 5x dy/dx = 2 − y² and x: 4.1, 4.2, 4.3, 4.4; y: 1.0049, 1.0097, 1.0143, 1.0187.",7,L2,CO4
+5,10,c,"Using modern mathematical tools, write the code to find the solution of dy/dx = x − y² at y(0.2). Given that y(0) = 1 by Runge-Kutta 4th order method. (Take h = 0.2)",6,L3,CO5

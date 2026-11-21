@@ -28,74 +28,8 @@ class PandasStructuredDataRetriever(BaseStructuredDataRetriever):
     Thread-safe, cached structured data retriever supporting multi-condition
     numerical, relational, range, categorical, and aggregate query evaluation.
     """
-
-    PREFERRED_NUMERIC_COLS = ("marks", "score", "grade", "total", "amount", "price", "salary", "age")
-    AGGREGATE_PATTERN = re.compile(
-        r'\b(average|mean|total|count|sum|highest|lowest|min|max|minimum|maximum|statistics|top\s+\d+)\b'
-    )
-
-    def __init__(self, max_cached_tables: int = 64):
-        self.max_cached_tables = max(1, max_cached_tables)
-        self._lock = threading.RLock()
-        self._df_cache: OrderedDict[str, Dict[str, Any]] = OrderedDict()
-
-        # Telemetry metrics
-        self._cache_hits = 0
-        self._cache_misses = 0
-        self._total_queries = 0
-        self._total_query_ms = 0.0
-
-    def invalidate_cache(self, document_id: Optional[str] = None) -> None:
-        with self._lock:
-            if document_id is None:
-                self._df_cache.clear()
-            else:
-                self._df_cache.pop(document_id, None)
-
-    def _get_dataframe(self, document_id: str) -> Optional[Tuple[pd.DataFrame, List[str], List[str]]]:
-        csv_path = os.path.join(settings.processed_dir, f"{document_id}.csv")
-        if not os.path.exists(csv_path):
-            with self._lock:
-                self._df_cache.pop(document_id, None)
-            return None
-
-        try:
-            stat = os.stat(csv_path)
-            mtime = stat.st_mtime
-            size = stat.st_size
-        except OSError:
-            return None
-
-        with self._lock:
-            entry = self._df_cache.get(document_id)
-            if entry and entry["mtime"] == mtime and entry["size"] == size:
-                self._df_cache.move_to_end(document_id)
-                self._cache_hits += 1
-                return entry["df"], entry["numeric_cols"], entry["non_numeric_cols"]
-            self._cache_misses += 1
-
-        try:
-            df = pd.read_csv(csv_path)
-        except Exception as e:
-            log_event("ERROR", f"Failed to load processed CSV {csv_path}: {str(e)}")
-            return None
-
-        numeric_cols = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c])]
-        non_numeric_cols = [c for c in df.columns if c not in numeric_cols]
-
-        with self._lock:
-            self._df_cache[document_id] = {
-                "mtime": mtime,
-                "size": size,
-                "df": df,
-                "numeric_cols": numeric_cols,
-                "non_numeric_cols": non_numeric_cols,
-            }
-            self._df_cache.move_to_end(document_id)
-            while len(self._df_cache) > self.max_cached_tables:
-                self._df_cache.popitem(last=False)
-
-        return df, numeric_cols, non_numeric_cols
+    def __init__(self):
+        self._df_cache: Dict[str, pd.DataFrame] = {}
 
     def retrieve(
         self,
@@ -104,13 +38,17 @@ class PandasStructuredDataRetriever(BaseStructuredDataRetriever):
         file_name: str,
         top_k: int = 5
     ) -> List[RetrievedChunk]:
-        if top_k <= 0:
-            return []
-
-        start = time.perf_counter()
-        loaded = self._get_dataframe(document_id)
-        if not loaded:
-            return []
+        df = self._df_cache.get(document_id)
+        if df is None:
+            csv_path = os.path.join(settings.processed_dir, f"{document_id}.csv")
+            if not os.path.exists(csv_path):
+                return []
+            try:
+                df = pd.read_csv(csv_path)
+                self._df_cache[document_id] = df
+            except Exception as e:
+                log_event("ERROR", f"Failed to load processed CSV {csv_path}: {str(e)}")
+                return []
 
         df, numeric_cols, non_numeric_cols = loaded
         if df.empty:
@@ -286,7 +224,19 @@ class PandasStructuredDataRetriever(BaseStructuredDataRetriever):
                     continue
                 used_spans.append(span)
                 threshold = float(match.group(1))
-                target_col = self._resolve_target_column(query_lower, span[0], numeric_cols)
+                # Try to find relevant numeric column mentioned in query, else check all numeric columns
+                target_col = None
+                for col in numeric_cols:
+                    if col in query_lower or col.replace('_', ' ') in query_lower:
+                        target_col = col
+                        break
+                if not target_col and numeric_cols:
+                    # Common names: marks, score, salary, price, age, count
+                    for preferred in ["marks", "score", "grade", "total", "amount", "price", "salary", "count"]:
+                        if preferred in numeric_cols:
+                            target_col = preferred
+                            break
+
                 if target_col:
                     if op == '>=':
                         mask = mask & (df[target_col] >= threshold)
@@ -302,34 +252,41 @@ class PandasStructuredDataRetriever(BaseStructuredDataRetriever):
                         mask = mask & (df[target_col] == threshold)
                     conditions_found = True
 
-        # 3. Categorical value matching (OR within the same column, AND across distinct columns)
-        for col in non_numeric_cols:
-            col_series = df[col].dropna().astype(str)
-            uniques = col_series.unique()
-            matched_vals_lower = []
+        # 2. Check categorical value matching (e.g. subject == "DBMS", name == "Anu")
+        skip_cols = {"content", "topic", "subtopic", "document_name", "columns", "content_type"}
+        generic_tokens = {
+            "module 1", "module 2", "module 3", "module 4", "module 5",
+            "module-1", "module-2", "module-3", "module-4", "module-5",
+            "heading", "paragraph", "list", "example", "equation", "algorithm",
+            "pdf", "csv", "the", "and", "for", "with", "from", "that", "this"
+        }
+
+        for col in df.columns:
+            if col in skip_cols or pd.api.types.is_numeric_dtype(df[col]):
+                continue
+
+            # Only check categorical columns with reasonable unique count
+            uniques = df[col].dropna().astype(str).unique()
+            if len(uniques) > 200:
+                continue
+
             for val in uniques:
                 val_str = str(val).strip()
-                if len(val_str) >= 2:
+                if len(val_str) >= 2 and val_str.lower() not in generic_tokens:
                     pattern = r'\b' + re.escape(val_str.lower()) + r'\b'
                     if re.search(pattern, query_lower):
-                        matched_vals_lower.append(val_str.lower())
-            if matched_vals_lower:
-                mask = mask & df[col].astype(str).str.strip().str.lower().isin(matched_vals_lower)
-                conditions_found = True
-
-        # 4. Aggregate/top-N fallback when query asks for stats/top-N over whole table
-        if not conditions_found and self.AGGREGATE_PATTERN.search(query_lower):
-            base_name = os.path.splitext(file_name.lower())[0]
-            col_mentioned = any(
-                c.lower() in query_lower or c.lower().replace("_", " ") in query_lower
-                for c in df.columns
-            )
-            dataset_signal = bool(re.search(r'\b(dataset|csv|table|records|rows|students)\b', query_lower))
-            if base_name in query_lower or col_mentioned or dataset_signal:
-                conditions_found = True
+                        mask = mask & (df[col].astype(str).str.lower() == val_str.lower())
+                        conditions_found = True
 
         if conditions_found:
             filtered = df[mask]
+            # Prefer substantive content over bare headings if content_type column is present
+            if "content_type" in filtered.columns:
+                substantive = filtered[filtered["content_type"].astype(str).str.lower() != "heading"]
+                if not substantive.empty:
+                    filtered = substantive
+
+            # If multiple rows match, sort by numeric column if available (descending)
             if numeric_cols and not filtered.empty:
                 sort_col = numeric_cols[0]
                 for preferred in ("marks", "score", "total"):

@@ -1,0 +1,53 @@
+﻿Row_Type,Module,Q_No,Part,Content,Marks_M,Bloom_Level_L,Course_Outcome_C
+Header,,,,CBCS SCHEME,,,
+Header,,,,USN: (blank boxes),,,
+Header,,,,Course Code: BPOPS103/203,,,
+Header,,,,"Exam: First/Second Semester B.E./B.Tech. Degree Examination, June/July 2025",,,
+Header,,,,Subject: Principles of Programming using C,,,
+Header,,,,Time: 3 hrs.,,,
+Header,,,,Max. Marks: 100,,,
+Note,,,,"Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.",,,
+Note,,,,"2. M : Marks , L: Bloom's level , C: Course outcomes.",,,
+Module_Header,Module – 1,,,Module – 1,,,
+Question,Module – 1,Q.1,a,Explain the components of a computer with a neat diagram.,06,L2,CO1
+Question,Module – 1,Q.1,b,Explain the formatted input and output statements with suitable syntax and example.,06,L2,CO2
+Question,Module – 1,Q.1,c,"Illustrate an algorithm, flowchart and program to compute area of a circle.",08,L2,CO2
+OR,,,,OR,,,
+Question,Module – 1,Q.2,a,What is variable? What are the rules to construct a variable?,06,L2,CO2
+Question,Module – 1,Q.2,b,Identify the following as valid or invalid identifiers with justification: i) int ii) num2 iii) +add iv) a – 2 v) – sum vi) name_ _123,06,L2,CO2
+Question,Module – 1,Q.2,c,Explain the structure of C program. Write a sample program to demonstrate the components in the structure of C program.,08,L2,CO2
+Module_Header,Module – 2,,,Module – 2,,,
+Question,Module – 2,Q.3,a,Discuss the functioning of the following operators with example. i) Arithmetic ii) Relational,06,L2,CO2
+Question,Module – 2,Q.3,b,Compare between the break and continue statement.,06,L2,CO2
+Question,Module – 2,Q.3,c,Explain switch statement with syntax. Write a program to simulate simple calculator.,08,L2,CO2
+OR,,,,OR,,,
+Question,Module – 2,Q.4,a,Explain for loop with syntax and example.,06,L2,CO2
+Question,Module – 2,Q.4,b,"Explain with syntax, if and if-else statements in C program.",06,L2,CO2
+Question,Module – 2,Q.4,c,"Develop a C program that takes three coefficients (a, b and c) of quadratic equation (ax² + bx + c) as input and compute all possible roots and print them with appropriate messages.",08,L3,CO5
+Module_Header,Module – 3,,,Module – 3,,,
+Question,Module – 3,Q.5,a,Explain the syntax of function declaration and function definition with example.,06,L2,CO4
+Question,Module – 3,Q.5,b,Write a C program to swap two integers using call by value method of passing arguments to a function.,06,L2,CO3
+Question,Module – 3,Q.5,c,Explain different types of storage classes with example.,08,L2,CO3
+Page_Footer,,,,1 of 2,,,
+OR,,,,OR,,,
+Question,Module – 3,Q.6,a,Explain the declaration and initialization of 1D and 2D arrays with example.,06,L2,CO3
+Question,Module – 3,Q.6,b,Illustrate the concept of recursive function with example.,06,L2,CO4
+Question,Module – 3,Q.6,c,Write a C program to implement Bubble sort technique (ascending order).,08,L2,CO3
+Module_Header,Module – 4,,,Module – 4,,,
+Question,Module – 4,Q.7,a,Write the operations that can be performed on string using built-in functions. Explain any two functions.,08,L2,CO4
+Question,Module – 4,Q.7,b,Develop a C program to concatenate 2 strings without using built-in function.,06,L3,CO5
+Question,Module – 4,Q.7,c,Explain array of strings with an example.,06,L3,CO5
+OR,,,,OR,,,
+Question,Module – 4,Q.8,a,"Develop a program using pointer to compute the sum, mean and standard deviation of all elements stored in array of N real numbers.",08,L3,CO5
+Question,Module – 4,Q.8,b,"Describe the pointer concept such as initialization, declaration with suitable program example.",06,L3,CO3
+Question,Module – 4,Q.8,c,Explain gets( ) and puts( ) function with example.,06,L2,CO1
+Module_Header,Module – 5,,,Module – 5,,,
+Question,Module – 5,Q.9,a,What is structure? Explain the C syntax of structure declaration with example.,06,L2,CO3
+Question,Module – 5,Q.9,b,Compare structures and unions with syntax and example.,06,L2,CO3
+Question,Module – 5,Q.9,c,"Implement structures to read, write and compute average-marks of the students. List the students scoring above and below the average marks for a class of N students.",08,L3,CO5
+OR,,,,OR,,,
+Question,Module – 5,Q.10,a,Discuss the different modes of operation on files with suitable example.,08,L2,CO4
+Question,Module – 5,Q.10,b,Compare between fgets( ) and gets( ).,06,L2,CO4
+Question,Module – 5,Q.10,c,Discuss the enumerated data type. Explain the declaration and access of enumerated data type with a code in C.,06,L2,CO1
+End_Marker,,,,*****,,,
+Page_Footer,,,,2 of 2,,,

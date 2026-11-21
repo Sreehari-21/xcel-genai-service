@@ -1,0 +1,38 @@
+"module","topic","instruction","input","output"
+"Module 3","Functions Definition and Benefits","Define a function in C and state why functions are used.","","A function is a self-contained block of statements that performs a specific, well-defined task. Benefits:
+- Code Reusability: Subroutines can be called repeatedly without rewriting.
+- Modularity: Divides complex programs into smaller, manageable units.
+- Debugging Ease: Simplifies isolating and fixing bugs.
+- Readability & Teamwork: Multiple programmers can develop and test functions in parallel."
+"Module 3","Types of Functions","Distinguish between library functions and user-defined functions.","","- Library Functions: Built-in, pre-compiled functions provided by C compiler libraries (e.g., printf(), scanf(), sqrt(), abs(), pow()).
+- User-Defined Functions: Custom functions defined and written by the programmer to perform application-specific tasks (main() is also a user-defined function)."
+"Module 3","Elements of User-Defined Functions","Explain Function Declaration, Function Definition, and Function Call.","","1. Function Declaration (Prototype): Informs compiler about function name, return type, and parameter types before call; ends with semicolon (e.g., int add(int, int);).
+2. Function Definition: Contains header and executable body enclosed in braces without trailing semicolon.
+3. Function Call: Invokes the function, passing actual arguments (e.g., res = add(x, y);)."
+"Module 3","Call by Value vs Call by Reference","Compare Call by Value and Call by Reference parameter passing.","","- Call by Value: Passes copies of actual arguments to formal parameters. Changes made within the function do not affect the original variables in caller. Extra memory is used for copies.
+- Call by Reference: Passes memory addresses of variables using pointers (*). Dereferencing enables the called function to modify the caller's variables directly and return multiple values."
+"Module 3","Scope of Variables","Explain the 4 types of variable scopes in C: block, function, program, and file.","","- Block Scope: Accessible only within the enclosing block {} (local variables).
+- Function Scope: Applicable only to goto labels, accessible anywhere within enclosing function.
+- Program Scope (Global): Declared outside all functions; accessible throughout all functions in the program.
+- File Scope: Declared globally with static specifier; accessible anywhere within that translation unit (.c file), but hidden from other files."
+"Module 3","Storage Classes in C","Compare the four C storage classes: auto, register, extern, and static.","","- auto: Stored in RAM/Stack; default for local variables; local scope; block lifetime; default value is garbage.
+- register: Stored in CPU registers for fast access; local scope; block lifetime; default value is garbage; address (&) cannot be taken.
+- extern: Stored in RAM/Data segment; global scope across files; program lifetime; default value is zero.
+- static: Stored in RAM/Data segment; local or file scope; program lifetime; retains value across function calls; default value is zero."
+"Module 3","Recursion","What is recursion and what are its two required components?","","Recursion is the process where a function calls itself directly or indirectly to solve a problem. It requires:
+1. Base Case: Terminating condition that computes an immediate result without recursive call.
+2. Recursive Case: Divides problem into smaller sub-problems, calling itself and moving toward the base case.
+Uses system call stack to store return addresses and local variables."
+"Module 3","Array Definition and Address Calculation","Define an array and explain 1D array address calculation formula.","","An array is a collection of homogeneous data elements stored in contiguous memory locations, referenced by an index (subscript) starting from 0.
+Address formula for element A[k]:
+Address(A[k]) = Base_Address + w * (k - lower_bound)
+where w is element size in bytes and lower_bound is 0."
+"Module 3","Array Operations: Insertion & Deletion","Explain algorithm for inserting and deleting elements in an array.","","- Insertion: Shift elements from position POS to the right (A[i+1] = A[i]), increment element count N, and insert new value at A[POS].
+- Deletion: Shift elements after POS to the left (A[i] = A[i+1]), and decrement element count N."
+"Module 3","Searching: Linear Search vs Binary Search","Compare Linear Search and Binary Search algorithms on arrays.","","- Linear Search: Sequential comparison of key with each element from index 0 to N-1. Works on unsorted and sorted arrays; Time Complexity: O(n).
+- Binary Search: Requires sorted array. Computes mid = (low + high)/2; compares key with A[mid] and halves search space to lower or upper subarray. Time Complexity: O(log n)."
+"Module 3","2D Arrays & Row vs Column Major Mapping","Explain 2D arrays and compare row-major and column-major memory mapping formulas.","","A 2D array is an array of 1D arrays indexed as A[row][col].
+- Row-Major Order (C default): Stored row by row.
+  Address(A[i][j]) = Base_Address + w * (N * (i - 1) + (j - 1)) [for 1-based] or Base_Address + w * (N * i + j) [0-based], where N is column count.
+- Column-Major Order: Stored column by column.
+  Address(A[i][j]) = Base_Address + w * (M * (j - 1) + (i - 1)), where M is row count."

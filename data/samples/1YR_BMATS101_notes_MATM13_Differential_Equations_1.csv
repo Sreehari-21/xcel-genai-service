@@ -1,0 +1,39 @@
+"source_file","course_code","course_title","module_number","module_title","section_topic","record_type","problem_or_theorem_title","cleaned_statement_or_problem","step_by_step_working_or_notes","final_result_or_formula"
+"MATM13.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-3","Differential Equations - 1","Exact Differential Equations","Theory & Method","Exact Differential Equations & Integrating Factors","Define exact differential equation M(x,y)dx + N(x,y)dy = 0. State the condition for exactness and the methods to find integrating factors when non-exact.","1. Condition for exactness: dM/dy = dN/dx.
+2. Solution of exact DE: Integral(M dx with y constant) + Integral(terms of N free from x dy) = C.
+3. Rules for Integrating Factor (IF):
+- Rule 1: If (dM/dy - dN/dx)/N = f(x), then IF = e^(Integral f(x) dx).
+- Rule 2: If (dN/dx - dM/dy)/M = g(y), then IF = e^(Integral g(y) dy).","dM/dy = dN/dx; Solution: Integral(M dx)|_{y=c} + Integral(N_free dy) = C"
+"MATM13.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-3","Differential Equations - 1","Exact Differential Equations","Solved Problems","Solutions of Exact and Reducible to Exact Differential Equations","Solve: (1) (2x+3y-1)dx + (3x+4y-2)dy = 0, (2) (5x^4 + 3x^2*y^2 - 2xy^3)dx + (2x^3*y - 3x^2*y^2 - 5y^4)dy = 0, (3) (x^2 + y^2 + x)dx + xy dy = 0, (4) (4xy + 3y^2 - x)dx + x(x + 2y)dy = 0, (5) (y ln y)dx + (x - ln y)dy = 0.","1. dM/dy = 3 = dN/dx (exact) -> Integral (2x+3y-1)dx + Integral (4y-2)dy = x^2 + 3xy - x + 2y^2 - 2y = C.
+2. dM/dy = 6x^2*y - 6xy^2 = dN/dx -> x^5 + x^3*y^2 - x^2*y^3 - y^5 = C.
+3. dM/dy = 2y, dN/dx = y -> (dM/dy - dN/dx)/N = 1/x -> IF = e^(ln x) = x. Multiply: (x^3 + xy^2 + x^2)dx + x^2*y dy = 0 -> x^4/4 + x^2*y^2/2 + x^3/3 = C.
+4. (dM/dy - dN/dx)/N = 2/x -> IF = x^2. Solution: y*x^4 + y^2*x^3 - x^4/4 = C.
+5. (dN/dx - dM/dy)/M = -1/y -> IF = e^(-ln y) = 1/y. Multiplied equation is exact -> x ln y - (1/2)*(ln y)^2 = C.","(1) x^2 + 3xy - x + 2y^2 - 2y = C; (2) x^5 + x^3*y^2 - x^2*y^3 - y^5 = C; (3) 3x^4 + 6x^2*y^2 + 4x^3 = C; (5) x ln y - (1/2)(ln y)^2 = C"
+"MATM13.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-3","Differential Equations - 1","Linear and Bernoulli's Differential Equations","Method & Solved Problems","Bernoulli's Differential Equations Reducible to Linear Form","Solve: (1) dy/dx - y/x = 2x^2, (2) dy/dx + y/x = y^2*x, (3) dy/dx + xy = xy^3, (4) dy/dx - y tan x = y^2 sec x, (5) dy/dx + x sin(2y) = x^3 cos^2(y).","1. Linear: P = -1/x, Q = 2x^2 -> IF = 1/x -> y*(1/x) = Integral 2x dx = x^2 + C -> y = x^3 + Cx.
+2. Divide by y^2: y^(-2) dy/dx + (1/x) y^(-1) = x. Put u = y^(-1) -> -du/dx + u/x = x -> du/dx - u/x = -x -> IF = 1/x -> u/x = -x + C -> 1/(xy) + x = C.
+3. Divide by y^3: put u = y^(-2) -> du/dx - 2xu = -2x -> IF = e^(-x^2) -> u*e^(-x^2) = e^(-x^2) + C -> e^(-x^2)/y^2 = e^(-x^2) + C.
+4. Divide by y^2: put u = 1/y -> du/dx + u tan x = -sec x -> IF = sec x -> (1/y) sec x = -tan x + C.
+5. Divide by cos^2 y: sec^2 y dy/dx + 2x tan y = x^3. Put u = tan y -> du/dx + 2xu = x^3 -> IF = e^(x^2) -> tan y * e^(x^2) = (1/2)*e^(x^2)*(x^2 - 1) + C.","(1) y = x^3 + Cx; (2) 1/(xy) + x = C; (3) e^(-x^2)/y^2 = e^(-x^2) + C; (4) sec x / y + tan x = C; (5) tan y = (x^2 - 1)/2 + C*e^(-x^2)"
+"MATM13.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-3","Differential Equations - 1","Orthogonal Trajectories","Theory & Solved Problems","Orthogonal Trajectories in Cartesian and Polar Coordinates","Find orthogonal trajectories of: (1) y^2 = 4ax, (2) Show y^2 = 4a(x+a) is self-orthogonal, (3) r = a(1 - cos theta), (4) r^n = a^n sin(n*theta), (5) 2a/r = 1 - cos theta.","Cartesian method: Eliminate parameter, replace dy/dx by -dx/dy, integrate.
+1. y^2 = 4ax -> dy/dx = y/(2x). Replace dy/dx by -dx/dy: -dx/dy = y/(2x) -> 2x dx + y dy = 0 -> x^2 + y^2/2 = C (family of ellipses).
+2. y^2 = 4a(x+a) -> eliminate a to get y = 2x*y' + y*(y')^2. Replacing y' by -1/y' returns the identical differential equation -> self-orthogonal.
+Polar method: Eliminate parameter, replace dr/dtheta by -r^2 * dtheta/dr, integrate.
+3. r = a(1 - cos theta) -> (1/r) dr/dtheta = cot(theta/2). Replace: -(r) dtheta/dr = cot(theta/2) -> dr/r = -tan(theta/2) dtheta -> ln r = 2 ln cos(theta/2) + ln C -> r = C(1 + cos theta) (cardioids).
+4. r^n = a^n sin(n theta) -> OT is r^n = b^n cos(n theta).
+5. 2a/r = 1 - cos theta -> OT is r = C * sec^2(theta/2).","(1) x^2 + y^2/2 = C; (2) Self-orthogonal; (3) r = C(1 + cos theta); (4) r^n = b^n cos(n theta)"
+"MATM13.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-3","Differential Equations - 1","Applications of Differential Equations","Applied Problems","Newton's Law of Cooling Problems","1. A body originally at 80 deg C cools to 60 deg C in 20 min with surrounding air at 40 deg C. Find its temperature after 40 min.
+2. Air temp is 30 deg C. Metal ball cools from 100 deg C to 70 deg C in 15 min. How long will it take to reach 40 deg C?
+3. Water at 10 deg C takes 5 min to warm to 20 deg C at room temp 40 deg C. Find water temp after 20 min.
+4. Body heated to 110 deg C in air at 10 deg C cools to 60 deg C in 1 hr. Find additional time to cool to 30 deg C.","Model: dT/dt = -k(T - T0) -> T(t) = T0 + C*e^(-kt).
+1. T0 = 40. At t=0, T=80 -> C=40. T(20)=60 -> 60 = 40 + 40*e^(-20k) -> e^(-20k) = 0.5 -> k = 0.03465. At t=40: T = 40 + 40*e^(-40k) = 40 + 40*(0.25) = 50 deg C.
+2. T0 = 30. T(0)=100 -> C=70. T(15)=70 -> 70 = 30 + 70*e^(-15k) -> e^(-15k) = 4/7 -> k = 0.0373. For T=40: 40 = 30 + 70*e^(-kt) -> e^(-kt) = 1/7 -> t = ln(7)/0.0373 = 52.18 min.
+3. Warming: T(t) = 40 - 30*e^(-kt). T(5)=20 -> e^(-5k) = 2/3 -> k = 0.0811. At t=20: T = 40 - 30*e^(-1.622) = 34.07 deg C.
+4. T0 = 10. T(0)=110 -> C=100. T(60)=60 -> e^(-60k) = 0.5 -> k = 0.01155. For T=30: 30 = 10 + 100*e^(-kt) -> e^(-kt) = 0.2 -> t = ln(5)/0.01155 = 139.3 min. Additional time = 139.3 - 60 = 79.3 min.","(1) T(40) = 50 deg C; (2) t = 52.18 min; (3) T(20) = 34.07 deg C; (4) t_additional = 79.3 min"
+"MATM13.pdf","22MATM11","Mathematics-1 for Mechanical Engineering Stream","Module-3","Differential Equations - 1","Non-Linear Differential Equations","Solved Problems","Equations Solvable for p and Clairaut's Equation","1. Solve for p = dy/dx: (i) xy*p^2 - (x^2+y^2)p + xy = 0, (ii) p^2 + 2py cot x - y^2 = 0, (iii) y*p^2 + (x-y)p - x = 0.
+2. Clairaut's Equation y = px + f(p): (i) y = px + a/p, (ii) xp^2 + px - py - y + 1 = 0, (iii) xp^3 - yp^2 + 1 = 0, (iv) Reduce (px - y)(py - x) = 2p using X = x^2, Y = y^2.","1. (i) Factorize: (px - y)(py - x) = 0 -> p = y/x or p = x/y -> y = C1*x and y^2 - x^2 = C2. Combined: (y - C*x)(y^2 - x^2 - C) = 0.
+(ii) Quadratic formula in p: p = -y cot x +- y csc x -> dy/y = (csc x - cot x)dx and dy/y = -(csc x + cot x)dx -> y(1 + cos x) = C1 and y(1 - cos x) = C2.
+2. Clairaut's form y = px + f(p): General solution: replace p by c -> y = cx + f(c). Singular solution: differentiate w.r.t c -> x + f'(c) = 0 and eliminate c.
+(i) y = cx + a/c; c = sqrt(a/x) -> singular solution: y^2 = 4ax.
+(ii) y = px + 1/(p+1) -> GS: y = cx + 1/(c+1); SS: (y+x)^2 = 4x.
+(iii) y = px + 1/p^2 -> GS: y = cx + 1/c^2; SS: y = 1 + x^2.
+(iv) With X = x^2, Y = y^2: p = (sqrt(X)/sqrt(Y))*P -> reduces to Y = PX + 2P/(P+1) -> GS: y^2 = c*x^2 + 2c/(c+1).","Clairaut's GS: y = cx + f(c); Singular: y^2 = 4ax; Y = cX + 2c/(c+1)"

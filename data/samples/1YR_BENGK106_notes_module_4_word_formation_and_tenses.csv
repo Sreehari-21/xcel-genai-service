@@ -1,0 +1,36 @@
+"module","topic","instruction","input","output"
+"Module 4","Affixes: Prefixes and Suffixes","Define prefixes and suffixes and explain how they modify base root words.","","Affixes are bound morphemes attached to root words:
+- Prefixes: Morphemes added to the beginning of a word to alter meaning or grammatical polarity without usually changing part of speech (e.g., un- [unhappy], dis- [disobey], mis- [misspell], re- [retry], anti- [antinational], semi- [semiautomatic]).
+- Suffixes: Morphemes added to the end of a word, frequently changing the grammatical class/part of speech (e.g., -ness [noun: happiness], -ly [adverb: quickly], -able [adjective: readable], -en [verb: shorten])."
+"Module 4","Word Forms and Derivation across Parts of Speech","Illustrate how root words transition across Verb, Noun, Adjective, and Adverb forms.","","Common morphological derivations:
+- Act (Verb) -> Action (Noun) -> Active (Adjective) -> Actively (Adverb)
+- Differ (Verb) -> Difference (Noun) -> Different (Adjective) -> Differently (Adverb)
+- Protect (Verb) -> Protection (Noun) -> Protective (Adjective) -> Protectively (Adverb)
+- Rely (Verb) -> Reliance (Noun) -> Reliable (Adjective) -> Reliably (Adverb)
+- Succeed (Verb) -> Success (Noun) -> Successful (Adjective) -> Successfully (Adverb)
+- Strengthen (Verb) -> Strength (Noun) -> Strong (Adjective) -> Strongly (Adverb)"
+"Module 4","Contractions in English","Explain grammatical contractions and give examples.","","A contraction is a shortened word form created by combining two words and replacing omitted letters with an apostrophe. Examples:
+- cannot -> can't
+- did not -> didn't
+- is not -> isn't
+- we are -> we're
+- I have -> I've
+- let us -> let's
+- they will -> they'll"
+"Module 4","Tenses Overview and Structure","Summarize the 12 primary verb tenses in English across Simple, Continuous, Perfect, and Perfect Continuous aspects.","","- Present: Simple (He drives), Continuous (He is driving), Perfect (He has driven), Perfect Continuous (He has been driving).
+- Past: Simple (He drove), Continuous (He was driving), Perfect (He had driven), Perfect Continuous (He had been driving).
+- Future: Simple (He will drive), Continuous (He will be driving), Perfect (He will have driven), Perfect Continuous (He will have been driving)."
+"Module 4","Sequence of Tenses Rules","Explain the rules governing sequence of tenses in complex sentences.","","1. Rule 1: If the principal clause verb is in present/future, subordinate clause verb can take any tense appropriate to meaning ('He knows that she is working / worked / will work').
+2. Rule 2: If the principal clause verb is in the past, subordinate clause verb must be in a past tense ('He said that he would come'; 'She informed me that she had been ill').
+3. Exception to Rule 2: Universal truths, scientific facts, or habitual general truths remain in simple present ('The teacher explained that the earth revolves around the sun').
+4. Rule 3 (Purpose): Present/future in main clause takes 'may' in purpose clause; past in main clause takes 'might' ('He works hard that he may pass'; 'He worked hard that he might pass').
+5. Rule 4 (Time Clauses): In future complex sentences, time clauses starting with when, before, after, until use simple present ('I will call you when the train arrives').
+6. Rule 5 (Subjunctive): Expressions like 'as if', 'if only', 'it is time' take past subjunctive ('It is time we started studying')."
+"Module 4","Subject-Verb Agreement and Prepositional Usage","Explain tricky subject-verb agreement and dependent preposition rules.","","- Collective & Quantity Nouns: 'Some of the luggage has not arrived' ('luggage' is uncountable); 'One of the players was injured' ('one' is singular subject).
+- Dependent Prepositions: accused of theft, afraid of the dark, married to someone (not with), prefer tea to coffee, smile at something, deal with an issue, died for a cause."
+"Module 4","Discourse Markers and Sentence Linkers","Explain the role and application of discourse markers and sentence linkers.","","Discourse markers structure, connect, and indicate relationships between statements:
+- Temporal & Simultaneous: while, when, as.
+- Hypothetical & Manner: as if, as though (e.g., 'He speaks as if he were the manager').
+- Causal & Reasoning: because, since, therefore.
+- Conversational & Topic-Shifting: by the way, by and large.
+- Correlative: either...or, neither...nor."

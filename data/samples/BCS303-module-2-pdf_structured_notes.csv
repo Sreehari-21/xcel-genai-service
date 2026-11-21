@@ -1,0 +1,508 @@
+﻿document_name,module,topic,subtopic,content,page_number,content_type
+BCS303-module-2-pdf.pdf,,,,BCS303 OPERATING SYSTEMS COURSE NAME: OPERATING SYSTEMS COURSE CODE: BCS303 SEMESTER: 3RD 2022 SCHEME,1,paragraph
+BCS303-module-2-pdf.pdf,Module: 2,,,MODULE: 2,1,heading
+BCS303-module-2-pdf.pdf,Module: 2,,,NUMBER OF HOURS: 08 CONTENTS: ❖ Process Management:,1,paragraph
+BCS303-module-2-pdf.pdf,Module: 2,,,• Process Concept,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Process Scheduling,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Operations on Processes ❖ Multi-thread Programming:,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Multi-threading Model,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Threads Libraries,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Threading Issues ❖ Process Scheduling:,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Basic Concepts,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Scheduling Criteria,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Scheduling Algorithms,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Thread Scheduling,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• Multiple-processor Scheduling ❖ WEB RESOURCES:,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,• https://vtucode.in,1,list
+BCS303-module-2-pdf.pdf,Module: 2,,,Operating Systems 21CS44,2,paragraph
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,PROCESS MANAGEMENT,2,heading
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,Process Concept,2,paragraph
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,• A process is a program under execution.,2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,• Its current activity is indicated by PC (Program Counter) and the contents of the processor's registers. The Process Process memory is divided into four sections as shown in the figure below:,2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,"• The stack is used to store temporary data such as local variables, function parameters, function return values, return address etc.",2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,• The heap which is memory that is dynamically allocated during process run time,2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,• The data section stores global variables.,2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,• The text section comprises the compiled program code.,2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,"• Note that, there is a free space between the stack and the heap. When the stack is full, it grows downwards and when the heap is full, it grows upwards. Process State Figure: Process in memory.",2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,"Q) Illustrate with a neat sketch, the process states and process control block. Process State A Process has 5 states. Each process may be in one of the following states –",2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,1. New - The process is in the stage of being created.,2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,2. Ready - The process has all the resources it needs to run. It is waiting to be assigned to the processor.,2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,3. Running – Instructions are being executed.,2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,"4. Waiting - The process is waiting for some event to occur. For example, the process may be waiting for keyboard input, disk access request, inter-process messages, a timer to go off, or a child process to finish.",2,list
+BCS303-module-2-pdf.pdf,Module: 2,PROCESS MANAGEMENT,,5. Terminated - The process has completed its execution. vtucode.com PROCESS MANAGEMENT,2,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,MODULE 2,2,heading
+BCS303-module-2-pdf.pdf,Module 2: ,,,"Operating Systems 21CS44 Figure: Diagram of process state Process Control Block For each process there is a Process Control Block (PCB), which stores the process-specific information as shown below –",3,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Process State – The state of the process may be new, ready, running, waiting, and so on.",3,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Program counter – The counter indicates the address of the next instruction to be executed for this process.,3,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• CPU registers - The registers vary in number and type, depending on the computer architecture. They include accumulators, index registers, stack pointers, and general-purpose registers. Along with the program counter, this state information must be saved when an interrupt occurs, to allow the process to be continued correctly afterward.",3,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• CPU scheduling information- This information includes a process priority, pointers to scheduling queues, and any other scheduling parameters.",3,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Memory-management information – This includes information such as the value of the base and limit registers, the page tables, or the segment tables.",3,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Accounting information – This information includes the amount of CPU and real time used, time limits, account numbers, job or process numbers, and so on.",3,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• I/O status information – This information includes the list of I/O devices allocated to the process, a list of open files, and so on. The PCB simply serves as the repository for any information that may vary from process to process. Figure: Process control block (PCB) vtucode.com",3,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 CPU Switch from Process to Process Figure: Diagram showing CPU switch from process to process. Process Scheduling Scheduling Queues,4,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• As processes enter the system, they are put into a job queue, which consists of all processes in the system.",4,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• The processes that are residing in main memory and are ready and waiting to execute are kept on a list called the ready queue. This queue is generally stored as a linked list.,4,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A ready-queue header contains pointers to the first and final PCBs in the list. Each PCB includes a pointer field that points to the next PCB in the ready queue. Ready Queue and Various I/O Device Queues vtucode.com,4,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 Figure: The ready queue and various I/O device queues,5,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• A common representation of process scheduling is a queueing diagram. Each rectangular box in the diagram represents a queue. Two types of queues are present: the ready queue and a set of device queues. The circles represent the resources that serve the queues, and the arrows indicate the flow of processes in the system.",5,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• A new process is initially put in the ready queue. It waits in the ready queue until it is selected for execution and is given the CPU. Once the process is allocated the CPU and is executing, one of several events could occur:",5,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The process could issue an I/O request, and then be placed in an I/O queue.",5,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• The process could create a new subprocess and wait for its termination.,5,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The process could be removed forcibly from the CPU, as a result of an interrupt, and be put back in the ready queue. In the first two cases, the process eventually switches from the waiting state to the ready state, and is then put back in the ready queue. A process continues this cycle until it terminates, at which time it is removed from all queues. Figure: Queueing-diagram representation of process scheduling. vtucode.com",5,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 Schedulers Schedulers are software which selects an available program to be assigned to CPU.,6,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• A long-term scheduler or Job scheduler – selects jobs from the job pool (of secondary memory, disk) and loads them into the memory. If more processes are submitted, than that can be executed immediately, such processes will be in secondary memory. It runs infrequently, and can take time to select the next process.",6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The short-term scheduler, or CPU Scheduler – selects job from memory and assigns the CPU to it. It must select the new process for CPU frequently.",6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• The medium-term scheduler - selects the process in ready queue and reintroduced into the memory. Processes can be described as either:,6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• I/O-bound process – spends more time doing I/O than computations,",6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• CPU-bound process – spends more time doing computations and few I/O operations. An efficient scheduling system will select a good mix of CPU-bound processes and I/O bound processes.,6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• If the scheduler selects more I/O bound process, then I/O queue will be full and ready queue will be empty.",6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• If the scheduler selects more CPU bound process, then ready queue will be full and I/O queue will be empty. Time sharing systems employ a medium-term scheduler. It swaps out the process from ready queue and swap in the process to ready queue. When system loads get high, this scheduler will swap one or more processes out of the ready queue for a few seconds, in order to allow smaller faster jobs to finish up quickly and clear the system. Advantages of medium-term scheduler –",6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• To remove process from memory and thus reduce the degree of multiprogramming (number of processes in memory).,6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• To make a proper mix of processes (CPU bound and I/O bound) vtucode.com,6,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 Context switching,7,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• The task of switching a CPU from one process to another process is called context switching. Context-switch times are highly dependent on hardware support (Number of CPU registers).,7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Whenever an interrupt occurs (hardware or software interrupt), the state of the currently running process is saved into the PCB and the state of another process is restored from the PCB to the CPU.",7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Context switch time is an overhead, as the system does not do useful work while switching. Operations on Processes",7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Q) Demonstrate the operations of process creation and process termination in UNIX Process Creation,7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• A process may create several new processes. The creating process is called a parent process, and the new processes are called the children of that process. Each of these new processes may in turn create other processes. Every process has a unique process ID.",7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• On typical Solaris systems, the process at the top of the tree is the ‘sched’ process with PID of 0. The ‘sched’ process creates several children processes – init, pageout and fsflush. Pageout and fsflush are responsible for managing memory and file systems. The init process with a PID of 1, serves as a parent process for all user processes. A process will need certain resources (CPU time, memory, files, I/O devices) to accomplish its task. When a process creates a subprocess, the subprocess may be able to obtain its resources in two ways:",7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• directly from the operating system,7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,•  Subprocess may take the resources of the parent process. The resource can be taken from parent in two ways –,7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ The parent may have to partition its resources among its children,7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Share the resources among several children. vtucode.com,7,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 There are two options for the parent process after creating the child:,8,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Wait for the child process to terminate and then continue execution. The parent makes a wait() system call.,8,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Run concurrently with the child, continuing to execute without waiting. Two possibilities for the address space of the child relative to the parent:",8,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The child may be an exact duplicate of the parent, sharing the same program and data segments in memory. Each will have their own PCB, including program counter, registers, and PID. This is the behaviour of the fork system call in UNIX.",8,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The child process may have a new program loaded into its address space, with all new code and data segments. This is the behaviour of the spawn system calls in Windows. In UNIX OS, a child process can be created by fork() system call. The fork system call, if successful, returns the PID of the child process to its parents and returns a zero to the child process. If failure, it returns -1 to the parent. Process IDs of current process or its direct parent can be accessed using the getpid( ) and getppid( ) system calls respectively. The parent waits for the child process to complete with the wait() system call. When the child process completes, the parent process resumes and completes its execution. vtucode.com",8,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"Operating Systems 21CS44 In windows the child process is created using the function createprocess( ). The createprocess( ) returns 1, if the child is created and returns 0, if the child is not created. Process Termination",9,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• A process terminates when it finishes executing its last statement and asks the operating system to delete it, by using the exit () system call. All of the resources assigned to the process like memory, open files, and I/O buffers, are deallocated by the operating system.",9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A process can cause the termination of another process by using appropriate system call. The parent process can terminate its child processes by knowing of the PID of the child.,9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• A parent may terminate the execution of children for a variety of reasons, such as:",9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The child has exceeded its usage of the resources, it has been allocated.",9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The task assigned to the child is no longer required. • The parent is exiting, and the operating system terminates all the children. This is called cascading termination. Interprocess Communication",9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Q) What is interprocess communication? Explain types of IPC. Interprocess Communication- Processes executing may be either co-operative or independent processes.,9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Independent Processes – processes that cannot affect other processes or be affected by other processes executing in the system.,9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Cooperating Processes – processes that can affect other processes or be affected by other processes executing in the system. Co-operation among processes are allowed for following reasons –,9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Information Sharing - There may be several processes which need to access the same file. So the information must be accessible at the same time to all users.,9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Computation speedup - Often a solution to a problem can be solved faster if the problem can be broken down into sub-tasks, which are solved simultaneously (particularly when multiple vtucode.com BCS303",9,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 processors are involved.),10,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Modularity - A system can be divided into cooperating modules and executed by sending information among one another.,10,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Convenience - Even a single user can work on multiple tasks by information sharing. Cooperating processes require some type of inter-process communication. This is allowed by two models:,10,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. Shared Memory systems,10,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"2. Message passing systems. Sl No Shared Memory Message passing 1. A region of memory is shared by communicating processes, into which the information is written and read Message exchange is done among the processes by using objects. 2. Useful for sending large block of data Useful for sending small data. 3. System call is used only to create shared memory System call is used during every read and write operation. 4. Message is sent faster, as there are no system calls Message is communicated slowly.",10,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Shared Memory is faster once it is set up, because no system calls are required and access occurs at normal memory speeds. Shared memory is generally preferable when large amounts of information must be shared quickly on the same computer.",10,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Message Passing requires system calls for every message transfer, and is therefore slower, but it is simpler to set up and works well across multiple computers. Message passing is generally preferable when the amount and/or frequency of data transfers is small. vtucode.com BCS303",10,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 Shared-Memory Systems,11,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• A region of shared-memory is created within the address space of a process, which needs to communicate. Other process that needs to communicate uses this shared memory.",11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The form of data and position of creating shared memory area is decided by the process. Generally, a few messages must be passed back and forth between the cooperating processes first in order to set up and coordinate the shared memory access.",11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• The process should take care that the two processes will not write the data to the shared memory at the same time. Producer-Consumer Example Using Shared Memory,11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• This is a classic example, in which one process is producing data and another process is consuming the data.",11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The data is passed via an intermediary buffer (shared memory). The producer puts the data to the buffer and the consumer takes out the data from the buffer. A producer can produce one item while the consumer is consuming another item. The producer and consumer must be synchronized, so that the consumer does not try to consume an item that has not yet been produced. In this situation, the consumer must wait until an item is produced.",11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• There are two types of buffers into which information can be put –,11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Unbounded buffer,11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Bounded buffer,11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• With Unbounded buffer, there is no limit on the size of the buffer, and so on the data produced by producer. But the consumer may have to wait for new items.",11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• With bounded-buffer – As the buffer size is fixed. The producer has to wait if the buffer is full and the consumer has to wait if the buffer is empty. This example uses shared memory as a circular queue. The in and out are two pointers to the array. Note in the code below that only the producer changes ""in"", and only the consumer changes ""out"". First the following data is set up in the shared memory area: vtucode.com BCS303",11,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"Operating Systems 21CS44 The producer process – Note that the buffer is full when [ (in+1) % BUFFER_SIZE == out] The consumer process – Note that the buffer is empty when [ in == out] Message-Passing Systems A mechanism to allow process communication without sharing address space. It is used in distributed systems. • Message passing systems uses system calls for ""send message"" and ""receive message"". • A communication link must be established between the cooperating processes before messages can be sent. • There are three methods of creating the link between the sender and the receiver-",12,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,o,12,code
+BCS303-module-2-pdf.pdf,Module 2: ,,,Direct or indirect communication (naming),12,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,o,12,code
+BCS303-module-2-pdf.pdf,Module 2: ,,,Synchronous or asynchronous communication (Synchronization),12,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,o,12,code
+BCS303-module-2-pdf.pdf,Module 2: ,,,Automatic or explicit buffering. vtucode.com BCS303,12,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44,13,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. Naming Processes that want to communicate must have a way to refer to each other. They can use either direct or indirect communication.,13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,a) Direct communication the sender and receiver must explicitly know each other’s name. The syntax for send() and receive() functions are as follows-,13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• send (P, message) – send a message to process P",13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• receive(Q, message) – receive a message from process Q Properties of communication link:",13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A link is established automatically between every pair of processes that wants to communicate. The processes need to know only each other's identity to communicate.,13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A link is associated with exactly one pair of communicating processes,13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Between each pair, there exists exactly one link. Types of addressing in direct communication –",13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Symmetric addressing – the above-described communication is symmetric communication. Here both the sender and the receiver processes have to name each other to communicate.,13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Asymmetric addressing – Here only the sender’s name is mentioned, but the receiving data can be from any system. send (P, message) --- Send a message to process P receive (id, message). Receive a message from any process Disadvantages of direct communication – any changes in the identifier of a process, may have to change the identifier in the whole system (sender and receiver), where the messages are sent and received.",13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"b) Indirect communication uses shared mailboxes, or ports. A mailbox or port is used to send and receive messages. Mailbox is an object into which messages can be sent and received. It has a unique ID. Using this identifier messages are sent and received. Two processes can communicate only if they have a shared mailbox. The send and receive functions are –",13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• send (A, message) – send a message to mailbox A",13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• receive (A, message) – receive a message from mailbox A Properties of communication link:",13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A link is established between a pair of processes only if they have a shared mailbox vtucode.com BCS303,13,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44,14,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A link may be associated with more than two processes,14,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Between each pair of communicating processes, there may be any number of links, each link is associated with one mailbox.",14,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A mail box can be owned by the operating system. It must take steps to –,14,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• create a new mailbox,14,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• send and receive messages from mailbox,14,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• delete mailboxes.,14,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. Synchronization The send and receive messages can be implemented as either blocking or non-blocking. Blocking (synchronous) send - sending process is blocked (waits) until the message is received by receiving process or the mailbox. Non-blocking (asynchronous) send - sends the message and continues (does not wait) Blocking (synchronous) receive - The receiving process is blocked until a message is available Non-blocking (asynchronous) receive - receives the message without block. The received message may be a valid message or null.,14,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"3. Buffering When messages are passed, a temporary queue is created. Such queue can be of three capacities: Zero capacity – The buffer size is zero (buffer does not exist). Messages are not stored in the queue. The senders must block until receivers accept the messages. Bounded capacity- The queue is of fixed size(n). Senders must block if the queue is full. After sending ‘n’ bytes the sender is blocked. Unbounded capacity - The queue is of infinite capacity. The sender never blocks. vtucode.com BCS303",14,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44,15,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,MODULE 2,15,heading
+BCS303-module-2-pdf.pdf,Module 2: ,,,MULTITHREADED PROGRAMMING,15,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A thread is a basic unit of CPUutilization.,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• It consistsof,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ thread ID,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ PC,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ register-set and,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ stack.,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• It shares with other threads belonging to the same process its code-section &data-section.,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A traditional (or heavy weight) process has a single thread ofcontrol.,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• If a process has multiple threads of control, it can perform more than one task at a time. such a process is called multithreaded process Fig: Single-threaded and multithreaded processes Motivation for Multithreaded Programming",15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. The software-packages that run on modern PCs aremultithreaded.An application is implemented as a separate process with several threads of control. For ex: A word processor mayhave,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ first thread for displaying graphics,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ second thread for responding to keystrokesand,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Thirdthread for performing grammarchecking. vtucode.com BCS303 14,15,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44,16,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"2. In some situations, a single application may be required to perform several similartasks. For ex: A web-server may create a separate thread for each client requests. This allows the server to service several concurrent requests.",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,3. RPC servers aremultithreaded.,16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"▪ When a server receives a message, it services the message using separate concurrent threads.",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,4. Most OS kernels aremultithreaded;,16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"▪ Several threads operate in kernel, and each thread performs a specific task, suchasmanaging devices or interrupt handling. Benefits of Multithreaded Programming",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Responsiveness A program may be allowed to continue running even if part of it is blocked. Thus, increasing responsiveness to the user.",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Resource Sharing By default, threads share the memory (and resources) of the process to which they belong. Thus, an application is allowed to have several different threads of activity within the sameaddress-space.",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Economy Allocating memory and resources for process-creation is costly. Thus, it is more economical to create and context-switchthreads.",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Utilization of Multiprocessor Architectures In a multiprocessor architecture, threads may be running in parallel on different processors. Thus, parallelism will beincreased. MULTITHREADING MODELS",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Support for threads may be provided ateither,16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"1. The user level, for user threads or",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"2. By the kernel, for kernel threads.",16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• User-threads are supported above the kernel and are managed withoutkernelsupport. Kernel- threads are supported and managed directly by the OS.,16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Three ways of establishing relationship between user-threads &kernel-threads:,16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. Many-to-onemodel,16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. One-to-one modeland,16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,3. Many-to-manymodel. vtucode.com BCS303 15,16,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 Many-to-One Model,17,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Many user-level threads are mapped to one kernel thread. Advantages:,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"▪ Thread management is done by the thread library in user space, so it isefficient. Disadvantages:",17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ The entire process will block if a thread makes a blockingsystem-call.,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Multiple threads are unable to run in parallel onmultiprocessors.,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Forexample:,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Solaris green threads,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ GNU portable threads. Fig: Many-to-one model One-to-One Model,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Each user thread is mapped to a kernel thread. Advantages:,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ It provides more concurrency by allowing another thread to run when a thread makes a blockingsystem-call.,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Multiple threads can run in parallel on multiprocessors. Disadvantage:,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Creating a user thread requires creating the corresponding kernel thread.,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• For example:,17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"▪ Windows NT/XP/2000, Linux Fig: one-to-one model vtucode.com BCS303 16",17,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 Many-to-Many Model,18,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Many user-level threads are multiplexed to a smaller number of kernel threads. Advantages:,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Developers can create as many user threads as necessary,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ The kernel threads can run in parallel on amultiprocessor.,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"▪ When a thread performs a blocking system-call, kernel can schedule another thread for execution. Two Level Model",18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A variation on the many-to-many model is the two level-model,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Similar to M:N, except that it allows a user thread to be bound to kernelthread.",18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• forexample:,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ HP-UX,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Tru64 UNIX Fig: Many-to-many model Fig: Two-level model Thread Libraries,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• It provides the programmer with an API for the creation and management ofthreads.,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Two ways of implementation:,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. First Approach: Provides a library entirely in user space with no kernel support. All code and data structures for the library exist in the user space.,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. SecondApproach Provides a library entirely in user space with no kernel support. All code and data structures for the library exist in the user space. vtucode.com BCS303 17,18,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 Three main threadlibraries:,19,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. POSIXP threads,19,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. Win32 and,19,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,3. Java. Pthreads,19,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• This is a POSIX standard API for thread creation andsynchronization.,19,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• This is a specification for thread-behavior, not an implementation.",19,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• OS designers may implement the specification in any way theywish.,19,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Commonly used in: UNIX andSolaris. vtucode.com BCS303 18,19,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 Win32 threads,20,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Implements the one-to-onemapping,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Each threadcontains,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ A threadid,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Registerset,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Separate user and kernelstacks,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Private data storagearea,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• The register set, stacks, and private storage area are known as the context of the threads The primary data structures of a thread include:",20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ ETHREAD (executive threadblock),20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ KTHREAD (kernel threadblock),20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ TEB (thread environmentblock) Java Threads,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Threads are the basic model of program-executionin,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Java program and,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Java language.,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• The API provides a rich set of features for the creation and management of threads.,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• All Java programs comprise at least a single thread ofcontrol.,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Two techniques for creating threads:,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. Create a new class that is derived from the Thread class and override its run() method.,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. Define a class that implements the Runnable interface. The Runnable interface is,20,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,defined as follows: vtucode.com BCS303 19,20,definition
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44 THREADING ISSUES fork() and exec() System-calls,21,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• fork() is used to create a separate, duplicateprocess.",21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• If one thread in a program calls fork(),then",21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. Some systems duplicates all threads and,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. Other systems duplicate only the thread that invoked the forkO.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• If a thread invokes the exec(), the program specified in the parameter to exec() will replace the entire process including allthreads. Thread Cancellation",21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• This is the task of terminating a thread before it hascompleted.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Target thread is the thread that is to be cancelled,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Thread cancellation occurs in two differentcases:,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. Asynchronous cancellation: One thread immediately terminates the targetthread.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. Deferred cancellation: The target thread periodically checks whether it should be terminated. Signal Handling,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• In UNIX, a signal is used to notify a process that a particular event hasoccurred.",21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• All signals follow thispattern:,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. A signal is generated by the occurrence of a certainevent.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. A generated signal is delivered to aprocess.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"3. Once delivered, the signal must behandled.",21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• A signal handler is used to processsignals.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• A signal may be received either synchronously or asynchronously, depending on thesource.",21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. Synchronoussignals,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Delivered to the same process that performed the operation causing the signal.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ E.g. illegal memory access and division by 0.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. Asynchronoussignals,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Generated by an event external to a running process.,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ E.g. user terminating a process with specific keystrokes<ctrl><c>. vtucode.com BCS303 20,21,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44,22,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Every signal can be handled by one of two possiblehandlers:,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. A Default SignalHandler,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Run by the kernel when handling the signal.,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. A User-defined SignalHandler,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Overrides the default signal handler.,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• In single-threaded programs, delivering signals is simple (since signals are always delivered to a process).",22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• In multithreaded programs, delivering signals is more complex. Then, the following options exist:",22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,1. Deliver the signal to the thread to which the signal applies.,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,2. Deliver the signal to every thread in process,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,3. Deliver the signal to certain threads in the process.,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,4. Assign a specific thread to receive all signals for the process. THREAD POOLS,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• The basic idea is to,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ create a no. of threads at process-startup and,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ place the threads into a pool (where they sit and wait for work).,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Procedure:,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"1. When a server receives a request, it awakens a thread from the pool.",22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"2. If any thread is available, the request is passed to it for service.",22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"3. Once the service is completed, the thread returns to the pool.",22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Advantages:,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ Servicing a request with an existing thread is usually faster than waiting to create a thread.,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ The pool limits the no. of threads that exist at any one point.,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• No. of threads in the pool can be based on actors such as,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ no. of CPUs,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ amount of memory and,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,▪ expected no. of concurrent client-requests. THREAD SPECIFIC DATA,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Threads belonging to a process share the data of the process.,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• this sharing of data provides one of the benefits of multithreadedprogramming.,22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• In some circumstances, each thread might need its own copy of certain data. We will call such data thread-specific data.",22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• For example, in a transaction-processing system, we might service each transaction in a separatethread. vtucode.com BCS303 21",22,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44,23,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,,,"• Furthermore, each transaction may be assigned a unique identifier. To associate each thread with its unique identifier, we could use thread-specificdata. SCHEDULER ACTIVATIONS",23,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Both M:M and Two-level models require communication to maintain the appropriate number of kernel threads allocated to theapplication.,23,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• Scheduler activations provide upcallsa communication mechanism from the kernel to the threadlibrary,23,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• This communication allows an application to maintain the correct number kernel threads,23,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,• One scheme for communication between the user-thread library and the kernel is known as scheduler activation. vtucode.com BCS303,23,list
+BCS303-module-2-pdf.pdf,Module 2: ,,,Operating Systems 21CS44,24,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,PROCESS SCHEDULING,24,heading
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Basic Concepts,24,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• In a single-processor system,",24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Only one process may run at a time.,24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Other processes must wait until the CPU is rescheduled.,24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Objective ofmultiprogramming:,24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"▪ To have some process running at all times, in order to maximize CPU utilization. CPU-I/0 Burst Cycle",24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Process execution consists of a cycleof,24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ CPU execution and,24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ I/O wait,24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Process execution begins with a CPU burst, followed by an I/O burst, then another CPU burst, etc…",24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Finally, a CPU burst ends with a request to terminateexecution.",24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• An I/O-bound program typically has many short CPUbursts.,24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• A CPU-bound program might have a few long CPU bursts. Fig Alternating sequence of CPU and I/O bursts vtucode.com BCS303,24,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44 Fig: Histogram of CPU-burst durations CPU Scheduler,25,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Thisscheduler,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ selects a waiting-process from the ready-queue and,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ allocates CPU to the waiting-process.,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• The ready-queue could be a FIFO, priority queue, tree andlist.",25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The records in the queues are generally process control blocks (PCBs) of theprocesses. CPU Scheduling,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Four situations under which CPU scheduling decisions takeplace:,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. When a process switches from the running state to the waiting state. For ex; I/O request.,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. When a process switches from the running state to the ready state. For ex: when an interrupt occurs.,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,3. When a process switches from the waiting state to the ready state. For ex: completion of I/O.,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,4. When a process terminates.,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Scheduling under 1 and 4 is non- preemptive. Scheduling under 2 and 3 is preemptive. Non Preemptive Scheduling,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Once the CPU has been allocated to a process, the process keeps the CPU until it releases the CPU either",25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ by terminating or,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ by switching to the waiting state. Preemptive Scheduling,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• This is driven by the idea of prioritizedcomputation.,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Processes that are runnable may be temporarilysuspended,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Disadvantages:,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Incurs a cost associated with access toshared-data.,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Affects the design of the OSkernel. vtucode.com BCS303,25,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44 Dispatcher,26,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• It gives control of the CPU to the process selected by the short-termscheduler.,26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The functioninvolves:,26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Switchingcontext,26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Switching to user mode&,26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,3. Jumping to the proper location in the user program to restart that program,26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• It should be as fast as possible, since it is invoked during every process switch.",26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Dispatch latency means the time taken by the dispatcherto,26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ stop one process and,26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"▪ start another running. SCHEDULING CRITERIA: In choosing which algorithm to use in a particular situation, depends upon the properties of the various algorithms.Many criteria have been suggested for comparing CPU- scheduling algorithms. The criteria include the following:",26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. CPU utilization: We want to keep the CPU as busy as possible. Conceptually, CPU utilization can range from 0 to 100 percent. In a real system, it should range from 40 percent (for a lightly loaded system) to 90 percent (for a heavily used system).",26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"2. Throughput: If the CPU is busy executing processes, then work is being done. One measure of work is the number of processes that are completed per time unit, called throughput. For long processes, this rate may be one process per hour; for short transactions, it may be ten processes per second.",26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"3. Turnaround time. This is the important criterion which tells how long it takes to execute that process. The interval from the time of submission of a process to the time of completion is the turnaround time. Turnaround time is the sum of the periods spent waiting to get into memory, waiting in the ready queue, executing on the CPU, and doing I/0.",26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"4. Waiting time: The CPU-scheduling algorithm does not affect the amount of time during which a process executes or does I/0, it affects only the amount of time that a process spends waiting in the ready queue.Waiting time is the sum of the periods spent waiting in the ready queue.",26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"5. Response time:In an interactive system, turnaround time may not be the best criterion. Often, a process can produce some output fairly early and can continue computing new results while previous results are being output to the user. Thus, another measure is the time from the submission of a request until the first response is produced. This measure, called response time, is the time it takes to start responding, not the time it takes to output the response. The turnaround time is generally limited by the speed of the output device. vtucode.com BCS303",26,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44 SCHEDULING ALGORITHMS,27,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• CPU scheduling deals with the problem of deciding which of the processes in the ready-queue is to be allocated theCPU.,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Following are some schedulingalgorithms:,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. FCFS scheduling (First Come FirstServed),27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Round Robin scheduling,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,3. SJF scheduling (Shortest JobFirst),27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,4. SRT scheduling,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,5. Priority scheduling,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,6. Multilevel Queue schedulingand,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,7. Multilevel Feedback Queuescheduling FCFS Scheduling,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The process that requests the CPU first is allocated the CPUfirst.,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The implementation is easily done using a FIFOqueue.,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Procedure:,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. When a process enters the ready-queue, its PCB is linked onto the tail of thequeue.",27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"2. When the CPU is free, the CPU is allocated to the process at the queue’shead.",27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,3. The running process is then removed from the queue.,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Advantage:,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Code is simple to write & understand.,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Disadvantages:,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Convoy effect: All other processes wait for one big process to get off theCPU.,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Non-preemptive (a process keeps the CPU until it releasesit).,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,3. Not good for time-sharingsystems.,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,4. The average waiting time is generally notminimal.,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Example: Suppose that the processes arrive in the order P1, P2,P3.",27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The Gantt Chart for the schedule is asfollows:,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Waiting time for P1 = 0; P2 = 24; P3 =27 Average waiting time: (0 + 24 + 27)/3 = 17ms,27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Suppose that the processes arrive in the order P2, P3,P1. vtucode.com BCS303",27,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44,28,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The Gantt chart for the schedule is asfollows:,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Waiting time for P1 = 6;P2 = 0; P3 =3,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Average waiting time: (6 + 0 + 3)/3 = 3ms SJF Scheduling,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The CPU is assigned to the process that has the smallest next CPUburst.,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• If two processes have the same length CPU burst, FCFS scheduling is used to break thetie.",28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• For long-term scheduling in a batch system, we can use the process time limit specified by the user, as the‘length’",28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• SJF can't be implemented at the level of short-term scheduling, because there is no way to know the length of the next CPUburst",28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Advantage:,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. The SJF is optimal, i.e. it gives the minimum average waiting time for a given set of processes.",28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Disadvantage:,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Determining the length of the next CPU burst.,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• SJF algorithm may be either 1) non-preemptive or 2)preemptive.,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Non preemptiveSJF The current process is allowed to finish its CPU burst.,28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"2. PreemptiveSJF If the new process has a shorter next CPU burst than what is left of the executing process, that process is preempted. It is also known as SRTF scheduling (Shortest-Remaining-Time-First).",28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Example (for non-preemptive SJF): Consider the following set of processes, with the length of the CPU-burst time given inmilliseconds.",28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• For non-preemptive SJF, the Gantt Chart is asfollows: vtucode.com BCS303",28,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44,29,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Waiting time for P1 = 3; P2 = 16; P3 = 9; 4=0 Average waiting time: (3 + 16 + 9 + 0)/4= 7 preemptive SJF/SRTF: Consider the following set of processes, with the length of the CPU- burst time given inmilliseconds.",29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• For preemptive SJF, the Gantt Chart is asfollows:",29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The average waiting time is ((10 - 1) + (1 - 1) + (17 - 2) + (5 - 3))/4 = 26/4 =6.5. Priority Scheduling,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• A priority is associated with eachprocess.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The CPU is allocated to the process with the highestpriority.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Equal-priority processes are scheduled in FCFSorder.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Priorities can be defined either internally orexternally.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Internally-defined priorities.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Use some measurable quantity to compute the priority of a process.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"▪ For example: time limits, memory requirements, no. f open files.",29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Externally-defined priorities.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Set by criteria that are external to the OS For,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,example:,29,example
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"▪ importance of the process, political factors",29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Priority scheduling can be either preemptive or non-preemptive. 1.Preemptive The CPU is preempted if the priority of the newly arrived process is higher than the priority of the currently running process.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Non Preemptive The new process is put at the head of the ready-queue,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Advantage:,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Higher priority processes can be executed first.,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Disadvantage:,29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"▪ Indefinite blocking, where low-priority processes are left waiting indefinitely for CPU. Solution: Aging is a technique of increasing priority of processes that wait in system for a long time. vtucode.com BCS303",29,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44,30,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Example: Consider the following set of processes, assumed to have arrived at time 0, in the order PI, P2, ..., P5, with the length of the CPU-burst time given inmilliseconds.",30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The Gantt chart for the schedule is asfollows:,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The average waiting time is 8.2milliseconds. Round Robin Scheduling,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Designed especially for timesharingsystems.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• It is similar to FCFS scheduling, but with preemption.",30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• A small unit of time is called a time quantum(or timeslice).,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Time quantum is ranges from 10 to 100ms.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The ready-queue is treated as a circularqueue.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The CPUscheduler,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ goes around the ready-queue and,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ allocates the CPU to each process for a time interval of up to 1 time quantum.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• To implement: The ready-queue is kept as a FIFO queue of processes,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• CPUscheduler,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Picks the first process from theready-queue.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Sets a timer to interrupt after 1 time quantumand,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,3. Dispatches theprocess.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• One of two things will thenhappen.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. The process may have a CPU burst of less than 1 time quantum. In this case, the process itself will release the CPU voluntarily.",30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"2. If the CPU burst of the currently running process is longer than 1 time quantum, the timer will go off and will cause an interrupt to the OS. The process will be put at the tail of the ready-queue.",30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Advantage:,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Higher average turnaround than SJF.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Disadvantage:,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Better response time than SJF.,30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Example: Consider the following set of processes that arrive at time 0, with the length of the CPU-burst time given inmilliseconds. vtucode.com BCS303",30,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44,31,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The Gantt chart for the schedule is asfollows:,31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The average waiting time is 17/3 = 5.66milliseconds.,31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• The RR scheduling algorithm is preemptive. No process is allocated the CPU for more than 1 time quantum in a row. If a process' CPU burst exceeds 1 time quantum, that process is preempted and is put back in the ready- queue.",31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The performance of algorithm depends heavily on the size of the time quantum.,31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. If time quantum=very large, RR policy is the same as the FCFSpolicy.",31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"2. If time quantum=very small, RR approach appears to the users as though each of n processes has its own processor running at l/n the speed of the real processor.",31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• In software, we need to consider the effect of context switching on the performance of RR scheduling",31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. Larger the time quantum for a specific process time, less time is spend on context switching.",31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"2. The smaller the time quantum, more overhead is added for the purpose of context- switching. Fig: How a smaller time quantum increases context switches vtucode.com BCS303",31,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44 Fig: How turnaround time varies with the time quantum Multilevel Queue Scheduling,32,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Useful for situations in which processes are easily classified into different groups.,32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• For example, a common division is made between",32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ foreground (or interactive) processes and,32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ background (or batch) processes.,32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The ready-queue is partitioned into several separate queues (Figure2.19).,32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The processes are permanently assigned to one queue based on some property like,32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ memory size,32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ process priority or,32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ process type.,32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Each queue has its own scheduling algorithm. For example, separate queues might be used for foreground and background processes. Fig Multilevel queue scheduling vtucode.com BCS303",32,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44,33,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• There must be scheduling among the queues, which is commonly implemented as fixed-priority preemptive scheduling.",33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• For example, the foreground queue may have absolute priority over the background queue.",33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Time slice: each queue gets a certain amount of CPU time which it can schedule amongst its processes; i.e., 80% to foreground in RR 20% to background in FCFS Multilevel Feedback Queue Scheduling",33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• A process may move between queues,33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The basic idea: Separate processes according to the features of their CPU bursts. Forexample,33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. If a process uses too much CPU time, it will be moved to a lower-priority queue. This scheme leaves I/O-bound and interactive processes in the higher-priority queues.",33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"2. If a process waits too long in a lower-priority queue, it may be moved to a higher-priority queue This form of aging prevents starvation. . Figure 2.20 Multilevel feedback queues In general, a multilevel feedback queue scheduler is defined by the followingparameters:",33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. The number ofqueues.,33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. The scheduling algorithm for eachqueue.,33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,3. The method used to determine when to upgrade a process to a higher priorityqueue.,33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,4. The method used to determine when to demote a process to a lower priorityqueue.,33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,5. The method  used to determine  which queue  a process  will enter when  that process needs service vtucode.com BCS303,33,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44 MULTIPLE PROCESSOR SCHEDULING,34,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• If multiple CPUs are available, the scheduling problem becomes morecomplex.",34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Twoapproaches: AsymmetricMultiprocessing The basic idea is:,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• A master server is a single processor responsible for all scheduling decisions, I/O processing and other systemactivities.",34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The other processors execute only user code.,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Advantage: This is simple because only one processor accesses the system data structures, reducing the need for data sharing. Symmetric Multiprocessing The basic idea is:",34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Each processor is self-scheduling.,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• To do scheduling, the scheduler for eachprocessor",34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Examines the ready-queue and,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Selects a process to execute. Restriction: We must ensure that two processors do not choose the same process and that processes are not lost from the queue. Processor Affinity,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• In SMP systems,",34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Migration of processes from one processor to another are avoided and,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Instead processes are kept running on same processor. This is known as processor affinity.,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Two forms:,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. SoftAffinity,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"▪ When an OS try to keep a process on one processor because of policy, but cannot guarantee it will happen.",34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ It is possible for a process to migrate between processors.,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Hard Affinity,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ When an OS have the ability to allow a process to specify that it is not to migrate to other processors. Eg: Solaris OS Load Balancing,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• This attempts to keep the workload evenly distributed across all processors in an SMPsystem.,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Twoapproaches:,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. PushMigration A specific task periodically checks the load on each processor and if it finds an imbalance, it evenly distributes the load to idle processors.",34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. PullMigration An idle processor pulls a waiting task from a busy processor. vtucode.com BCS303,34,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,Operating Systems 21CS44 Symmetric Multithreading,35,paragraph
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• The basic idea:,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Create multiple logical processors on the same physical processor.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. Present a view of several logical processors to the OS.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• Each logical processor has its own architecture state, which includes general- purpose and machine-state registers.",35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Each logical processor is responsible for its own interrupt handling.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• SMT is a feature provided in hardware, notsoftware. THREAD SCHEDULING",35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• On OSs, it is kernel-level threads but not processes that are being scheduled by theOS.",35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• User-level threads are managed by a thread library, and the kernel is unaware ofthem.",35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"• To run on a CPU, user-level threads must be mapped to an associated kernel- levelthread. Contention Scope",35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Twoapproaches:,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. Process-Contention scope,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"▪ On systems  implementing  the many-to-one and many-to-many models, the thread library schedules user-level threads to run on an available LWP.",35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Competition for the CPU takes place among threads belonging to the sameprocess.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. System-Contentionscope,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ The process of deciding which kernel thread to schedule on theCPU.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Competition for the CPU takes place among all threads in thesystem.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,▪ Systems using the one-to-one model schedule threads using onlySCS. Pthread Scheduling,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Pthread API that allows specifying either PCS or SCS during threadcreation.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Pthreads identifies the following contention scopevalues:,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,1. PTHREAD_SCOPEJPROCESS schedules threads using PCSscheduling.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,2. PTHREAD-SCOPE_SYSTEM schedules threads using SCSscheduling.,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,• Pthread IPC provides following two functions for getting and setting the contention scopepolicy:,35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"1. pthread_attr_setscope(pthread_attr_t *attr, intscope)",35,list
+BCS303-module-2-pdf.pdf,Module 2: ,PROCESS SCHEDULING,,"2. pthread_attr_getscope(pthread_attr_t *attr, int*scop) vtucode.com BCS303",35,list

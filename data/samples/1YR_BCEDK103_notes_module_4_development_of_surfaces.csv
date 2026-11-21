@@ -1,0 +1,36 @@
+"module","topic","instruction","input","output"
+"Module 4","Principles of Surface Development","Explain the fundamental principles and methods used for development of lateral surfaces.","","Development is the unfolding of all lateral surfaces of a 3D solid onto a 2D plane.
+Methods:
+1. Parallel Line Development: Used for prisms and cylinders where all generators/lateral edges are parallel.
+2. Radial Line Development: Used for pyramids and cones where all edges/generators radiate from a common apex.
+3. Triangulation: Used for transition pieces and complex non-regular surfaces.
+RULE: All lengths and distances transferred to the development MUST be TRUE LENGTHS."
+"Module 4","Development of Truncated Prism","Describe parallel line development for a square or hexagonal prism cut by an inclined section plane.","Base 30mm, height 60mm, cut at 60° passing through axis.","1. Stretch-out Line: Draw horizontal baseline of length equal to perimeter (P = n * side = 4 * 30 = 120mm for square prism; 6 * 20 = 120mm for hexagon).
+2. Divide stretch-out line into n equal panels representing vertical faces (A-B-C-D-A).
+3. Project cutting points (1', 2', 3'...) horizontally from cut front view to their respective vertical edges on the development.
+4. Join intersection points with straight lines for planar faceted cuts to outline retained lateral surface."
+"Module 4","Development of Cylinder (Cut & Chimney Pipes)","Explain parallel line development of a cut vertical cylinder.","Base diameter D, height H, cut by an inclined plane.","1. Stretch-out length = Circumference = π * D (e.g., for D=40mm, L = π * 40 = 125.66mm).
+2. Divide cylinder top view circle into 12 equal sectors (a to m), and divide development stretch-out line into 12 equal divisions.
+3. Project cut points from front view horizontally to intersect corresponding division lines.
+4. Connect points using a smooth continuous curve (sine curve profile)."
+"Module 4","True Slant Length in Pyramids (True Length Construction)","Why is true slant length needed for pyramid development and how is it found?","","In radial line development, true slant edge length (O-A) forms the radius of development arc.
+If in front view a slant edge is inclined and does not lie parallel to VP in top view, its front view is foreshortened.
+To find True Length:
+1. In top view, rotate base corner 'b' around center 'o' until o-b1 is horizontal (parallel to XY line).
+2. Project b1 vertically to XY line as b1'.
+3. Connect apex o' to b1'; distance o'-b1' is the TRUE SLANT LENGTH (TL)."
+"Module 4","Radial Line Development of Pyramids","Explain radial line development of a truncated square or pentagonal pyramid.","Base side S, True slant edge L, cut by plane at angle θ.","1. With apex O as center and True Slant Length L as radius, draw an arc.
+2. Step off chord lengths equal to true base edges S (e.g., 4 chords for square, 5 for pentagon) along the arc.
+3. Connect apex O to all division points A, B, C, D... with straight lines.
+4. On the front view, project all cut points horizontally onto the TRUE LENGTH slant edge o'-b1' to get true radial distances from apex.
+5. Transfer these true distances along corresponding radial generators (O-1, O-2...) in development.
+6. Connect points with straight lines to form the truncated boundary."
+"Module 4","Development of Cones and Calculation of Subtended Sector Angle","Explain development of cone lateral surface and derive the formula for subtended angle θ.","Base radius R, Slant height L.","Development of a cone is a sector of a circle of radius equal to slant height L.
+Circumference of base circle = Arc length of sector: 2 * π * R = L * (θ in radians) = 2 * π * L * (θ / 360°).
+Formula: Subtended Angle θ = (R / L) * 360° = (Base Diameter / 2L) * 360°.
+Example: For D = 50mm (R = 25mm) and L = 65mm:
+θ = (25 / 65) * 360° ≈ 138.46°.
+Divide the 138.46° sector into 12 equal generator rays and transfer true cut distances from front view true slant edge."
+"Module 4","Development of Sheet Metal Funnels (Combined Solids)","Explain the development of a sheet metal funnel consisting of a conical frustum and a cylindrical spout.","Funnel tapering from D1 to D2 of height H1, joined to cylinder of diameter D2 and height H2 with beveled 45° cut.","A funnel is developed in two distinct joined or separate patterns:
+1. Conical Frustum (Part A): Extend slant sides to find apex O. Calculate subtended angle θ = (R / L) * 360°. Draw outer arc of radius L1 (top) and inner arc of radius L2 (bottom) across angle θ.
+2. Cylindrical Spout (Part B): Develop as rectangle of width π * D2 and height H2. If beveled at 45°, divide into 12 divisions, project cut points, and trace sinusoidal cut curve at base."

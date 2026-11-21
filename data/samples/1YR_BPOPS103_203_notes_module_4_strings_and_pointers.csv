@@ -1,0 +1,48 @@
+"module","topic","instruction","input","output"
+"Module 4","Strings in C","Define a string in C and describe its memory termination.","","A string is a sequence of characters stored in a one-dimensional character array, enclosed in double quotes (""...""), and automatically terminated with a null character ('\0', ASCII 0). For example, char str[6] = ""HELLO""; takes 6 bytes: 'H', 'E', 'L', 'L', 'O', and '\0'."
+"Module 4","Reading and Writing Strings","Compare scanf(), gets(), printf(), and puts() for string I/O.","","- scanf(""%s"", str): Reads string from stdin, terminating at the first whitespace character.
+- gets(str): Reads entire line of input including spaces until newline is encountered.
+- printf(""%s"", str): Prints string to stdout without trailing newline.
+- puts(str): Prints string to stdout and automatically appends a newline character ('\n')."
+"Module 4","String Taxonomy","Explain Fixed length vs Variable length, and Length-controlled vs Delimited strings.","","- Fixed Length: Predetermined fixed size array; wastes space if string is small, overflows if too long.
+- Variable Length: Can expand or contract to accommodate variable character counts.
+- Length-Controlled: Stores character count explicitly in metadata to control processing.
+- Delimited: Uses a specific character (delimiter) to mark string termination (C uses null character '\0')."
+"Module 4","String Operations Code Implementations","Describe standard manual string algorithms in C: Length, Case conversion, Concatenation, and Reversal.","","- Length: Loop while(str[i] != '\0') incrementing counter i.
+- Lower to Upper: If str[i] >= 'a' && str[i] <= 'z', subtract 32 from ASCII value.
+- Upper to Lower: If str[i] >= 'A' && str[i] <= 'Z', add 32 to ASCII value.
+- Concatenation: Append characters of str2 to the end of str1, then add '\0'.
+- Reversal: Two-pointer swap from left index (0) and right index (len-1) toward center."
+"Module 4","Standard <string.h> Functions","List common string handling functions in <string.h> and their syntax.","","- strlen(str): Returns character count excluding '\0'.
+- strcpy(dest, src): Copies src into dest.
+- strncpy(dest, src, n): Copies up to n characters from src to dest.
+- strcat(dest, src): Concatenates src to dest.
+- strncat(dest, src, n): Concatenates up to n characters of src to dest.
+- strcmp(s1, s2): Compares lexicographically; returns 0 if equal, <0 if s1 < s2, >0 if s1 > s2.
+- strchr(str, c): Finds first occurrence of character c in str.
+- strrchr(str, c): Finds last occurrence of character c in str.
+- strstr(str, substr): Finds first occurrence of substring in str."
+"Module 4","Array of Strings","Explain declaration and memory representation of an array of strings in C.","","An array of strings is a 2D character array where row index represents number of strings and column index represents maximum length of each string.
+Syntax: char names[20][30]; (stores up to 20 names, each max 30 chars).
+Example: char names[3][10] = {""Ram"", ""Mohan"", ""Shyam""};"
+"Module 4","Pointers Definition and Syntax","What is a pointer in C and what are the & and * operators?","","A pointer is a variable that stores the memory address of another variable.
+Syntax: data_type *ptr;
+- Address-of Operator (&): Returns memory address of a variable (e.g., p = &a;).
+- Indirection / Dereference Operator (*): Accesses or modifies value stored at pointer's address (e.g., *p = 10;)."
+"Module 4","Pointer Types: Typed, Void, NULL","Explain Typed pointers, Void/Generic pointers, and NULL pointers.","","- Typed Pointer: Declared with specific type (int *p, float *q); dereferences specific number of bytes.
+- Generic / Void Pointer (void *): Can hold address of any data type, but cannot be dereferenced without explicit typecasting: *(int *)gp.
+- NULL Pointer: Special pointer initialized to NULL (or 0) indicating it points to no valid memory address."
+"Module 4","Passing Arguments Using Pointers","Explain parameter passing to functions using pointers (Call by Reference).","","To modify caller variables inside a function:
+1. Declare formal parameters as pointers: void swap(int *a, int *b);
+2. Pass variable memory addresses from caller: swap(&x, &y);
+3. Dereference pointers in function body: int temp = *a; *a = *b; *b = temp;
+Avoids memory copying overhead and enables returning multiple results."
+"Module 4","Advantages and Disadvantages of Pointers","List the advantages and disadvantages of pointers in C.","","Advantages:
+- Direct memory manipulation and fast execution.
+- Dynamic memory allocation and deallocation.
+- Facilitates complex data structures (linked lists, trees, graphs).
+- Efficient parameter passing without duplication.
+Disadvantages:
+- Uninitialized/dangling pointers cause segmentation faults.
+- Memory leaks if dynamic memory is not freed explicitly.
+- Pointer bugs can lead to memory corruption."

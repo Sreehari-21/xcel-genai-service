@@ -1,0 +1,906 @@
+﻿filename,source_path,page_number,extraction_method,text
+MODULE 5.pdf,MODULE 5.pdf,1,direct,"Module 5 - Detailed notes on Introduction to JavaScript
+Functions, DOM, Forms, and Event
+Introduction to Web Programming (Mangalore Institute of Technology and Engineering)
+messages.pdf_cover_qr_code_label
+messages.studocu_not_sponsored_or_endorsed_by_college
+Module 5 - Detailed notes on Introduction to JavaScript
+Functions, DOM, Forms, and Event
+Introduction to Web Programming (Mangalore Institute of Technology and Engineering)
+messages.pdf_cover_qr_code_label
+messages.studocu_not_sponsored_or_endorsed_by_college
+messages.downloaded_by
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,2,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5
+ 
+MODULE 5
+Introduction to JavaScript
+Functions, DOM, Forms, and Event Handlers 
+ 
+1.1 What  Is JavaScript and What Can It Do? 
+
+JavaScript is an object-oriented, dynamically typed, scripting language. 
+
+JavaScript and Java are vastly different programming languages with different uses. 
+
+Java is a full-fledged compiled, object-oriented language, popular for its ability to run on any 
+platform with a Java Virtual Machine installed.  
+
+JavaScript is one of the world’s most popular languages, with fewer of the objectoriented features of 
+Java, and runs directly inside the browser, without the need for the JVM. 
+
+JavaScript is object oriented, almost everything in the language is an object. Ex: variables are 
+objects in that they have constructors, properties, and methods. JavaScript is dynamically typed in that 
+variables can be easily converted from one data type to another. 
+
+In a programming language such as Java, variables are statically typed, in that the data type of a 
+variable is defined by the programmer (e.g., int abc) and enforced by the compiler. With JavaScript, the type 
+of data a variable can hold is assigned at runtime and can change during runtime as well. 
+HISTORY
+•
+JavaScript was invented by Brendan Eich in 1995.
+•
+It was developed for Netscape 2, and became the ECMA-262 standard in 1997.
+•
+After Netscape handed JavaScript over to ECMA, the Mozilla foundation continued to develop 
+JavaScript for the Firefox browser. Mozilla's latest version was 1.8.5. (Identical to ES5).
+•
+Internet Explorer (IE4) was the first browser to support ECMA-262 Edition 1 (ES1).
+•
+The ECMA Technical Committee 39
+•
+In 1996, Netscape and Brendan Eich took JavaScript to the ECMA international standards 
+organization, and a technical committee (TC39) was created to develop the language.
+•
+ECMA-262 Edition 1 was released in June 1997.
+•
+When the TC39 committee got together in Oslo in 2008, to agree on ECMAScript 4, they were 
+divided into 2 very different camps:
+•
+The ECMAScript 3.1 Camp:
+•
+Microsoft and Yahoo who wanted an incremental upgrade from ES3.
+•
+The ECMAScript 4 Camp:
+•
+Adobe, Mozilla, Opera, and Google who wanted a massive ES4 upgrade.
+ Dept. of CSE, MITE, MOODBIDRI                    2022-2023 
+Page 1 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,3,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+Hello World Web Page
+•
+Program is supposed to simply print “Hello, world!” That’s the traditional Hello World program.
+•
+The program’s task is so simple, the code is short and it gives the learner an opportunity to focus on 
+the syntax basics.
+•
+ Hello web page, which displays “Hello, world!” when the user clicks the button.
+•
+You can see that there’s not much JavaScript—it’s just the code in the script container and the code 
+that follows the onclick attribute.
+•
+Buttons
+•
+There are different types of buttons, each with its own syntax. To keep things simple, we’ll start 
+with just one type of button, and here’s its syntax.
+<input type=""button""
+ value=""button-label""
+ onclick=""click-event-handler"">
+•
+As its name suggests, the input tag implements elements that handle user input. You might not think 
+of a button as user input, but it is—the user chooses to do something by clicking a button. Later, 
+we’ll introduce other user input elements (e.g., text controls and checkboxes) that also use the input 
+tag.
+•
+Buttons
+•
+The input element is used for different types of user input, and its type attribute specifies which 
+type of user input. 
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 2 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,4,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+•
+More formally, the type attribute specifies the type of control that’s being implemented, where a 
+control is a user input entity such as a button, text control, or checkbox. 
+•
+If you don’t provide a type attribute, the browser will display a text control, because that’s the 
+default type of control for the input element. 
+•
+A text control is a box that a user can enter text into, and this is what a (filled-in) text control (with a 
+prompt at its left) looks like:
+•
+Buttons
+•
+The input element’s value attribute specifies the button’s label. If you don’t provide a value 
+attribute, the button will have no label. If you want a button with no label, rather than just 
+omitting the value attribute, we recommend that you specify value="""". 
+•
+In the Hello web page, the onclick attribute’s value is JavaScript code that “handles” what’s 
+supposed to happen when the user clicks the button. 
+•
+Clicking the button is considered to be an event, so the onclick attribute’s JavaScript code is 
+known as an event handler. 
+ Functions
+•
+A JavaScript function is a block of code designed to perform a particular task.
+•
+A JavaScript function is executed when ""something"" invokes it (calls it).
+JavaScript Function Syntax
+•
+A JavaScript function is defined with the function keyword, followed by a name, followed by 
+parentheses ().
+•
+Function names can contain letters, digits, underscores, and dollar signs (same rules as variables).
+•
+The parentheses may include parameter names separated by commas:(parameter1, parameter2, ...)
+•
+The code to be executed, by the function, is placed inside curly brackets: {}
+ Functions
+•
+SYNTAX:
+function function-name(zero-or-more-parameters-separated-by-commas) {
+ statement-1;
+ statement-2;
+ …
+ last-statement;
+}
+•
+Function parameters are listed inside the parentheses () in the function definition.
+•
+Function arguments are the values received by the function when it is invoked.
+•
+Inside the function, the arguments (the parameters) behave as local variables.
+•
+ Functions
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 3 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,5,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+Function Invocation
+•
+The code inside the function will execute when ""something"" invokes (calls) the function:
+
+When an event occurs (when a user clicks a button)
+
+When it is invoked (called) from JavaScript code
+
+Automatically (self invoked)
+•
+ Functions
+Function Return
+•
+When JavaScript reaches a return statement, the function will stop executing.
+•
+If the function was invoked from a statement, JavaScript will ""return"" to execute the code after the 
+invoking statement.
+•
+The return value is ""returned"" back to the ""caller""
+•
+ Functions
+Why Functions?
+You can reuse code: Define the code once, and use it many times.
+You can use the same code many times with different arguments, to produce different results.
+Variables
+•
+A JavaScript variable is simply a name of storage location.
+•
+Example
+var x = 5;
+var y = 6;
+var z = x + y;
+In this example, x, y, and z, are variables, declared with the var keyword:
+•
+4 Ways to Declare a JavaScript Variable:
+
+Using var
+
+Using let
+
+Using const
+
+Using nothing
+•
+Always declare JavaScript variables with var, let, or const.
+•
+If you want a general rule: always declare variables with const.
+•
+If you think the value of the variable can change, use let.
+•
+The two variables price1 and price2 are declared with the const keyword. These are constant values 
+and cannot be changed. 
+•
+The variable total is declared with the let keyword.This is a value that can be changed.
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 4 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,6,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+ Identifiers
+•
+ JavaScript variables must be identified with unique names. These unique names are called 
+identifiers.
+•
+Identifiers can be short names (like x and y) or more descriptive names (age, sum, total Volume).
+•
+The general rules for constructing names for variables (unique identifiers) are:
+
+Names can contain letters, digits, underscores, and dollar signs.
+
+Names must begin with a letter.
+
+Names can also begin with $ and _.
+
+Names are case sensitive (y and Y are different variables).
+
+Reserved words (like JavaScript keywords) cannot be used as names.
+•
+JavaScript variables must be identified with unique names. These unique names are called 
+identifiers.
+•
+Identifiers can be short names (like x and y) or more descriptive names (age, sum, total Volume).
+•
+The general rules for constructing names for variables (unique identifiers) are:
+
+Names can contain letters, digits, underscores, and dollar signs.
+
+Names must begin with a letter.
+
+Names can also begin with $ and _.
+
+Names are case sensitive (y and Y are different variables).
+
+Reserved words (like JavaScript keywords) cannot be used as names.
+Client-Side Scripting 
+ 
+It refers to the client machine (i.e., the browser) running code locally rather than relying on 
+the server to execute code and return the result. 
+There are many client-side languages like Flash, VBScript, Java, and JavaScript. Some of 
+these technologies only work in certain browsers, while others require plug-ins to function. 
+ 
+ 
+Figure 1.1: Downloading and executing a client-side JavaScript script 
+ 
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 5 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,7,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+ 
+Advantages of client-side scripting: 
+•
+Processing can be offloaded from the server to client machines, there by reducing 
+the load on the server. 
+•
+The browser can respond more rapidly to user events than a request to a remote 
+server ever could, which improves the user experience. 
+•
+JavaScript can interact with the downloaded HTML in a way that the server cannot, 
+creating a user experience more like desktop software than simple HTML ever could. 
+Disadvantages of client-side scripting: are mostly related to how programmers use JavaScript in their 
+applications. Some of these include: 
+•
+There is no guarantee that the client has JavaScript enabled, meaning any required 
+functionality must be housed on the server, despite the possibility that it could be offloaded. 
+•
+The idiosyncrasies between various browsers and operating systems make it difficult
+to test for all potential client configurations. What works in one browser, may generate an 
+error in another. 
+•
+JavaScript-heavy web applications can be complicated to debug and maintain. 
+JavaScript has often been used through inline HTML hooks that are embedded in to the 
+HTML of a webpage. 
+•
+There are two other noteworthy client-side approaches to web programming. 
+1.3 Where Does JavaScript Go? 
+ 
+
+JavaScript can be linked to an HTML page in a number of ways. Just as CSS styles can be 
+inline, embedded, or external, but external is the preferred method for cleanliness and ease of 
+maintenance. 
+Inline JavaScript 
+ 
+
+Inline JavaScript includes JavaScript code directly within certain HTML attributes, such as 
+that shown in Listing1.1. 
+
+The same is true with JavaScript. In fact, inline JavaScript is much worse than inline 
+ 
+ 
+CSS. Inline JavaScript is a real maintenance nightmare, requiring maintainers to scan 
+Through almost every line of HTML looking for your inline JavaScript. 
+ 
+   
+ 
+   Listing 1.1: Inline JavaScript example            Listing 1.2: embedded JavaScript example 
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 6 
+ 
+     
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,8,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+Embedded JavaScript 
+ 
+
+Embedded JavaScript includes JavaScript code within a <script> element as shown in 
+Listing1.2.Like its equivalent in CSS, embedded JavaScript is okay for quick testing and for learning
+scenarios, but is frowned upon for normal real world pages. Like with inline JavaScript, embedded 
+scripts can be difficult to maintain External JavaScript 
+ 
+
+JavaScript supports this separation by allowing links to an external file that contains the 
+JavaScript. 
+
+This is the recommended way of including JavaScript scripts in our HTML pages. By 
+convention, JavaScript external files have the extension.js. 
+
+These external files typically contain function definitions, data definitions, and other blocks 
+of JavaScript code. 
+
+In Listing1.3, the link to the external JavaScript file is placed with in the <head> element, a s
+same as to external CSS files. While this is convention, it is in fact possible to place these links 
+anywhere within the <body> element.  
+
+We certainly recommend placing them either in the <head> element or the very bottom of 
+the <body> element. 
+
+The argument for placing external scripts at the bottom of the <body> has to do with 
+performance. A JavaScript file has to be loaded completely before the browser can begin any other 
+downloads (including images). 
+ 
+ 
+Listing 1.3: External JavaScript example 
+  
+1.4  Syntax 
+ 
+
+Since it’s a light weight scripting language. 
+
+JavaScript has some features (such as dynamic typing) that are especially helpful to the 
+novice programmer. 
+
+Features: o Everything is type sensitive, including function, class, and variable names.  
+o
+The scope of variables in blocks is not supported. This means variables declared 
+inside a loop may be accessible outside of the loop, counter to what one would expect.  
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 7 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,9,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+o
+There is a === operator, which tests not only for equality but type equivalence. o 
+Null and undefined are two distinctly different states for a variable.  o Semicolons are not 
+required, but are permitted (and encouraged).  
+o
+There is no integer type, only number, which means floating-point rounding errors 
+are prevalent even with values intended to be integers. 
+                  
+ 
+                Figure 1.7: Variable declaration and assignment      Figure 1.8: Conditional assignment 
+Variables 
+
+Variables in JavaScript are dynamically typed, meaning a variable can be an integer, And 
+then later a string, then later an object, if so desired.  
+
+This simplifies variable declarations, so that we do not require the familiar type fields like 
+int, char, and String. Instead, to declare a variables, we use the var keyword, the name, and a 
+semicolon as shown in Figure 1.7. 
+
+If we specify no value, then (being type less) the default value is undefined. 
+
+Assignment can happen at declaration-time by appending the value to the declaration, or at 
+runtime with a simple right-to-left assignment. 
+
+The conditional assignment operator, shown in Figure 1.8, can also be used to assign based 
+on condition, although its use is sometimes discouraged.
+1.5  JavaScript Objects 
+ 
+
+Objects can have constructors, properties, and methods associated with them, and are used
+very much like objects in other object-oriented languages.  
+
+There are objects that are included in the JavaScript language; we can also define our own 
+kind of objects. 
+Constructors 
+
+Normally to create a new object we use the new keyword, the classname, and () brackets 
+with n optional parameters inside, comma delimited as follows. 
+ 
+
+For some classes, shortcut constructors are defined, which can be confusing if we are not 
+aware of them. Ex, a String object can be defined with the shortcut. 
+ 
+Properties 
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 8 
+ 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,10,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+ Each object might have properties that can be accessed, depending on its definition. When a property 
+
+exists, it can be accessed using dot notation where a dot between the instance name and the property 
+references that property. 
+   
+Methods  
+
+Objects can also have methods, which are functions associated with an instance of an object.  
+
+These methods are called using the same dot notation as for properties, but instead of accessing a 
+variable, we are calling a method. 
+  
+
+Methods may produce different output depending on the object they are associated with because they
+can utilize the internal properties of the object. 
+ 
+Assignment Statements and Objects
+JavaScript assignment operator is equal (=) which assigns the value of the right-hand operand to its left-hand 
+operand. 
+That is if a = b assigns the value of b to a.
+The simple assignment operator is used to assign a value to a variable. The assignment operation evaluates 
+the assigned value. 
+Chaining the assignment operator is possible in order to assign a single value to multiple variables.
+Syntax:
+data=value
+JavaScript Objects
+A javaScript object is an entity having state and behavior (properties and method). For example: car, pen, 
+bike, chair, glass, keyboard, monitor etc.
+JavaScript is an object-based language. Everything is an object in JavaScript. JavaScript is template based 
+not class based. Here, we don't create class to get the object. But, we direct create objects.
+Creating Objects in JavaScript
+There are 3 ways to create objects.
+1.
+By object literal
+2.
+By creating instance of Object directly (using new keyword)
+3.
+By using an object constructor (using new keyword)
+1) JavaScript Object by object literal
+The syntax of creating object using object literal is given below:
+object={property1:value1,property2:value2.....propertyN:valueN}  
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 9 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,11,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                           Module_5 
+As you can see, property and value is separated by : (colon).
+Example:
+ Dept. of CSE, MITE MOODBIDRI                                    2022-2023
+Page 10 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,12,direct,"Web Technology and It’s Application                                                                                                Module_3 
+2) By creating instance of Object
+The syntax of creating object directly is given below:
+var objectname=new Object();  
+Here, new keyword is used to create object.
+Let’s see the example of creating object directly:
+3) By using an Object constructor
+Here, you need to create function with arguments. Each argument value can be assigned in the current object 
+by using this keyword.
+The this keyword refers to the current object.
+The example of creating object by object constructor is given below. 
+1.6 The Document Object Model (DOM) 
+
+Java Script is almost always used to interact with the HTML document in which it is 
+contained. As such, there needs to be some way of programmatically accessing the elements and 
+attributes within the HTML.  
+
+This is accomplished through a programming interface (API) called the Document Object 
+Model (DOM). 
+ Dept. of CSE, MITE MOODBIDRI                 2022-2023 
+Page 11 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,13,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+
+The tree structure (as shown in below figure 1.9) is formally called the DOM Tree with the 
+root, or topmost object called the Document Root. 
+
+The document object represents the whole html document.
+
+When html document is loaded in the browser, it becomes a document object.
+
+ It is the root element that represents the html document. It has properties and methods. 
+
+By the help of document object, we can add dynamic content to our web page.
+
+When a web page is loaded, the browser creates a Document Object Model of the page.
+
+The HTML DOM model is constructed as a tree of Objects:
+ 
+Figure 1.9: DOM tree 
+•
+The DOM provides different ways to access the nodes in the node tree. Here are three common 
+techniques:
+•
+1. You can retrieve the node tree’s root by using document (for the document object) in your code
+and then use the root object as a starting point in traversing down the tree.
+•
+2. You can retrieve the node that the user just interacted with (e.g. a button that was clicked) 
+and use that node object as a starting point in traversing up or down the tree.
+•
+The nodes are arranged in a hierarchical fashion, where nodes at the top contain the nodes below 
+them. The node at the top of the node tree is the document object. Using computer science 
+terminology, the node at the top of a tree is called the root node.
+•
+The term dynamic HTML refers to updating the web page’s content by manipulating the DOM’s
+nodes. 
+•
+As a web programmer, you can use the DOM’s hierarchical structure to access and update different 
+parts of the web page. 
+•
+3. You can retrieve a particular element node by calling the document object’s getElementById
+method with the element’s id value as an argument.
+Nodes 
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 12 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,14,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+ 
+
+In the DOM, each element within the HTML document is called a node.  
+
+If the DOM is a tree, then each node is an individual branch.  
+
+There are element nodes, text nodes, and attribute nodes, as shown in Figure 1.10. 
+
+All nodes in the DOM share a common set of properties and methods.  
+
+Thus, most of the tasks that we typically perform in JavaScript involve finding a node, and 
+then accessing or modifying it via those properties and methods. The most important of these are 
+shown in Table 1.3. 
+ 
+               Figure 1.10: DOM nodes                   Table 1.3: Node Object Properties 
+Document Object 
+
+The DOM document object is the root Java Script object representing the entire HTML 
+document.  
+
+It contains some properties and methods that we will use extensively in our development and
+is globally accessible as document.  
+
+The attributes of this object include some information about the page including doc type and 
+input Encoding.  
+
+Accessing the properties is  done through the dot notation. 
+ 
+
+There are some essential methods (Table 1.4) we will use all the time. They include 
+getElementByTagName() and the indispensable getElementById().  
+ 
+Table 1.4: Some Essential Document Object Methods 
+1.8 Forms 
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 13 
+ 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,15,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+To illustrate some form-related JavaScript concepts, consider the simple HTML form depicted in Listing 
+1.16. 
+ 
+Listing 1.16: A basic HTML form for a login example 
+ Forms and How They’re Processed: Client-Side Versus Server-Side
+•
+A form is a mechanism for grouping input controls (e.g., buttons, text controls, and checkboxes) 
+within a web page.
+•
+With HTML, you can implement forms and controls, but HTML won’t help you process the user’s 
+input. 
+•
+To make forms useful, you need to read the user’s input, process it, and display the results. And to do
+all that, you need JavaScript. 
+•
+The following figure shows a temperature conversion calculator.
+•
+The quantity text control at the top, the result text control at the bottom, the two list boxes at the 
+sides, and the convert button in the center. All those controls are inside a form.
+•
+Behind the scenes, the convert button has a JavaScript event handler. When the user clicks the button
+and submits the form, the event handler code reads the form’s input values, does the calculation, and 
+displays the result.
+•
+There are two basic strategies for processing a form’s input data. The calculations may occur on the 
+client side (on the browser’s computer) or on the server side (on the web server’s computer)
+•
+With server-side processing, the form input values are transmitted across the Internet to the 
+server computer. 
+•
+The server then does the calculations and transmits the answers back to the client computer. 
+The answers are in the form of a new web page or an updated version of the original web page.
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 14 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,16,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+•
+With client-side processing, there’s no need to go back and forth across the Internet with user input 
+and generated results.
+•
+ After the web page downloads, the client computer does all the work. Therefore, client-side 
+processing tends to be faster. So normally, you should use client-side processing for relatively 
+simple web pages
+•
+On the other hand, there are several reasons why server-side processing is sometimes 
+preferable:
+•
+▸ When the calculations require a lot of programming code. If client-side processing were used, 
+all the calculation code would have to be downloaded to the client, and that would slow things down.
+•
+▸ When the calculations require the use of large amounts of data, which usually means using a 
+database. With large amounts of data, you don’t want to have to download it across the Internet to the
+browser because that would slow things down. Therefore, you should keep the data on the server side
+and do all the processing there.
+•
+▸ When the code is proprietary. Proprietary code is code that gives the programmer a competitive 
+advantage. You should keep proprietary code on the server side, where it’s more difficult for a 
+competitor or hacker to access it.
+
+When the inputs and/or calculation results need to be shared by other users. In order for the data
+to be shared, it needs to be transmitted to the server so it can be later transmitted to other users.
+▸ When user information needs to be processed securely behind the scenes on the server. For example,
+credit card numbers and passwords should be processed on the server side.
+•
+The calculations are simple enough that all the programming can be done on the client side, 
+and client-side would lead to a slightly faster experience, so client-side processing is preferred. 
+•
+Be aware that some developers like to use server-side for almost all their web pages
+Form Element
+•
+An HTML form is a section of a document which contains controls such as text fields, 
+password fields, checkboxes, radio buttons, submit button, menus etc.
+•
+An HTML form facilitates the user to enter data that is to be sent to the server for processing 
+such as name, email address, password, phone number, etc. .
+•
+Why use HTML Form
+•
+HTML forms are required if you want to collect some data from of the site visitor.
+•
+HTML Form Syntax
+<form action=""server url"" method=""get|post"">  
+  //input controls e.g. textfield, textarea, radiobutton, button  
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 15 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,17,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+</form>
+•
+Although it’s legal to use input elements—like text controls and buttons—without surrounding them 
+with a form element, you’ll usually want to use a form. Here are some reasons for doing so:
+
+Forms can lead to faster JavaScript processing of the input elements. Understanding why that’s 
+the case will make sense after we explain the JavaScript code in an upcoming web page later in this 
+chapter.
+
+ Forms provide support for being able to check user input to make sure it follows a particular 
+format. That’s called input validation, and we’ll spend a considerable amount of time on it in the 
+next chapter.
+
+Forms provide the ability to add a reset button to assign all the form controls to their original 
+values. To implement a reset button, specify reset for the type attribute, like this:
+<input type=""reset"" value=""Reset"">
+•
+For example: If a user want to purchase some items on internet, he/she must fill the form such as 
+shipping address and credit/debit card details so that item can be sent to the given address.
+•
+To illustrate some form-related JavaScript concepts, consider the simple HTML form
+depicted in Listing 1.16. 
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 16 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,18,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+•
+ 
+•
+Listing 1.16: A basic HTML form for a login example 
+Controls
+FIGURE 8.6 shows some of the more popular controls and the elements used to implement them.
+•
+In the figure, note the controls in the first table that use the input element. 
+•
+the number control provides a mechanism for users to enter a number for input, and it has 
+built-in checking to make sure the input is a properly formatted number.
+•
+The password control allows the user to enter text into a box where, to help with privacy, the 
+entered characters are obscured. Typically, that means the characters display as bullets. 
+•
+The date control allows the user to enter a month-day-year value for a date. Most browsers 
+implement the date control with a drop-down calendar where the user picks a date from it.
+• FIGURE 8.7, which shows a calendar displayed after the user clicks the down arrow on the date 
+control’s top-right corner. The color control enables the user to select a color from a color picker 
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 17 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,19,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+tool.
+• the select element—the pull-down menu and list box controls.
+• Both controls allow the user to select an item(s) from a list of items.
+• The pull-down menu control normally displays just one item at a time from the list and displays 
+the rest of the list only after the user clicks the control’s down arrow.
+• On the other hand, the list box control displays multiple list items simultaneously without requiring 
+the user to click a down arrow.
+Text Control
+•
+the text control as a box that a user can enter text into. Here’s a template for the text control’s syntax:
+<input type=""text"" id=""text-box-identifier""
+ placeholder=""user-entry-description""
+ size=""box-width"" maxlength=""maximum-typed-characters“>
+•
+the input element is a void element, so there’s just one tag and no end tag. 
+•
+The preceding text control template does not include all the attributes for a text control—just
+the more important ones.
+•
+look at an example text control code fragment:
+<input type=""text"" id=""ssn""
+ placeholder=""#########"" size=""9"" maxlength=""9"">
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 18 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,20,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+•
+The text control is for storing a Social Security number, so the id attribute’s ssn value is an 
+abbreviation for Social Security number.
+•
+ What’s the purpose of the nine #’s for the placeholder attribute? Social Security numbers have nine 
+digits, so the nine #’s implicitly tell the user to enter nine digits with no hyphens.
+Attributes
+•
+the type attribute specifies the type of control. For a text control, use type=""text"". The default 
+value for the type attribute is text.
+•
+The id attribute’s value serves as an identifier for the text control, so it can be accessed with 
+JavaScript.
+•
+The placeholder attribute provides a word or a short description that helps the user to know 
+what to enter into the text control. 
+•
+The size attribute specifies the text control’s width, where the width value is an integer that 
+approximates the number of average-size characters that can fit in the box. So size=""5"" means 
+approximately 5 characters could display in the box simultaneously. The default size is 20.
+•
+The maxlength attribute specifies the maximum number of characters that can be entered in 
+the box. By default, an unlimited number of characters is allowed. Entries that exceed the box’s 
+width cause input scrolling to occur. 
+•
+The value attribute specifies an initial value for the text control. The value attribute’s value is 
+treated as user input. 
+•
+The autofocus attribute specifies that after the page has loaded, the browser engine positions 
+the cursor in the text control. 
+•
+The disabled attribute specifies that the text control cannot receive the focus, and, therefore, 
+the user cannot copy or edit the text control’s value. To disable a control, specify disabled by 
+itself. 
+•
+The readonly attribute specifies that the user can highlight the control’s value and copy it, but 
+the user cannot edit it.
+Accessing a Form’s Control Values
+•
+To access the controls that are within a form, we use the form object’s elements property. 
+•
+The elements property holds a collection of controls, where a collection is a group of items that are 
+of the same type
+•
+To access a control within the elements collection, you put quotes around the control’s id value and 
+surround the quoted value with []’s
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 19 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,21,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+•
+whenever you pass an argument to a function, you should have an associated parameter in the 
+function’s heading. Therefore, to receive the form object passed to the generateEmail function, 
+there’s a form parameter in the function’s heading, as you can see here:
+function generateEmail(form)
+•
+the form parameter in the generateEmail function’s heading. Within the generateEmail function body,
+we use the form parameter to retrieve the text control user inputs. Here’s the code for retrieving the 
+user input from the first-name text control:
+form.elements[""first""].value
+•
+first within the []’s, and first is the value for the control’s id attribute. 
+JavaScript Object Properties and HTML Element Attributes
+•
+In the form.elements[""first""].value 
+•
+code fragment shown , the value property returns the text control’s user-entered value.
+•
+If there’s no user entry, then the value of the text control’s value attribute is returned. If there’s no 
+user entry and there’s also no value attribute, then the value property holds the empty string by 
+default.
+•
+ Having a corresponding JavaScript value property for the HTML value attribute is indicative of a 
+pattern. There’s a parallel world between JavaScript properties and HTML element attributes.
+•
+Here are the corresponding JavaScript properties for a text control element object: type, placeholder,
+size, maxLength, value, autofocus, disabled, readOnly
+Control Elements’ innerHTML Property
+<p id=""email""></p>
+•
+To do that, we retrieve the p element’s object and then use its innerHTML property, like this:
+document.getElementById(""email"").innerHTML
+•
+The innerHTML property sets or returns the HTML content (inner HTML) of an element.
+•
+the innerHTML property can be used to write the dynamic html on the html document.
+•
+It is used mostly in the web pages to generate the dynamic html such as registration form, comment 
+form, links etc.
+Example of innerHTML property
+In this example, we are going to create the html form when user clicks on the button.
+In this example, we are dynamically writing the html form inside the div name having the id mylocation. 
+We are identifing this position by calling the document.getElementById() method
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 20 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"
+MODULE 5.pdf,MODULE 5.pdf,22,direct,"INTRODUCTION TO WEB PROGRAMMING                                                                                            Module_5 
+form.reset(); 
+form.elements[""first""].focus();
+•
+ The form object’s reset method reassigns the form’s controls to their original values. 
+•
+When an element object calls the focus method, the browser puts the focus on the element’s 
+control if it’s possible to do so. 
+For text control elements, like the first-name text control retrieved in the preceding code, putting 
+the focus on it means the browser positions the cursor in the text control
+ Dept. of CSE, MITE, MOODBIDRI                                   2022-2023
+Page 21 
+ 
+messages.downloaded_by
+messages.pdf_cover_qr_code_label
+lOMoARcPSD|55873084"

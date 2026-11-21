@@ -1,0 +1,55 @@
+"module","topic","instruction","input","output"
+"Module 3","Idealizations in Engineering Mechanics","Explain the idealizations used in mechanics: Particle, Rigid Body, Point Force, and Continuum.","","- Particle: A body with mass but negligible dimensions (volume near zero), where all applied forces pass through a single point (no rotation).
+- Rigid Body: An assemblage of particles where relative distances between any two points remain permanently unchanged under loading (no deformation).
+- Point Force: An idealized concentrated force assumed to act at an infinitely small point of contact.
+- Continuum: A continuous, unbroken distribution of matter ignoring discrete atomic/molecular voids."
+"Module 3","Classification of Force Systems","Classify coplanar and non-coplanar force systems with characteristics.","","1. Coplanar Forces (All lines of action lie in a single plane):
+   - Concurrent: Lines of action intersect at a common point.
+   - Non-Concurrent: Lines of action lie in the same plane but do not meet at a single point.
+   - Parallel: Lines of action are parallel (Like: same direction; Unlike: opposite directions).
+   - Collinear: Lines of action lie along the exact same straight line.
+2. Non-Coplanar Forces (Lines of action lie in three-dimensional space):
+   - Concurrent, Non-concurrent, and Parallel spatial systems."
+"Module 3","Principles of Transmissibility, Superposition, and Independence","State the fundamental principles of forces in rigid body mechanics.","","- Principle of Transmissibility: The external state of rest or motion of a rigid body remains unaltered if a force acting at a point is transmitted to act at any other point along its line of action.
+- Principle of Superposition: The net effect of a system of forces acting on a rigid body equals the vector sum of the effects of the individual forces applied separately.
+- Principle of Physical Independence: The action of any force on a body is entirely independent of the concurrent action of other forces."
+"Module 3","Parallelogram Law of Forces","State and derive the Law of Parallelogram of Forces for resultant magnitude and direction.","Two concurrent forces P and Q acting at an angle theta.","Statement: If two forces acting simultaneously at a point are represented in magnitude and direction by adjacent sides of a parallelogram drawn from that point, their resultant is represented by the diagonal passing through that point.
+Derivation:
+Let P = AB, Q = AD with angle theta. Complete parallelogram ABCD and drop perpendicular CE onto line AB.
+From right triangle AEC: AC^2 = AE^2 + CE^2 = (AB + BE)^2 + CE^2.
+Where BE = Q * cos(theta), CE = Q * sin(theta).
+R^2 = (P + Q * cos(theta))^2 + (Q * sin(theta))^2 = P^2 + 2*P*Q*cos(theta) + Q^2*(cos^2(theta) + sin^2(theta)).
+Resultant Magnitude: R = sqrt(P^2 + Q^2 + 2*P*Q*cos(theta)).
+Direction: tan(alpha) = (Q * sin(theta)) / (P + Q * cos(theta)), where alpha is angle with force P."
+"Module 3","Resolution and Composition of Coplanar Concurrent Forces","Explain the principle of resolved parts for computing the resultant of multiple concurrent forces.","","1. Resolve each force Fi into orthogonal rectangular components: Fxi = Fi * cos(theta_i), Fyi = Fi * sin(theta_i).
+2. Algebraic sum along X-axis: Sigma Fx = sum(Fxi).
+3. Algebraic sum along Y-axis: Sigma Fy = sum(Fyi).
+4. Resultant Magnitude: R = sqrt((Sigma Fx)^2 + (Sigma Fy)^2).
+5. Direction: alpha = arctan(|Sigma Fy| / |Sigma Fx|), with quadrant determined by the signs of Sigma Fx and Sigma Fy."
+"Module 3","Moment of a Force and Varignon's Theorem","Define the moment of a force and state and prove Varignon's Theorem.","","Moment of a Force: The rotational tendency produced by a force about an axis: M = Force * perpendicular distance (d).
+Varignon's Theorem (Principle of Moments): The algebraic sum of the moments of any system of coplanar forces about any point equals the moment of their resultant about the same point.
+Proof for two forces P1 and P2 with resultant R about point B:
+Take coordinate axes such that line AB is perpendicular to R. Sum of moments of individual components along AB equals component of resultant Rx multiplied by distance AB: M_B = P1*d1 + P2*d2 = AB * (P1x + P2x) = AB * Rx = R * d."
+"Module 3","Couples and Equivalent Force-Couple Systems","Define a couple, state its properties, and explain how a single force is replaced by a force-couple system.","","Couple: A pair of equal, opposite, non-collinear parallel forces separated by perpendicular distance d.
+Properties:
+- Net translational resultant is zero (Sigma F = 0); produces pure rotation.
+- Moment of couple M = F * d is constant about any point in the plane.
+Force-Couple Transformation: A force F acting at point A can be shifted to a parallel point O by introducing two equal and opposite forces F at O, resulting in an equivalent single force F at O and a couple M_O = F * d."
+"Module 3","Equilibrium Conditions and Lami's Theorem","State the equations of equilibrium and prove Lami's Theorem.","","Equations of Equilibrium:
+- Coplanar Concurrent: Sigma Fx = 0, Sigma Fy = 0.
+- Coplanar Non-Concurrent: Sigma Fx = 0, Sigma Fy = 0, Sigma M = 0.
+Lami's Theorem: If three concurrent coplanar forces acting on a body maintain equilibrium, each force is proportional to the sine of the angle between the other two forces:
+P / sin(alpha) = Q / sin(beta) = R / sin(gamma).
+Derived from the sine rule applied to the closed triangle formed by the three force vectors."
+"Module 3","Free Body Diagrams (FBD) and Roller/Hinge Support Reactions","Define Free Body Diagram (FBD) and describe reactions at roller, pinned, and fixed supports.","","FBD: An isolated graphical drawing of a body stripped of surroundings, showing all applied loads, self-weight, and support reaction forces.
+Support Reactions:
+- Roller Support: Restricts movement normal to surface; provides 1 reaction force perpendicular to the guide plane.
+- Pinned / Hinged Support: Restricts horizontal and vertical translation; provides 2 reaction components (Rx, Ry); allows rotation.
+- Fixed Support: Restricts translation and rotation; provides 2 reaction forces (Rx, Ry) and 1 reactive restraint moment (M)."
+"Module 3","Support Reactions for Statically Determinate Beams","Explain the equilibrium calculation method for simply supported and cantilever beams under point loads, UDL, and UVL.","","Conversion of Distributed Loads:
+- Uniformly Distributed Load (UDL, w kN/m over span L): Equivalent point load W = w * L acting at centroid (L/2 from ends).
+- Uniformly Varying Load (UVL, triangular load 0 to w over span L): Equivalent point load W = (1/2) * w * L acting at centroid (L/3 from larger base, 2L/3 from apex).
+Procedure:
+1. Apply Sigma Fx = 0 to solve horizontal reaction (Hinged support RAX).
+2. Take moment about one support (Sigma M_A = 0) to compute vertical reaction RB.
+3. Apply Sigma Fy = 0 to calculate RAY."

@@ -1,0 +1,100 @@
+﻿filename,source_path,page_number,extraction_method,text
+web-3(1).pdf,web-3(1).pdf,1,OCR,"First Semester B.E./B.Tech. Degree Examination, June/July 2023
+Introduction to Web Programming
+
+Time: 3 hrs. Max. Marks: 100
+
+Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.
+2M: Marks , L: Bloom's level , C: Course outcomes.
+
+Module=1 M/L Cc
+Q.1 | a. | What are the differences between HTML and XHTML? 06
+b. | Discuss the structure of HTML documents with an cxample?, 06
+¢. | Explain <p>, <a> <br> <div> <head> elements with examples. os} Li) cor]
+OR
+Q.2 | a. | What are lists? Explain different types of list. Write amHTML document to | 10| L2 | CO1
+describe an ordered list of-your five favorite movies.’ Each element of the
+list must have a nestedJfist of atleast two actors in your favorite movies.
+b. | Which tag and attributes are used to create a link? Write a program to link | 10
+any one document.
+Module —2
+Q3 | a. | Explain wo types of URL referencing techniques with suitable scripts in|] § (nl baad
+HTMLS.
+b, | Explain the role of the following semantic elements of ATMLS with syntax | 7
+and script segments :
+(i) <article> = (ii) <section> =— (iii) <aside> (iv) <mark>
+(v) <footer> (vi) <figure> (vii) <main>
+c. | List the three aims of HTMLS and also explain major themes of XHTML. 8
+OR
+Q4 | a. | Use HTMLS for performing following tasks; 8
+(i) Draw a Square using HTMLS)SVG, fill the square with green
+colorand make 6 Px brown,stroke width
+(ii) Redirecting current page to another page after 5 seconds using
+HTMLS meta tag.
+b, | List the elements and attributes that support web applications, 6
+c. | Explain client-side grapbies with <canvas> 6
+Module - 3
+Q.5 | a. | Explain the head of ‘cascade’ in CSS. Illustrate 3 principles of cascade with | 7
+suitable CSS script segments
+b. | What are selectors? List and explain’selectors with an example. 7
+c. | What are thewuse-of <span> and <div> tags? 6
+OR
+Q.6 | a. | Create a web page using HTML and CSS with tabular layout 10) L3) CO3
+if VTU Exe
+}nlame : Scare
+ven: ail
+pated:
+tae |
+Fig Q6(a) |
+b. | Illustrate border properties, padding property and margin property. 10 | L3 | CO3
+
+tat?"
+web-3(1).pdf,web-3(1).pdf,2,OCR,"BPLCK105A/BPI
+
+Module - 4
+
+Or |= Explain the following attributes with respect to table cell.spacing and cell
+padding, align and valig
+
+|__| b. | Recall pseudo-class selectorinCSS?_ dS
+Create HTML document to describe a table with the following contents:
+The column of the table must have the headings, pine, maple, oak and fir.
+The row must have the labels average height, average width, typical
+lifespan and leaf type. Fill the data cells with some values.
+
+How to display the image on web page? What are its attributes? Create a
+XHTML document that includesat least 2 image and enough text to
+precode the images, flow around:them (one on the left and one‘on the right)
+and continue after the last image.
+
+What are frames? What is use of <frameset> tag? Write a HTML document
+to display one frame and then load main page into separate frame.
+
+What are Java script.events? Discuss the three java script event handler
+roaches.
+
+Write a Java Script program that on clicking a button, display scrolling text
+
+which moves from left to right with a small delay.
+
+Differentiate the working of client-side and server-side’ scripts with neat
+
+diagram.
+
+What are forms? What are-the different methods ofvaccessing a form’s
+
+control values available?
+
+Develop HTML document that has a form with 2 text boxes to collect
+
+username and address» Table with heading»product name, price and
+
+quantity. The values are 2, 100-watt light bulb $2.39, 4, 200-watt light bulb
+
+$4.29, 8, 100-watt.light bulb $6.03 andalso a collection of 3 radio buttons
+
+that are labeled as Visa, Master card and Discover. It also contains submit
+
+and reset buttons.
+
+Fees"

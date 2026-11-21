@@ -13,7 +13,7 @@ A production-ready, modular **Retrieval-Augmented Generation (RAG) Microservice*
                                                    │ HTTP REST (/api/v1)
                                                    ▼
                            ┌───────────────────────────────────────────────┐
-                           │       Xcel RAG FastAPI Microservice (8000)    │
+                           │       Xcel RAG FastAPI Microservice (8001)    │
                            │   Service Auth (X-API-Key / Bearer Token)     │
                            └───────────────────────┬───────────────────────┘
                                                    │
@@ -64,7 +64,8 @@ A production-ready, modular **Retrieval-Augmented Generation (RAG) Microservice*
 - **Persistent Trace & Conversation Store**: Stores sanitized query execution traces in SQLite accessible via `GET /api/v1/query/{request_id}/trace` for developer diagnostics and observability.
 - **Internal Service Authentication**: Configurable `SERVICE_API_KEY` supporting `X-API-Key` or `Authorization: Bearer <key>` headers to protect service-to-service communication.
 - **Backend Integration Ready**: Includes a reference Python client (`integration/backend_client_example.py`) demonstrating health checks, uploads, hybrid queries, and trace inspection for other backend teams.
-- **Interactive Web Dashboard**: React 18 + Vite dark-mode glassmorphic interface with drag-and-drop ingestion, source citation badges, and developer pipeline modal.
+- **Interactive Terminal Chat Client**: Lightweight, dependency-minimal Python CLI (`scripts/cli_chat.py`) supporting interactive multi-turn dialogue, citations display, slash commands (`/help`, `/clear`, `/status`, `/scope`), and connection resilience.
+- **Archived Web Dashboard**: The legacy React 18 + Vite frontend is preserved in `archive/frontend/` for reference.
 
 ---
 
@@ -78,13 +79,15 @@ xcel/
 │   │   ├── api/
 │   │   │   ├── v1/
 │   │   │   │   ├── health.py               # /api/v1/health & /health
-│   │   │   │   ├── documents.py            # /api/v1/documents, upload, and delete
+│   │   │   │   ├── generate.py             # POST /api/v1/generate (MIRA inference API)
+│   │   │   │   ├── documents.py            # /api/v1/documents, upload, sync, and delete
 │   │   │   │   └── query.py                # /api/v1/query & /api/v1/query/{id}/trace
 │   │   │   ├── upload.py                   # Legacy /upload/* routes (backwards compatible)
 │   │   │   ├── query.py                    # Legacy /query route
 │   │   │   └── documents.py                # Legacy /documents routes
 │   │   ├── services/
-│   │   │   ├── ingestion_service.py        # Unified PDF/CSV ingestion pipeline
+│   │   │   ├── watcher_service.py          # Background filesystem watcher & startup sync
+│   │   │   ├── ingestion_service.py        # Unified PDF/CSV ingestion pipeline with SHA-256
 │   │   │   ├── pdf_service.py              # PyMuPDF extractor (headings, tables, text)
 │   │   │   ├── chunking_service.py         # Structure-aware recursive chunker
 │   │   │   ├── csv_service.py              # Schema detection & row serializer
@@ -108,13 +111,13 @@ xcel/
 │   │       └── logging.py                  # Structured stage-based logger
 │   └── requirements.txt                    # Python dependencies
 │
-├── frontend/                               # React 18 + Vite Web Dashboard
-│   ├── src/
-│   │   ├── components/                     # Sidebar, ChatArea, SourceCard, Visualizer
-│   │   ├── services/api.js                 # API client wrapper with trace fetch
-│   │   ├── App.jsx                         # Main dashboard orchestrator
-│   │   └── index.css                       # Dark-mode styling
-│   └── vite.config.js                      # Vite proxy to backend
+├── scripts/
+│   ├── cli_chat.py                         # Interactive Terminal Chat Client
+│   ├── build_reports.py                    # Training & implementation report builder
+│   └── report_data.py                      # Architecture audit data generator
+│
+├── archive/
+│   └── frontend/                           # Archived React 18 + Vite Web Dashboard
 │
 ├── integration/
 │   └── backend_client_example.py           # Reference client for other backend teams
@@ -184,41 +187,68 @@ OLLAMA_MODEL=qwen2.5:7b
 ```
 
 #### Microservice Authentication (Optional)
-To require backend authentication, set a key:
+To require backend authentication for MAIRA integration, set a key:
 ```env
-SERVICE_API_KEY=your-secure-internal-team-key
-```
-
-### Step 3: Install Frontend Dependencies
-
-```bash
-cd frontend
-npm install
-cd ..
+GENAI_SERVICE_KEY=your-secure-internal-team-key
 ```
 
 ---
 
 ## 5. Running the Application
 
-### Start the GenAI Microservice (Backend)
+### 1. Start the GenAI Microservice (Backend)
 
 ```bash
 source .venv/bin/activate
-PYTHONPATH=backend uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+PYTHONPATH=backend uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 ```
 
-* Interactive Swagger UI: [http://localhost:8000/docs](http://localhost:8000/docs)
-* Health Check: [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
+* **Target Microservice Address:** [http://127.0.0.1:8001](http://127.0.0.1:8001)
+* **Interactive Swagger UI:** [http://localhost:8001/docs](http://localhost:8001/docs)
+* **Microservice Health Check:** [http://localhost:8001/api/v1/health](http://localhost:8001/api/v1/health)
+* **Automatic Document Ingestion:** The background filesystem watcher starts automatically on boot and monitors [`data/uploads/`](data/uploads/) for new or modified PDF and CSV files.
 
-### Start the Frontend Web UI
+### 2. Launch the Terminal Chat Interface (CLI)
+
+In a separate terminal window, launch the interactive CLI client:
 
 ```bash
-cd frontend
-npm run dev
+source .venv/bin/activate
+PYTHONPATH=backend:. python3 scripts/cli_chat.py
 ```
 
-* Dashboard UI: [http://localhost:5173](http://localhost:5173)
+#### CLI Configuration & Options
+You can configure the backend URL and optional authentication key via environment variables or command-line flags:
+
+```bash
+# Using environment variables:
+export XCEL_API_URL="http://localhost:8000"
+export XCEL_API_KEY="your-optional-service-key"
+python3 scripts/cli_chat.py
+
+# Using CLI arguments:
+python3 scripts/cli_chat.py --url http://localhost:8000 --scope hybrid --top-k 8
+```
+
+#### Interactive Commands
+* `/help` — Display command cheat-sheet and usage instructions.
+* `/clear` — Clear in-memory conversation history and begin a fresh session.
+* `/status` — Query `/api/v1/health` and display collection statistics and Ollama model connectivity.
+* `/scope <hybrid|pdf|csv>` — Switch retrieval filter dynamically on the fly.
+* `/history` — Review current session conversation turns.
+* `/exit` or `/quit` — Exit the chat client.
+
+---
+
+### Archived React Web UI (Optional)
+
+The legacy React 18 + Vite frontend is preserved in [`archive/frontend/`](archive/frontend/). It is not required for daily development or inference operations, but can be started if desired:
+
+```bash
+cd archive/frontend
+npm install
+npm run dev
+```
 
 ---
 

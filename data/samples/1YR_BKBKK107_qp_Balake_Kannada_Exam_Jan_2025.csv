@@ -1,0 +1,51 @@
+﻿Question_No,Question,Option_A,Option_B,Option_C,Option_D,Correct_Answer
+1,Translate the following English sentence into Kannada sentence: Who are they?,Neenu yaaru,Avaru yaaru,Avaru yelli,Avaru Enu,Avaru yaaru
+2,Translate the following English sentence into Kannada sentence: What is her Name?,Avalu yaru,Avana hesarenu,Avala hesarenu,Ninna hesarenu,Avala hesarenu
+3,Translate the following English sentence into Kannada sentence: This is my Nation,Idu Avara desha,Idu Nanna desha,Adu Ninna desha,Idu Ninna desha,Idu Nanna desha
+4,Translate the following English sentence into Kannada sentence: What is your name?,Avala hesarenu,Avana Hesaru Enu?,Ninna hesarenu,Nanna Hesaru Enu?,Ninna hesarenu
+5,Translate the following English sentence into Kannada sentence: This is my Pen,Idu Nanna Pustaka,Idu Avara vastu,Idu Nanna desha,Idu Nanna Lekhani,Idu Nanna Lekhani
+6,Fill in the blank for the given English words into Kannada meaning: Big,Udda,agala,Dappa,Chikka / Dodda,Dodda
+7,Fill in the blank for the given English words into Kannada meaning: Salty,huLi,Uppu,Khara,Sihi,Uppu
+8,Fill in the blank for the given English words into Kannada meaning: Simple,Kathina,Tappu,Sarala,Khasagi,Sarala
+9,Fill in the blank for the given English words into Kannada meaning: Daily,Nale,Nenne,Nadiddu,Dina Nitya,Dina Nitya
+10,Fill in the blank for the given English words into Kannada meaning: Dignity,Samasye,Ghanathe,Sari,Olleya,Ghanathe
+11,Write the Kannada Vocabulary for the following English words: Child,naavu,Avaru,Magu,vidyarthi,Magu
+12,Write the Kannada Vocabulary for the following English words: Plant,Mara,Gida,Hoove,Rembe,Gida
+13,Write the Kannada Vocabulary for the following English words: Story,Kate,Angadi,Mane,Kavana,Kate
+14,Write the Kannada Vocabulary for the following English words: Where,Enu,Eke,yaaru,Elli,Elli
+15,Write the Kannada Vocabulary for the following English words: Bad,hosa,Naataka,Ketta,Olleya,Ketta
+16,Translate the following Kannada words into English: Maga,Father,Sister,Daughter,Son,Son
+17,Translate the following Kannada words into English: Mane,Temple,House,Church,Hospital,House
+18,Translate the following Kannada words into English: Kempu BaNNa,Black colour,Red colour,White colour,Green colour,Red colour
+19,Translate the following English words into Kannada: We,Naavu,Namma,Namage,Nimage,Naavu
+20,Translate the following English words into Kannada: This,Adu,Alli,Idu,Both (a) and (b),Idu
+21,Translate the following English words into Kannada: He,Avanu,Avalu,Naanu,Neenu,Avanu
+22,"Match the following: White [i: Hudugi, ii: Sihi, iii: Granthalaya, iv: Bili, v: Magalu]",i,ii,iii,iv,iv
+23,"Match the following: Girl [i: Hudugi, ii: Sihi, iii: Granthalaya, iv: Bili, v: Magalu]",i,ii,iii,iv,i
+24,"Match the following: Daughter [i: Hudugi, ii: Sihi, iii: Granthalaya, iv: Bili, v: Magalu]",i,ii,iv,v,v
+25,"Match the following: Sweet [i: Hudugi, ii: Sihi, iii: Granthalaya, iv: Bili, v: Magalu]",i,ii,iii,iv,ii
+26,"Match the following: Library [i: Hudugi, ii: Sihi, iii: Granthalaya, iv: Bili, v: Magalu]",i,ii,iii,iv,iii
+27,Write appropriate words for the following: Mother,Huduga,Hudugi,Taayi / Amma,Tande,Taayi / Amma
+28,Write appropriate words for the following: Festival,Maduve,Habba,Oota,Raste,Habba
+29,Write appropriate words for the following: Bitter,Sihi,Khaara,Uppu,Kahi,Kahi
+30,Write appropriate words for the following: Holiday,Mara,Raje,Nagu,Ooru,Raje
+31,Write appropriate words for the following: Town,Halli,Angadi,Nagara,Rajya,Nagara
+32,Translate the following Kannada words as per model (Kacheri -> Kacheriyalli): Mane,Maneyalli,Maneyinda,Maneyalli,Mane,Maneyalli
+33,Translate the following Kannada words as per model (Kacheri -> Kacheriyalli): Angadi,Angadiyalli,Angadihattira,Angadiyage,Angadiyolage,Angadiyalli
+34,How would you write 'This is my Book' in Kannada?,Adu Nanna pustaka,idu nanna pustaka,Idu Avaru pustaka,idu nannadu,idu nanna pustaka
+35,How would you write 'what is this' in Kannada?,Idu elli,Idu yarige,Idu Enu / Idu yavudu,Idu Avaradu,Idu Enu / Idu yavudu
+36,How would you write Fruit in Kannada,Hoovu,Ele,HaNNu,BaNNa,HaNNu
+37,How would you write 'why sir' in Kannada?,Elli sir,Yaake Saar,Hogi Saar,Banni Saar,Yaake Saar
+38,What is the meaning of 'Student' in Kannada?,Huduga,Vidyarthi,Jana,Makkalu,Vidyarthi
+39,How would you write 'don't' in Kannada?,Beku,Beke,Beda,Illa,Beda
+40,How would you write 'Marriage' in Kannada?,Habba,Maduve,Sabhe,Prarthane,Maduve
+41,Write the English word for the following: Chikka,Big,Huge,Small,House,Small
+42,Write the English word for the following: PaaTa,Story,Lesson,Song,Drink,Lesson
+43,Write the English word for the following: aNNa,Sister,Mother,Father,Elder Brother,Elder Brother
+44,Write the English word for the following: Ketta,Good,Bad,New,Big,Bad
+45,Write the English word for the following: Huduga,Son,Boy,Daughter,Sister,Boy
+46,"Match the following: Fruit [i: Vaidya, ii: Desha, iii: Mara, iv: Hannu, v: Hoovu]",i,ii,iii,iv,iv
+47,"Match the following: Tree [i: Vaidya, ii: Desha, iii: Mara, iv: Hannu, v: Hoovu]",i,ii,iii,iv,iii
+48,"Match the following: Flower [i: Vaidya, ii: Desha, iii: Mara, iv: Hannu, v: Hoovu]",i,iii,iv,v,v
+49,"Match the following: Doctor [i: Vaidya, ii: Desha, iii: Mara, iv: Hannu, v: Hoovu]",i,ii,iii,v,i
+50,"Match the following: Country [i: Vaidya, ii: Desha, iii: Mara, iv: Hannu, v: Hoovu]",i,ii,iv,v,ii

@@ -1,0 +1,71 @@
+"module","topic","instruction","input","output"
+"Module 1","Definition and Broad Scope of Civil Engineering","Define Civil Engineering according to ASCE and describe its primary disciplines.","","According to the American Society of Civil Engineers (ASCE), Civil Engineering is the profession in which knowledge of the mathematical and physical sciences gained by study, experience, and practice is applied with judgment to develop ways to utilize economically the materials and forces of nature for the progressive well-being of man.
+Disciplines include:
+1. Surveying: Science of map making, measuring horizontal/vertical distances and angles.
+2. Structural Engineering: Analysis, design, and proportioning of structural members for safety and economy.
+3. Geotechnical Engineering: Study of soil and rock mechanics and foundation design.
+4. Hydraulics & Water Resources: Mechanics of water flow, dams, irrigation channels, and water supply.
+5. Transportation Engineering: Planning, design, and maintenance of roadways, railways, waterways, and airways.
+6. Environmental Engineering: Pollution control, water treatment, wastewater management, and public health.
+7. Construction Planning & Project Management: Scheduling, cost estimation, and resource allocation."
+"Module 1","Surveying Classifications and Instruments","Explain the classifications of surveying based on area extent, terrain, and purpose.","","1. Based on Area Extent:
+   - Plane Surveying: Treats small areas as a flat horizontal plane, ignoring the earth's curvature.
+   - Geodetic Surveying: Accounts for the true spheroidal curvature of the earth over large areas, utilizing spherical trigonometry.
+2. Based on Terrain:
+   - Land Surveying: Establishes property lines and corner monuments.
+   - Topographic Surveying: 3D mapping using contour lines to portray relief and elevations.
+   - Hydrographic Surveying: Depth and bed mapping of water bodies for navigation.
+3. Based on Purpose:
+   - Engineering, Mining, Military, Geological, and Archaeological surveys.
+Instruments: Conventional (chain, tape, leveling staff, theodolite) and modern electronic instruments (Electronic Distance Meters - EDM, Total Stations)."
+"Module 1","Geotechnical Engineering Branches","Describe the branches of Geotechnical Engineering.","","1. Soil Mechanics & Foundation Engineering: Studies physical/engineering properties of soil and designs footings to safely transfer super-structural loads based on Safe Bearing Capacity (SBC).
+2. Rock Mechanics: Analyzes deformation, strength, creep, and elasticity of rock strata.
+3. Tunneling and Deep Cuts: Planning, specification, and safety supervision for underground transit and utility tunnels.
+4. Soil Stabilization & Ground Improvement: Artificial techniques (compaction, chemical grouting) to increase load bearing capacity and reduce swelling/shrinkage."
+"Module 1","Hydraulics and Water Resources Engineering","Explain the role of Hydraulics, Pascal's Law, and Irrigation Engineering.","","Hydraulics studies the mechanics and flow characteristics of fluids through open channels, pipes, and control structures (valves, dams, turbines). It relies on Pascal's Law (applied liquid pressure is transmitted equally in all directions: Force = Pressure * Area), utilized in hydraulic jacks, lifts, and automotive brakes.
+Water Resources & Irrigation Engineering manages rainwater/groundwater harvesting and storage in reservoirs/dams, applying water artificially to agricultural lands according to crop water requirements."
+"Module 1","Bricks: Composition and Quality Classification","List the constituents of good brick earth and classify burnt bricks.","","Constituents of Brick Earth:
+- Silica (50-60%): Prevents cracking, shrinking, and warping of raw bricks.
+- Alumina (20-30%): Imparts essential plasticity for molding; excess causes shrinkage/warping.
+- Lime (5-10%): Prevents shrinkage and melts silica to bind grains; excess causes melting/loss of shape.
+- Iron Oxide (5-6%): Imparts red color, strength, and durability; excess makes bricks dark blue/blackish.
+- Magnesia (<1%): Imparts a yellow tint and decreases shrinkage; excess causes brick decay.
+Classification of Burnt Bricks:
+- First Class: Table-molded, kiln-burnt, sharp straight edges, ringing metallic sound, used for superior permanent masonry.
+- Second Class: Ground-molded, kiln-burnt, slightly irregular surfaces, requires plastering.
+- Third Class: Ground-molded, clamp-burnt, soft, distorted edges, used for temporary work.
+- Fourth Class: Over-burnt, dark, irregular, used as crushed aggregate in foundations and roads."
+"Module 1","Ordinary Portland Cement (OPC) & Mortar","Describe the chemical composition of cement and properties of good mortar.","","OPC Chemical Composition:
+- Lime (CaO): 62% (62-67%)
+- Silica (SiO2): 22% (17-25%)
+- Alumina (Al2O3): 5% (3-8%)
+- Calcium Sulphate / Gypsum (CaSO4): 4% (3-4%, regulates setting time)
+- Iron Oxide (Fe2O3): 3% (3-4%)
+- Magnesia, Sulfur, Alkalies: Remaining 4%.
+Mortar: A workable paste formed by mixing binding material (cement/lime), fine aggregate (sand), and water. Good mortar exhibits high adhesion, water resistance, low deformability, long-term durability, and sets without shrinkage cracking."
+"Module 1","Concrete Types: Plain, Reinforced, and Prestressed","Compare Plain Cement Concrete (PCC), Reinforced Cement Concrete (RCC), and Prestressed Concrete (PSC).","","- Plain Cement Concrete (PCC): Mix of cement, sand, coarse aggregate, and water without steel. High compressive strength, but weak in tension; used for beddings, footpaths, and mass foundations.
+- Reinforced Cement Concrete (RCC): Composite where steel rebars are embedded in tensile zones to resist bending, shear, and tension.
+- Prestressed Concrete (PSC): High-strength concrete pre-compressed using tensioned high-tensile steel tendons. The entire cross-section remains under compression, eliminating tensile cracking, reducing section thickness, and enabling longer clear spans."
+"Module 1","Structural Elements: Foundations, Plinth, Lintels, Chejja","Explain the functions of Foundation, Plinth, Lintel, and Chejja in a building.","","- Foundation: Substructure transmitting dead and live loads safely to soil without exceeding Safe Bearing Capacity (SBC) or allowing differential settlement. Shallow (depth <= width) vs Deep (depth > width, e.g., piles).
+- Plinth: Projection wall between ground level and ground floor (300-450mm height) that distributes column loads evenly and prevents moisture entry.
+- Lintel: Horizontal beam placed across wall openings (doors/windows) to support superimposed wall loads. Constructed using timber, stone, brick, steel joists, or RCC.
+- Chejja: Overhanging horizontal or inclined cantilever slab over exterior openings to protect windows/doors from direct sun and driving rain."
+"Module 1","Masonry Terminology and Closers","Define header, stretcher, frog, and types of brick closers.","","- Header: Brick laid with its length (90mm) perpendicular to the wall face.
+- Stretcher: Brick laid with its length (190mm) parallel to the wall face.
+- Frog: Indentation or depression on the top face of a brick to form a mortar key.
+- Closers:
+  * Queen Closer: Brick cut lengthwise into two equal halves.
+  * King Closer: Brick cut triangularly from the center of width to the center of length.
+  * Bevelled Closer: Brick beveled across its entire length from full width to half width.
+  * Mitred Closer: Brick cut at one end at an angle of 45° to 60° across its full width."
+"Module 1","Staircase Technical Terms and Types","Define essential staircase parameters and classify types of stairs.","","Technical Terms:
+- Tread: Horizontal upper surface of a step (minimum 25-30 cm).
+- Riser: Vertical distance between consecutive treads (10-15 cm).
+- Going: Horizontal distance between faces of two successive risers.
+- Flight: Unbroken series of steps between landings (between 3 and 12 steps).
+- Pitch / Slope: Angle with horizontal (should be between 30° and 45°).
+- Headroom: Vertical clearance from nosing to ceiling (minimum 2.1-2.3 m).
+Types of Stairs:
+1. Straight Stairs: No change in direction.
+2. Turning Stairs: Quarter turn (90°), Half turn (Dog-legged without well, Open Newel with central well), Three-quarter turn, Bifurcated (wide flight branching into two narrower flights).
+3. Continuous Stairs: Circular, Spiral (radiating around central post), Helical."

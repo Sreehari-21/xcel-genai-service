@@ -14,8 +14,7 @@ class DocumentMetadata(BaseModel):
     page_count: Optional[int] = None
     error_message: Optional[str] = None
     schema_summary: Optional[str] = None
-    content_hash: Optional[str] = None
-    is_duplicate: bool = False
+    file_hash: Optional[str] = None
 
 class DocumentUploadResponse(BaseModel):
     document_id: str

@@ -1,0 +1,34 @@
+"module","topic","instruction","input","output"
+"Module 2","Basic Concepts of Electronic Memory","Explain the working principle and basic structure of electronic memory devices.","","An electronic memory device consists of two conducting electrodes sandwiching a switching active layer. Applying external voltage switches the layer between High Resistance State (HRS, binary '0' / OFF) and Low Resistance State (LRS, binary '1' / ON). If a material exhibits more than two bistable states, multi-bit storage capacity increases exponentially."
+"Module 2","Classification of Electronic Memory Devices","Classify electronic memory devices based on material operation.","","1. Transistor-Type: Billions of Si MOSFET transistors operating as ON/OFF bistable switches.
+2. Capacitor-Type: Stores charge across dielectric plates (volatile DRAM) or ferroelectric layer (non-volatile FeRAM with reversible polarization).
+3. Resistor-Type (RRAM): Metal-Insulator-Metal (MIM) structure switching resistance states under electric field.
+4. Charge Transfer (CT) Type: Organic donor-acceptor (D-A) complexes exhibiting conductivity changes via electronic transitions."
+"Module 2","Volatile vs Non-Volatile Memory","Differentiate between volatile and non-volatile memory with examples.","","- Volatile Memory: Loses stored information immediately when power supply is interrupted (e.g., SRAM using MOSFET flip-flops, DRAM using capacitor-transistor cells requiring refresh).
+- Non-Volatile Memory (NVM): Retains stored binary data permanently even when powered down (e.g., ROM, WORM, EPROM erased by UV, Flash memory, EEPROM)."
+"Module 2","Organic Memory Devices (Pentacene & Perfluoropentacene)","Explain p-type and n-type organic semiconductors used in memory devices.","","- p-type: Pentacene (conjugated 5-ring fused aromatic hydrocarbon) conducts via holes and exhibits electrical bistability.
+- n-type: Perfluoropentacene (all hydrogen atoms replaced by electron-withdrawing fluorine atoms), converting the molecule into an electron-transporting n-type semiconductor.
+- Polymeric memory: Polyimides with triphenylamine (donor) and phthalimide (acceptor) undergoing electric-field-induced charge transfer."
+"Module 2","Optoelectronic Processes in Organic Materials","List the key processes in photoactive and electroactive optoelectronic materials.","","1. Absorption and emission of radiation across UV to near-IR.
+2. Photogeneration of electron-hole pairs (excitons).
+3. Charge carrier transport through delocalized pi-electron systems.
+4. Charge carrier injection from electrodes across p-n junctions.
+5. Non-linear optical properties arising from interaction with electric fields."
+"Module 2","Silicon Nanocrystals (SiNCs)","What are Silicon Nanocrystals and their optoelectronic properties?","","SiNCs are silicon nanomaterials (<100 nm) exhibiting quantum confinement and high surface-to-volume ratio. Properties:
+- Widened, tunable bandgap.
+- High photoluminescence quantum yield (>60%).
+- Applications in third-generation solar cells, photodetectors, and neuromorphic synaptic devices."
+"Module 2","Polythiophenes (P3HT) & PVK","Explain the role and properties of P3HT and PVK in optoelectronics.","","- P3HT (Poly(3-hexylthiophene)): Conjugated p-type semiconducting polymer with 2.14 eV direct bandgap (absorbing ~490 nm); used in organic photovoltaics (OPVs) and organic transistors.
+- PVK (Poly(9-vinylcarbazole)): Hole-transporting polymer with high chemical stability; used in OLEDs, perovskite solar cells, and photorefractive memory."
+"Module 2","Liquid Crystals: Classification and Types","Define liquid crystals and describe the types of thermotropic liquid crystals.","","Liquid crystals exist in an intermediate state between ordered solid crystal and disordered isotropic liquid.
+Classes: Thermotropic (temperature-dependent, e.g., Cholesteryl benzoate) and Lyotropic (concentration/solvent-dependent, e.g., soap-water).
+Thermotropic Types:
+1. Nematic (NLC): Elongated molecules with parallel directional order but no positional order.
+2. Chiral/Cholesteric (CLC): Helical twisted molecular arrangement along a normal axis.
+3. Smectic (SLC): Positional and orientational order arranged in defined layers (Smectic A, B, C).
+4. Columnar/Discotic (DLC): Disc-like molecules stacked into hexagonal columns."
+"Module 2","Liquid Crystal Display (LCD) Working Principle","Explain the working principle of Liquid Crystal Displays (LCDs).","","Construction: Liquid crystal layer sandwiched between two orthogonal polarizing filters and transparent SnO2 electrodes backed by a mirror.
+- Off State (No Voltage): Molecules guide and rotate polarized light by 90 degrees, allowing it to pass through both polarizers, reflecting light (bright/silvery display).
+- On State (Voltage Applied): LC molecules align with electric field, destroying 90-degree twist; polarized light is blocked by second polarizer (dark/black segment)."
+"Module 2","OLED vs QLED Displays","Compare Organic Light Emitting Diodes (OLED) and Quantum Light Emitting Diodes (QLED).","","- OLED: Electroluminescent organic thin films emitting light upon current passage. High contrast, flexible, wide viewing angle, no backlight needed.
+- QLED: Uses semiconductor quantum dots as light emitters. Delivers purer RGB colors, higher brightness, resistance to burn-in, and extended operational lifespan."

@@ -1,0 +1,59 @@
+﻿filename,source_path,page_number,extraction_method,text
+web-4(1).pdf,web-4(1).pdf,1,OCR,"CBCSISCHENE
+USN [TITTITTIITIT BPLCK20SA/ BPLCKA205
+
+Second Semester B.E./B.Tech. Degree Examination, June/July 2023
+Introduction to Web Programming
+
+Time: 3 hrs. Max. Marks: 100
+
+Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.
+2. M: Marks, L: Bloom's level , C: Course outcomes.
+
+Module -1 Mi L Cc
+Q.1 | a. | Explain the document structure of XHTML. Give the differences between | 10 | L2 [cor
+HTML and XHTML.
+b. | Explain the rules of HTML, 10} L2 | Col
+OR
+Q2 =xplain the following'elements with example : 10} L2 | Col
+i) <p> ii) <div> iii) <em> iv) Sbr> v) <hi>
+b. | Create a HTML document that displays the text “Hello World” in the center | 10 | L3
+of web page using a heading element
+Module —2
+Q.3 | a. | Explain how HTMLS supports multimedia insertion. 10} L2 | Coz
+b. | Explain the role of < ul> and <1i> tags with example, 10 | L2 | CO2
+OR
+Q4 | a.) With an example , explain Client side graphics with < canvas >. 10 | L2 | CO2
+b. | Explain Elements and Attributes introddted in HTMLS to support web | 10 | L2 | CO2
+applications,
+Module —3
+Q.5 | a. | Explain CSS syntax and style with arexample. 7 | L2)Co3
+b. | Explain Span and div elements with proper code. 7 |L2)CO3
+c. | What are the different cascading levels of CSS? Give niles for the same. 6 |L2)CO3
+OR
+Q.6 | a.) List and explaimCSS:Font properties. 10 | L2 | CO3
+b. | Explain whemand how to use class selector and Id selector. 10 | L2 | CO3
+Module ~4
+Q.7 | a. | Explain the basic table strueture. Create HTML document for the following | 10 | L2 | CO4
+figure :
+THREE | FOUR
+b. | What is Relative URL? Explain directory tree, with a neat diagram. 10 | L2 | CO4"
+web-4(1).pdf,web-4(1).pdf,2,OCR,"2.10
+
+BPLCK205A/ BPLC
+
+OR
+a. | Explain how to implement a link with the ‘a’ element, with the help of an
+example.
+b. | Explain Common formats for webpage bitmap image files. | L
+c. | Explain iframe element. 8 | I
+
+Explain Javascript function with ae bed proper example. 1]
+
+What is DOM? Discuss Node tree for simplified Hello web page.
+
+Explain Form Element, What are rr Sar of using form element? =
+
+7 How forms are processed at Client side and Server side? Explain.
+
+ReRKKK"

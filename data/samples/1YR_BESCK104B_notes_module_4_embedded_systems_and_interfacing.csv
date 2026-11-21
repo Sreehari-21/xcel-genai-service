@@ -1,0 +1,60 @@
+"module","topic","instruction","input","output"
+"Module 4","Embedded Systems Definition and Core Components","Define an embedded system and explain its three core constituents with real-world examples.","","An embedded system is a specialized electronic/electro-mechanical system designed to perform a dedicated function combining hardware, software (firmware), and mechanical components:
+1. Hardware: Microprocessor/controller, memory, interface ports, sensor/actuator circuitry.
+2. Software (Firmware): Dedicated control algorithm stored in ROM/Flash.
+3. Mechanical Components: Physical actuators, chassis, motors, valves.
+Examples:
+- Washing Machine: Electronic circuitry/buttons (hardware) running wash-cycle firmware (software) driving water valves/drum motors (mechanical).
+- Air Conditioner: Remote sensors and display (hardware) executing temperature-regulation algorithms (software) controlling compressor motor and vanes (mechanical)."
+"Module 4","Embedded Systems vs General-Purpose Computing Systems","Compare embedded systems with general-purpose computing systems.","","- System Nature: General-purpose (PC) executes diverse user applications; embedded system performs dedicated single tasks.
+- OS: General-purpose runs generic GPOS (Windows, Linux); embedded uses lightweight RTOS or firmware without OS.
+- User Alterability: General-purpose allows user reinstallation and application modification; embedded firmware is pre-programmed and non-alterable by end user.
+- Key Metric: General-purpose prioritizes raw computational speed; embedded prioritizes application constraints (ultra-low power, cost, deterministic response).
+- Response Time: General-purpose is non-critical/best-effort; embedded is often mission-critical (hard real-time)."
+"Module 4","Classification of Embedded Systems","Explain the classification criteria of embedded systems: generation, complexity, determinism, and triggering.","","1. Based on Generation:
+   - 1G: 8-bit microprocessors (telephone keypads).
+   - 2G: 16-bit up / 8-bit uc (SCADA systems).
+   - 3G: 32-bit up / 16-bit uc (DSPs, digital cameras).
+   - 4G: SoCs, multicore processors (smartphones, IoT devices).
+2. Based on Complexity:
+   - Small-scale: 8/16-bit, simple firmware, often no OS (electronic toys).
+   - Medium-scale: 16/32-bit uc/DSP with RTOS (industrial machines).
+   - Large-scale / Sophisticated: 32/64-bit multi-core/RISC/FPGA (aerospace, medical imaging).
+3. Based on Deterministic Behavior:
+   - Soft Real-Time: Missed deadlines degrade performance but are tolerable.
+   - Hard Real-Time: Missed deadlines cause catastrophic system failure.
+4. Based on Triggering:
+   - Event-triggered: Actions occur in response to asynchronous external interrupts.
+   - Time-triggered: Tasks execute according to strict pre-scheduled periodic clock slots."
+"Module 4","Major Application Areas of Embedded Systems","List key application domains and products of embedded systems.","","- Consumer Electronics: Digital cameras, camcorders, smartwatches.
+- Household Appliances: Washing machines, microwave ovens, refrigerators, air conditioners.
+- Automotive: Anti-lock Braking Systems (ABS), engine control units (ECU), cruise control, airbag deployment.
+- Telecommunications: Cell phones, cellular base stations, network routers, switches.
+- Healthcare: ECG machines, patient monitors, MRI/CT scanners.
+- Measurement & Control: Digital multimeters, digital CROs, PLCs.
+- Banking & Retail: Automatic Teller Machines (ATMs), POS barcode terminals."
+"Module 4","Core Architecture of an Embedded System","Describe the structural elements of an embedded system (core, memory, communication interface, sensors, actuators).","","- System Core: Master computational unit (Microprocessor, Microcontroller, DSP, ASIC, FPGA, or SoC).
+- Memory: Code storage ROM/Flash (OTP, PROM, EEPROM) holding firmware, and data storage RAM.
+- Input Ports (Sensors): Interface capturing physical real-world quantities and converting them to electrical signals.
+- Output Ports (Actuators): Drives physical actions (relays, motors, LEDs, buzzers).
+- Communication Interfaces: Inter-system and intra-system buses (UART, SPI, I2C, USB, CAN).
+- Supporting Subsystems: Clock oscillators, reset circuits, power regulation."
+"Module 4","Microprocessors vs Microcontrollers","Compare Microprocessors and Microcontrollers.","","- Integration: Microprocessor contains only the CPU core on-chip; RAM, ROM, timers, and I/O ports must be connected externally. Microcontroller integrates CPU, RAM, ROM/Flash, timers, interrupts, and I/O ports onto a single silicon chip.
+- Circuit Complexity & Size: Microprocessor requires large external bus PCBs; microcontroller enables compact, lightweight designs.
+- Cost & Power: Microprocessors consume higher power and cost more; microcontrollers are inexpensive and ultra-low-power.
+- Application: Microprocessors power PCs and computational servers; microcontrollers power dedicated embedded appliances."
+"Module 4","RISC vs CISC Architecture","Differentiate between RISC and CISC processor architectures.","","- Instruction Complexity: RISC (Reduced Instruction Set Computer) uses simple, uniform-length instructions executing in a single clock cycle. CISC (Complex Instruction Set Computer) uses variable-length, highly complex instructions executing over multiple clock cycles.
+- Emphasis: RISC emphasizes software/compiler optimization; CISC emphasizes hardware complexity.
+- Instruction Count & Addressing: RISC has few instructions (30-40) and few addressing modes; CISC has large instruction sets (100-300+) and 8-10+ addressing modes.
+- Register Set: RISC uses large general-purpose register files; CISC uses fewer registers and relies on direct memory access."
+"Module 4","Sensors, Transducers, and Actuators in Embedded Systems","Define sensors, transducers, and actuators and explain active vs passive sensors.","","- Transducer: Device converting energy from one form to another (e.g., microphone converts sound pressure to electrical voltage; speaker converts electrical signals to sound).
+- Sensor: Special input transducer converting physical quantities (temperature, pressure, motion) into equivalent electrical signals.
+  * Active Sensor: Self-generating voltage/current without external power (e.g., thermocouple, piezoelectric sensor).
+  * Passive Sensor: Requires external excitation voltage and alters resistance/capacitance (e.g., thermistor, LDR, strain gauge).
+- Actuator: Output transducer converting electrical control signals into physical actions (motors, solenoids, valves)."
+"Module 4","LED and 7-Segment Display Interfacing","Explain how LEDs and 7-Segment Displays (Common Anode and Common Cathode) are interfaced with microcontrollers.","","- LED Interfacing:
+  * Current Sourcing: Anode connected to microcontroller port pin, cathode to Ground via current-limiting resistor; LED turns ON with logic HIGH (1).
+  * Current Sinking: Anode to VCC, cathode to port pin via resistor; LED turns ON with logic LOW (0).
+- 7-Segment Display (SSD): Comprises 7 segment LEDs (A to G) and decimal point (DP):
+  * Common Anode (CA): All LED anodes tied to positive VCC. Applying logic LOW (0) to individual segment pins lights that segment.
+  * Common Cathode (CC): All LED cathodes tied to Ground. Applying logic HIGH (1) to individual segment pins lights that segment."

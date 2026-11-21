@@ -1,0 +1,65 @@
+"module","topic","instruction","input","output"
+"Module 3","Number Systems in Digital Electronics","List the four fundamental number systems used in digital computing with their bases and symbols.","","1. Binary (Base-2 / Radix-2): Digits 0, 1.
+2. Octal (Base-8 / Radix-8): Digits 0 to 7.
+3. Decimal (Base-10 / Radix-10): Digits 0 to 9.
+4. Hexadecimal (Base-16 / Radix-16): Digits 0 to 9 and letters A (10), B (11), C (12), D (13), E (14), F (15)."
+"Module 3","Number Base Conversions","Explain the methods for converting between decimal, binary, octal, and hexadecimal bases.","","- Decimal to Base-r: Successive division by r for integer part (collect remainders bottom-to-top) and successive multiplication by r for fractional part (collect whole numbers top-to-bottom).
+- Base-r to Decimal: Summing terms multiplied by positional powers: Digit * r^position.
+- Binary to Octal / Hex: Group binary bits into sets of 3 (for octal) or 4 (for hex) starting from the binary point, and write corresponding equivalent.
+- Hex to Octal: Convert hex to binary first (4 bits per digit), then regroup binary into 3-bit clusters to yield octal."
+"Module 3","Complements of Binary Numbers (1's and 2's Complements)","Define 1's and 2's complements and explain binary subtraction using 2's complement.","","- 1's Complement: Invert every bit (1 -> 0, 0 -> 1).
+- 2's Complement: 1's Complement + 1.
+Subtraction A - B using 2's Complement:
+1. Compute 2's complement of B.
+2. Add (2's complement of B) to A.
+3. If an end-around carry is generated, discard the carry; result is positive.
+4. If no carry is generated, result is negative; take 2's complement of the result and prepend a negative sign."
+"Module 3","Decimal Complements (9's and 10's Complements)","Explain 9's and 10's complements of decimal numbers with subtraction examples.","","- 9's Complement: Subtract each decimal digit from 9.
+- 10's Complement: 9's Complement + 1.
+Subtraction A - B using 10's Complement:
+1. Find 10's complement of B.
+2. Add to A.
+3. If carry is generated, discard carry (result is positive).
+4. If no carry is generated, result is negative (take 10's complement of sum and add negative sign)."
+"Module 3","Boolean Algebra Axioms and Theorems","State the basic laws of Boolean algebra: Identity, Null, Idempotent, Involution, Distributive, and De Morgan's laws.","","- Identity Law: A * 1 = A; A + 0 = A.
+- Null Law: A * 0 = 0; A + 1 = 1.
+- Idempotent Law: A * A = A; A + A = A.
+- Inverse / Complement Law: A * A' = 0; A + A' = 1.
+- Involution Law: (A')' = A.
+- Commutative Law: A * B = B * A; A + B = B + A.
+- Associative Law: A*(B*C) = (A*B)*C; A+(B+C) = (A+B)+C.
+- Distributive Law: A*(B+C) = A*B + A*C; A + B*C = (A+B)*(A+C).
+- Absorption Law: A + A*B = A; A*(A+B) = A."
+"Module 3","De Morgan's Theorems","State and prove De Morgan's theorems for two boolean variables.","","1. First Theorem: (A * B)' = A' + B' (The complement of a product of variables is equal to the sum of their individual complements).
+2. Second Theorem: (A + B)' = A' * B' (The complement of a sum of variables is equal to the product of their individual complements).
+Proved through exhaustive truth table comparison over inputs 00, 01, 10, 11."
+"Module 3","Canonical Forms: Minterms and Maxterms","Define Minterms (m), Maxterms (M), SOP, and POS forms.","","- Minterm (Product term): Boolean AND combination containing every variable in true or complemented form (produces 1 for specific input combination; denoted m0, m1...).
+- Maxterm (Sum term): Boolean OR combination containing every variable in true or complemented form (produces 0 for specific input combination; denoted M0, M1...).
+- Sum of Products (SOP): Canonical OR-ing of minterms where function is 1: F = sum m(...).
+- Product of Sums (POS): Canonical AND-ing of maxterms where function is 0: F = product M(...)."
+"Module 3","Digital Logic Gates","List primary and universal digital logic gates with their symbols and boolean expressions.","","1. NOT (Inverter): Y = A'
+2. AND: Y = A * B (high only when all inputs high)
+3. OR: Y = A + B (high when any input high)
+4. NAND (Universal): Y = (A * B)'
+5. NOR (Universal): Y = (A + B)'
+6. XOR: Y = A'B + AB' = A (+) B (odd parity detector)
+7. XNOR: Y = AB + A'B' = (A (+) B)' (equivalence gate)"
+"Module 3","Combinational Logic Design Procedure","Outline the systematic steps involved in designing a combinational logic circuit.","","1. State problem specifications clearly.
+2. Determine number of input and output variables.
+3. Assign letter symbols to inputs and outputs.
+4. Formulate truth table defining input-output relationships.
+5. Obtain simplified Boolean expressions for each output using Boolean algebra or K-maps.
+6. Draw logic circuit diagram using digital gates."
+"Module 3","Half Adder Circuit","Design a Half Adder: Truth table, Boolean expressions, and logic diagram.","","A Half Adder adds two 1-bit inputs (A, B) producing Sum (S) and Carry (C):
+- Inputs: A=0, B=0 -> S=0, C=0; A=0, B=1 -> S=1, C=0; A=1, B=0 -> S=1, C=0; A=1, B=1 -> S=0, C=1.
+- Boolean Expressions: Sum S = A'B + AB' = A (+) B; Carry C = A * B.
+- Logic Implementation: One 2-input XOR gate for Sum, one 2-input AND gate for Carry.
+- Drawback: Cannot accept a carry bit from a preceding stage."
+"Module 3","Full Adder Circuit","Explain the design of a Full Adder and its implementation using two Half Adders and an OR gate.","","A Full Adder adds three 1-bit inputs (A, B, Cin) producing Sum and Carry:
+- Expressions:
+  Sum = A (+) B (+) Cin
+  Carry = A*B + Cin*(A (+) B) = A*B + B*Cin + A*Cin.
+- Implementation with 2 Half Adders & 1 OR gate:
+  HA-1: Adds A and B -> Sum1 = A (+) B, Carry1 = A*B.
+  HA-2: Adds Sum1 and Cin -> Final Sum = (A (+) B) (+) Cin, Carry2 = Cin * (A (+) B).
+  OR gate: Combines Carry1 and Carry2 -> Final Carry = Carry1 + Carry2 = A*B + Cin*(A (+) B)."

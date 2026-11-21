@@ -1,0 +1,31 @@
+"module","topic","instruction","input","output"
+"Module 2","Projections of Solids - Fundamental Concepts","Explain the conventions and rules of visibility for orthographic projections of solids.","","Rules of orthographic projections for solids:
+1. Axis & Generators: The axis connects the center of bases (or apex to base center). Prisms and cylinders have lateral faces/generators; pyramids and cones converge at an apex.
+2. Solid Visibility Rules: 
+   - All outermost boundary edges of any projection are always visible (drawn with continuous thick lines).
+   - Edges closer to the observer in the viewing direction are visible.
+   - Edges hidden behind closer faces are drawn as dashed lines (hidden edges).
+   - Two solid lines never cross each other without a junction; an intersecting line must be hidden."
+"Module 2","Square Prism resting on Base Edge vs Corner","Explain the 3 stages of projection of a square prism resting on HP on a base edge vs base corner.","Base 35mm, axis 60mm, axis inclined 45° to HP, 30° to VP.","1. Simple Position (Stage 1): Draw top view square (edge on left for edge-resting; diagonals at 45° for corner-resting). Project front view rectangle with axis vertical.
+2. Axis Inclination to HP (Stage 2): Base tilt angle = 90° - axis inclination θ. Tilt front view such that base edge/corner rests on XY. Project down and across to obtain secondary top view.
+3. Axis Inclination to VP (Stage 3): 
+   - If true axis angle is specified, calculate apparent angle Beta using apparent axis length from Stage 2: cos(β) = (apparent axis) / (true axis) * cos(θ) or by locus construction.
+   - Re-orient Stage 2 top view at Beta to XY line and project vertically up to meet horizontal locii from Stage 2 front view."
+"Module 2","Freely Suspended Solids","How are projections drawn for a solid freely suspended from a base corner?","Problem: A prism or pyramid suspended freely from a corner of its base.","Principle: When a solid is freely suspended from any point, its center of gravity (G) lies on the vertical line passing through the suspension point.
+1. Center of Gravity (G):
+   - Prism: Midpoint of axis (h/2 from base).
+   - Pyramid: On axis at h/4 from base.
+   - Cone: On axis at h/4 from base.
+2. In Stage 1 front view, locate G and draw line connecting suspension corner to G.
+3. In Stage 2 front view, rotate the entire solid so that the line joining the suspension corner and G becomes exactly vertical (perpendicular to XY).
+4. Project down to get secondary top view, then orient at given angle to VP for Stage 3."
+"Module 2","Pyramids resting on Slant Edge vs Slant Triangular Face","Differentiate between a pyramid resting on HP on a slant edge versus resting on a slant triangular face.","","- Resting on Slant Edge: The slant edge o'-c' in front view lies completely on the XY line in Stage 2. Base is tilted upward. In Stage 1 top view, a corner must lie on the horizontal centerline.
+- Resting on Slant Triangular Face: The slant face appears as a line o'-b'(c') in front view and is placed entirely on the XY line in Stage 2. In Stage 1 top view, an edge of the base must be perpendicular to XY so the triangular face projects as a line in front view."
+"Module 2","Tetrahedron Projections","Explain the geometry and projection steps of a regular tetrahedron.","Problem: Tetrahedron of 55mm sides resting on one corner on HP with an edge containing that corner inclined at 50° to HP and 30° to VP.","A regular tetrahedron consists of 4 equilateral triangular faces where all edges are equal (e = 55mm).
+Height H is determined geometrically from edge e: H = sqrt(e^2 - (e/sqrt(3))^2) = e * sqrt(2/3) ≈ 0.8165 * e.
+Stage 1: Top view is equilateral triangle with medians meeting at apex o. Front view is triangle of calculated height H.
+Stage 2: Tilt resting edge/corner to HP (50°). Project to find apparent top view.
+Stage 3: Calculate apparent Beta angle for VP inclination (30°) using locus of the edge, rotate, and project upward to complete final view."
+"Module 2","Cone Resting on Generator","Describe the projection of a cone resting on HP on one of its generators.","Base diameter 50mm, axis 60mm, resting on HP on one generator, axis inclined 30° to VP.","1. Stage 1: Draw circle in top view, divide into 8/12 generators. Front view is isosceles triangle with slant height L = sqrt(r^2 + h^2) = sqrt(25^2 + 60^2) = 65mm.
+2. Stage 2: Rotate front view so that one extreme generator o'-d' lies on the XY line. Axis inclination θ with HP = semi-apex angle α = arctan(r/h). Project down to obtain elliptical apparent top view.
+3. Stage 3: Since true axis length (60mm) is foreshortened to apparent length in Stage 2, construct locus at 30° to find Beta (β = 33°), re-plot top view, and project upward to complete final front view."

@@ -1,0 +1,64 @@
+﻿filename,source_path,page_number,extraction_method,text
+web-6.pdf,web-6.pdf,1,OCR,"SCHEME
+USN [TITITTIILT BPLCK105A/ BPLCKA105
+
+First Semester B.E./B.Tech Degree Supplementary Examination,
+June/July 2024
+
+Introduction to Web Programming
+
+Time: 3 hrs. Max. Marks: 100
+Note: 1. Answer any FIVE full questions, choosing ONE full question from each module.
+2. M : Marks , L: Bloom's level , C: Course outcomes.
+
+Moduie~1
+Explain most common elements~used in (X)HTML documents with an
+example. :
+
+Q.1 ja.
+b.
+
+| a. | Discuss any five myths and misconceptions about HTML and XHTML.
+
+b. | Create an XHTML using tags to accomplish the following :
+
+i) A paragraph containing test “All the glitters is not gold”, Bold face and
+italicize this test :
+
+ii) Create equation : x = A +yi)
+
+iii) Put a background image to page and demonstrate all attributes of
+background image. -
+iv) Create unordered list of 5 fruits and ordered list of 5 flowers.
+Module —2
+.3_| a. | Explain different semantics elements in HTMLS with an example.
+b. | Explain the following tags :_i) audio _ ii) video,
+
+10 | L2 | CO2
+
+OR |
+4 Explain client side-graphics <canvas> with an example. L2 | CO2
+b. | Explain emerging elements and attributes to support web applications. 12 | CO2
+Module —3
+fas a, | Explain and apply the following CSS tags with an example for each : 10} L3 | CO3
+i) CSS color properties ii) CSS text properties .
+' b. | Explain span and div clements with an example. 10 | L2 | CO3
+OR
+Q.6_| a. | With an example explain Box, padding and, L margin properties in CSS. 10 | L2 | CO3
+b. | Outline the following,font style, font variant and font weight properties of | 10 | L2 | CO3
+CSS. :
+Module —4
+Q7 Explain how a responsive web page's layout can display differently on | 10 | L2 | CO4
+different platform. : a |
+Explain how to link a specified location within a different web page in | 10| L2 | CO4
+HTMLS. a (ca
+|.Q.8 | a. | Explain how images are inserted in html document with an example. 10 | L2 | CO4
+b. | Write a note on shortcut icons and iframe element with an example. 10 | L2 | CO4
+Module —5
+|.Q.9 | a. | Develop a Java script program to print Hello world message using function. | 10 | L3_ | COS
+b. | Explain how forms are processed in client side and server side. 10 | L2 | COS
+OR ar
+Q.10 | a, | Explain in detail about document object model. 10) L2 | COS
+b. | Explain popular controls and the elements of forms used in Javascript. 10} L2 | COS
+
+vee"
