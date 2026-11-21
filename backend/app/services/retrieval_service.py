@@ -146,6 +146,17 @@ class UnifiedRetrievalService:
         }
 
         # Stage 2: Vector retrieval per source type
+        # Build clean metadata filters for ChromaDB collections (preserving document_id, document_name, page_number, etc.)
+        base_meta_filters: Dict[str, Any] = {}
+        if filters:
+            for k, v in filters.items():
+                if k == "source_type" or v is None:
+                    continue
+                if k == "file_name":
+                    base_meta_filters["document_name"] = v
+                else:
+                    base_meta_filters[k] = v
+
         # 1. PDF retrieval (if not csv_only)
         if analysis.query_type != "csv_only":
             fetch_pdf_k = max(top_k * 4, 15)
@@ -179,11 +190,12 @@ class UnifiedRetrievalService:
             candidates.extend(csv_chunks)
 
             # 3. CSV Schemas retrieval (crucial for structural schema questions)
+            schema_filter_keys = {k: v for k, v in base_meta_filters.items() if k in ("document_id", "document_name")}
             schema_chunks = vector_store.query(
                 collection_name=ChromaVectorStore.COLLECTION_CSV_SCHEMAS,
                 query_embedding=query_embedding,
                 top_k=2,
-                filters=None
+                filters=schema_filter_keys or None
             )
             pipeline_trace["schema_candidates_count"] = len(schema_chunks)
             candidates.extend(schema_chunks)
@@ -211,7 +223,8 @@ class UnifiedRetrievalService:
                     structured_matches.extend(matches)
 
             pipeline_trace["structured_candidates_count"] = len(structured_matches)
-            candidates.extend(structured_matches)
+            # Prepend structured matches so deduplication keeps higher-confidence structured results
+            candidates = structured_matches + candidates
 
         # Deduplicate candidates by chunk id, preserving the highest score / structured metadata
         deduped_candidates_dict: Dict[str, RetrievedChunk] = {}

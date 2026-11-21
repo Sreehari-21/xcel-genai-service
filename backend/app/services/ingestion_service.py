@@ -1,5 +1,5 @@
+import hashlib
 import os
-import uuid
 import re
 import hashlib
 from typing import Optional
@@ -13,6 +13,8 @@ from app.services.csv_service import csv_service
 from app.services.embedding_service import embedding_service
 from app.services.vector_store import vector_store, ChromaVectorStore
 from app.services.document_service import document_service
+from app.services.structured_data_retriever import structured_retriever
+
 
 def sanitize_filename(filename: str) -> str:
     """Sanitize filename to prevent directory traversal and special character attacks."""
@@ -20,8 +22,36 @@ def sanitize_filename(filename: str) -> str:
     clean = re.sub(r'[^a-zA-Z0-9_\.-]', '_', basename)
     return clean or "unnamed_file"
 
+
 class IngestionService:
-    """Unified service for ingesting, parsing, chunking, and indexing PDF and CSV documents."""
+    """
+    Unified service for ingesting, parsing, chunking, and indexing PDF and CSV documents.
+    Enforces content-hash deduplication, per-document concurrency locking, and atomic rollback on error.
+    """
+
+    def __init__(self):
+        self._locks_guard = threading.Lock()
+        self._hash_locks: Dict[str, threading.Lock] = {}
+
+    def _get_hash_lock(self, key: str) -> threading.Lock:
+        with self._locks_guard:
+            if key not in self._hash_locks:
+                self._hash_locks[key] = threading.Lock()
+            return self._hash_locks[key]
+
+    @staticmethod
+    def compute_content_hash(file_bytes: bytes) -> str:
+        return hashlib.sha256(file_bytes).hexdigest()
+
+    @staticmethod
+    def _is_document_storage_intact(doc: DocumentMetadata) -> bool:
+        if not vector_store.document_exists(doc.document_id):
+            return False
+        if doc.file_type == "csv":
+            processed_csv_path = os.path.join(settings.processed_dir, f"{doc.document_id}.csv")
+            if not os.path.exists(processed_csv_path):
+                return False
+        return True
 
     def process_file(
         self,
@@ -120,23 +150,10 @@ class IngestionService:
                 vector_store.add_chunks(ChromaVectorStore.COLLECTION_CSV_RECORDS, processed_csv.record_chunks)
                 updated_doc = document_service.update_document(
                     document_id,
-                    processing_status="completed",
-                    chunk_count=len(processed_csv.record_chunks),
-                    row_count=processed_csv.row_count,
-                    schema_summary=processed_csv.schema_text
+                    processing_status="failed",
+                    error_message=err
                 )
-                log_event("UPLOAD", f"CSV {clean_name} indexed: {len(processed_csv.record_chunks)} rows")
-                return updated_doc
+                raise HTTPException(status_code=422, detail=f"Failed to process {ext.upper()}: {err}")
 
-        except Exception as e:
-            err = str(e)
-            log_event("ERROR", f"Processing failed for {clean_name}: {err}")
-            document_service.update_document(
-                document_id,
-                processing_status="failed",
-                error_message=err
-            )
-            raise HTTPException(status_code=422, detail=f"Failed to process {ext.upper()}: {err}")
 
 ingestion_service = IngestionService()
-
